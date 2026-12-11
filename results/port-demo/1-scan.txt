@@ -1,0 +1,52 @@
+portscout 0.2.0: ../_clones/port-demo/microcom-2023.09.0
+15 files (9 C/C++, 6 build). 6 errors, 6 warnings, 3 notes; 7 rules with work to do. Porting estimate: 10.8 points.
+Not reported: 24 inside a feature test for the same name.
+
+WARNING PS121 SocketCAN (CAN_RAW) needs the experimental io-sock module  [5 in 1 files, 5.0 pts, basis: doc]
+    `sockaddr_can` needs SocketCAN; on QNX that is an experimental io-sock module with CAN_RAW only.
+    `PF_CAN` needs SocketCAN; on QNX that is an experimental io-sock module with CAN_RAW only.
+    can.c  line 122, 123, 169, 175 struct sockaddr_can addr = {
+    fix: Load QNX's experimental io-sock SocketCAN module (github.com/qnx/socketcan), which supports CAN_RAW sockets, or use a dev-can-* resource manager with its devctl() interface.
+    docs: https://github.com/qnx/socketcan
+
+ERROR   PS111 Linux kernel headers (linux/*, asm/*) do not exist on QNX  [2 in 1 files, 3.5 pts, basis: corpus]
+    `<linux/can.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.
+    `<linux/can/raw.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.
+    can.c  line 32, 33             #include <linux/can.h>
+    fix: Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.
+      linux/can.h: Use the experimental io-sock SocketCAN module (github.com/qnx/socketcan, CAN_RAW only) or a dev-can-* resource manager.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+ERROR   PS224 CRTSCTS hardware flow control flag  [3 in 1 files, 0.8 pts, basis: sdk]
+    `CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.
+    serial.c  line 185, 190, 195      pts.c_cflag &= ~CRTSCTS;
+    fix: On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html
+
+ERROR   PS228 Baud-rate constants above B115200  [1 in 1 files, 0.5 pts, basis: sdk]
+    `B230400` is not defined on QNX 8.0: <termios.h> stops at B115200.
+    serial.c  line 105                { 230400, B230400},
+    fix: QNX's speed_t is the baud rate itself (B115200 is 115200L), so pass the number: cfsetispeed(&t, 230400); cfsetospeed(&t, 230400). In a table of Bxxx constants, put the number itself for QNX, or guard each entry with #ifdef.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/cfsetospeed.html
+
+WARNING PS604 Socket code but no libsocket on the link line  [1 in 1 files, 0.5 pts, basis: corpus]
+    Sources call `bind`, but no build file links libsocket; QNX keeps the sockets API out of libc.
+    can.c  line 188                if (bind(ios->fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+    fix: Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.
+    docs: https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md
+
+NOTE    PS208 Unguarded min/max macros collide with QNX headers  [2 in 1 files, 0.5 pts, basis: corpus]
+    `#define min(...)` without `#ifndef min`; QNX <stdlib.h> already defines min() (outside C++), so qcc warns "min redefined"; it is an error only under -Werror.
+    `#define max(...)` without `#ifndef max`; QNX <stdlib.h> already defines max() (outside C++), so qcc warns "max redefined"; it is an error only under -Werror.
+    microcom.h  line 104, 110           #define min(x, y) ({                            \
+    fix: Wrap the definition in #ifndef ... #endif, as the foot and valkey ports do, or rename it.
+      min: Wrap the definition in #ifndef min ... #endif, as the foot and valkey ports do, or rename it.
+      max: Wrap the definition in #ifndef max ... #endif, as the foot and valkey ports do, or rename it.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+NOTE    PS504 Periodic loop paced with relative sleeps  [1 in 1 files, 0.0 pts, basis: knowledge]
+    `usleep` inside a loop drifts by the loop's own run time each cycle.
+    commands_fsl_imx.c  line 71                 usleep(100000);
+    fix: For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_nanosleep.html
+

@@ -1,0 +1,2 @@
+4 compile units (each file on its own (no usable build system; include paths guessed))
+qcc compiled 3/4; host gcc 3/4

@@ -1,0 +1,116 @@
+{
+ "tool": "portscout verify",
+ "project": "memtester-4.7.1",
+ "root": "~/src/qnx/_clones/verify-set-4/memtester-4.7.1",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "each file on its own (no usable build system; include paths guessed)",
+ "configure": {},
+ "configure_log": [],
+ "build_links": [],
+ "units": [
+  {
+   "source": "memtester.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "tests.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "trycpp.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  }
+ ],
+ "summary": {
+  "units": 3,
+  "qcc_ok": 2,
+  "host_ok": 2,
+  "findings": 1,
+  "confirmed": 0,
+  "not confirmed": 0,
+  "not compiled": 0,
+  "not checkable": 1,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": null,
+  "groups_confirmed": 0,
+  "groups_judged": 0,
+  "precision": null,
+  "judged": 0,
+  "confirmed_main": 0,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 0,
+  "causes_found": 0,
+  "cause_recall": null,
+  "qnx_only_errors": 0,
+  "found": 0,
+  "missed": 0,
+  "recall": null,
+  "line_found": 0,
+  "line_recall": null,
+  "root_errors": 0,
+  "root_found": 0,
+  "root_recall": null,
+  "host_baseline": 0.667,
+  "scored": false,
+  "warning": "host gcc compiled only 2 of 3 units (67%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given",
+  "with_proximity": {
+   "recall": null,
+   "confirmed": 0
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 7,
+   "findings_unconfigured": 1,
+   "findings_configured": 1,
+   "unconfigured_not_confirmed": 0,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "knock_on_folded": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 1,
+   "errors_cleared": 0
+  }
+ },
+ "compiler_errors": [],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "memtester.c",
+   "line": 125,
+   "column": 25,
+   "end_line": 125,
+   "snippet": "char *device_name = \"/dev/mem\";",
+   "message": "`/dev/mem` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/mem",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  }
+ ]
+}

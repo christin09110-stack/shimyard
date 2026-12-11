@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/verify-set-2/libmpdclient-2.22</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/verify-set-2/libmpdclient-2.22 · 123 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>0</b><span>errors</span></div><div><b>5</b><span>warnings</span></div>
+<div><b>0</b><span>notes</span></div><div><b>0</b><span>likely optional</span></div><div><b>2.8</b><span>porting points</span></div></div>
+
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS608"><span class="dot warning"></span>Meson checks for host_machine.system() == &#x27;linux&#x27;</a><span>1.0</span></li><li><a href="#PS211"><span class="dot warning"></span>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</a><span>0.8</span></li><li><a href="#PS227"><span class="dot warning"></span>Strict ISO C mode; QNX ignores _GNU_SOURCE</a><span>0.5</span></li><li><a href="#PS604"><span class="dot warning"></span>Socket code but no libsocket on the link line</a><span>0.5</span></li></ol></nav>
+<section class="issue warning" id="PS608">
+<header><span class=sev>warning</span><h2>Meson checks for host_machine.system() == &#x27;linux&#x27;</h2><span class=id>PS608</span>
+<span class=pts>1.0 pts</span></header>
+<p class=msg>`host_machine.system() == &#x27;linux&#x27;`: meson reports &#x27;qnx&#x27; on QNX, so this branch is skipped there.</p><p class=fix>Add &#x27;qnx&#x27; where it should share the Linux branch, or add a QNX branch.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>meson.build</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libmpdclient-2.22/meson.build">75</a></td><td class=snip>if host_machine.system() == &#x27;linux&#x27; and cc.has_link_argument(&#x27;-Wl,--version-script=&#x27; + join_paths(project_root</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS211">
+<header><span class=sev>warning</span><h2>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</h2><span class=id>PS211</span>
+<span class=pts>0.8 pts</span></header>
+<p class=msg>`timeval` is used but &lt;sys/time.h&gt; is never included; on QNX struct timeval is only declared there.</p><p class=fix>Add #include &lt;sys/time.h&gt; (valkey, emacs, libssh2 ports).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/socket.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libmpdclient-2.22/src/socket.h">61</a></td><td class=snip>mpd_socket_connect(const char *host, unsigned port, const struct timeval *tv,</td></tr><tr><td class=path>src/sync.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libmpdclient-2.22/src/sync.h">58</a></td><td class=snip>mpd_sync_recv_raw(struct mpd_async *async, const struct timeval *tv,</td></tr></tbody></table>
+<footer>2 findings in 2 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS227">
+<header><span class=sev>warning</span><h2>Strict ISO C mode; QNX ignores _GNU_SOURCE</h2><span class=id>PS227</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`c_std=c99`: in strict ISO mode QNX&#x27;s headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf&#x27;s AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared.</p><p class=fix>For QNX add -D_QNX_SOURCE (or -D_POSIX_C_SOURCE=200809L) to the compile flags, or use the gnu99/gnu11 dialect (CMAKE_C_EXTENSIONS ON).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>meson.build</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libmpdclient-2.22/meson.build">4</a></td><td class=snip>&#x27;c_std=c99&#x27;,</td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/summary.html">summary.html</a></footer></section><section class="issue warning" id="PS604">
+<header><span class=sev>warning</span><h2>Socket code but no libsocket on the link line</h2><span class=id>PS604</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>Sources call `socket`, but no build file links libsocket; QNX keeps the sockets API out of libc.</p><p class=fix>Link socket on QNX: target_link_libraries(&lt;t&gt; PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/fd_util.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libmpdclient-2.22/src/fd_util.c">87</a></td><td class=snip>fd = socket(domain, type, protocol);</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section>
+</main></html>

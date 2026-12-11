@@ -1,0 +1,4 @@
+# aarch64le compile check of the generated shims (no aarch64 target was run)
+epoll shim + epoll_test: linked
+qnx_timerfd.c: compiled
+ ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV

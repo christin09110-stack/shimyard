@@ -1,0 +1,93 @@
+diff --git a/WebBench/webbench.c b/WebBench/webbench.c
+index aaba32e..e9df5e5 100755
+--- a/WebBench/webbench.c
++++ b/WebBench/webbench.c
+@@ -19,7 +19,9 @@
+ #include "socket.c"
+ #include <unistd.h>
+ #include <sys/param.h>
+-#include <rpc/types.h>
++#ifndef __QNX__
++#include <rpc/types.h>  /* unused; QNX 8.0 has no Sun RPC headers */
++#endif
+ #include <getopt.h>
+ #include <strings.h>
+ #include <time.h>
+diff --git a/WebServer/base/FileUtil.cpp b/WebServer/base/FileUtil.cpp
+index 6963038..287607b 100755
+--- a/WebServer/base/FileUtil.cpp
++++ b/WebServer/base/FileUtil.cpp
+@@ -12,7 +12,7 @@ using namespace std;
+ 
+ AppendFile::AppendFile(string filename) : fp_(fopen(filename.c_str(), "ae")) {
+   // 用户提供缓冲区
+-  setbuffer(fp_, buffer_, sizeof buffer_);
++  setvbuf(fp_, buffer_, _IOFBF, sizeof buffer_);  // setbuffer() is glibc/BSD only
+ }
+ 
+ AppendFile::~AppendFile() { fclose(fp_); }
+@@ -35,5 +35,5 @@ void AppendFile::append(const char* logline, const size_t len) {
+ void AppendFile::flush() { fflush(fp_); }
+ 
+ size_t AppendFile::write(const char* logline, size_t len) {
+-  return fwrite_unlocked(logline, 1, len, fp_);
++  return fwrite(logline, 1, len, fp_);  // fwrite_unlocked() is glibc only
+ }
+\ No newline at end of file
+diff --git a/WebServer/base/Thread.cpp b/WebServer/base/Thread.cpp
+index c021f85..9f64f48 100755
+--- a/WebServer/base/Thread.cpp
++++ b/WebServer/base/Thread.cpp
+@@ -3,10 +3,14 @@
+ #include "Thread.h"
+ #include <assert.h>
+ #include <errno.h>
++#ifdef __linux__
+ #include <linux/unistd.h>
++#endif
+ #include <stdint.h>
+ #include <stdio.h>
++#ifdef __linux__
+ #include <sys/prctl.h>
++#endif
+ #include <sys/types.h>
+ #include <unistd.h>
+ #include <memory>
+@@ -23,7 +27,11 @@ __thread int t_tidStringLength = 6;
+ __thread const char* t_threadName = "default";
+ }
+ 
++#ifdef __QNX__
++#include <process.h>  // QNX 8.0 has gettid()
++#else
+ pid_t gettid() { return static_cast<pid_t>(::syscall(SYS_gettid)); }
++#endif
+ 
+ void CurrentThread::cacheTid() {
+   if (t_cachedTid == 0) {
+@@ -52,7 +60,11 @@ struct ThreadData {
+     latch_ = NULL;
+ 
+     CurrentThread::t_threadName = name_.empty() ? "Thread" : name_.c_str();
++#ifdef __QNX__
++    pthread_setname_np(pthread_self(), CurrentThread::t_threadName);
++#else
+     prctl(PR_SET_NAME, CurrentThread::t_threadName);
++#endif
+ 
+     func_();
+     CurrentThread::t_threadName = "finished";
+diff --git a/WebServer/base/Thread.h b/WebServer/base/Thread.h
+index cb908dc..993576e 100755
+--- a/WebServer/base/Thread.h
++++ b/WebServer/base/Thread.h
+@@ -2,7 +2,9 @@
+ // @Email xxbbb@vip.qq.com
+ #pragma once
+ #include <pthread.h>
++#ifdef __linux__
+ #include <sys/syscall.h>
++#endif
+ #include <unistd.h>
+ #include <functional>
+ #include <memory>

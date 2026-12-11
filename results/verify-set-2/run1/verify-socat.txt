@@ -1,0 +1,13 @@
+portscout verify: socat-1.8.0.3   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 75 from autotools configured for QNX 8.0 (x86_64); qcc compiled 72, host gcc 74
+precision 14.3% per rule+file (1 of 7 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 14.3% (1 of 7); likely-optional bucket: 0 of 16 confirmed
+recall 40.0% (2 of 5 QNX-only errors); root causes 2/5 = 40.0% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 40.0% and 1 confirmed findings (strict: 1)
+findings: 31  confirmed 1  not confirmed 22  not compiled 0  runtime (not checkable by compiling) 0  not checkable 8
+configured scan (qcc's own macros for 144 files): 54 -> 31 findings; not confirmed 48 -> 22
+  socat.c:396  'act' undeclared (first use in this function)  [MISSED]
+  sysutils.c:513  undefined reference to 'regcomp': on QNX 8.0 it is in libregex.so, not libc  [found by PS605]
+  sysutils.c:517  undefined reference to 'regexec': on QNX 8.0 it is in libregex.so, not libc  [found by PS605]
+  xio-termios.c:233  'FLUSHO' undeclared here (not in a function); did you mean 'OPT_FLUSHO'?  [MISSED]
+  xioopts.c:2313  implicit declaration of function 'Strtol'; did you mean 'strtol'? [-Werror=implicit-function-declara  [MISSED]

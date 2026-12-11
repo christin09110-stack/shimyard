@@ -1,0 +1,2 @@
+42 compile units (each file on its own (CMake configure failed for QNX and the host))
+qcc compiled 5/42; host gcc 33/42

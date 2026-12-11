@@ -1,0 +1,9 @@
+# malloc(0) / realloc(NULL, 0) on the QNX 8.0 QEMU target (x86_64), 2026-11-13
+$ cat m0.c
+#include <stdio.h>
+#include <stdlib.h>
+int main(void){void *p=malloc(0); void *q=realloc(NULL,0); printf("malloc(0)=%s realloc(NULL,0)=%s\n", p?"non-NULL":"NULL", q?"non-NULL":"NULL"); return 0;}
+$ qcc -Vgcc_ntox86_64 m0.c -o m0   # on the host
+$ ssh target 'uname -a; /tmp/m0'
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+malloc(0)=non-NULL realloc(NULL,0)=non-NULL

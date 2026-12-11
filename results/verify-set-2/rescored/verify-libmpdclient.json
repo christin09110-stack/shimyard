@@ -1,0 +1,987 @@
+{
+ "tool": "portscout verify",
+ "project": "libmpdclient-2.22",
+ "root": "~/src/qnx/_clones/verify-set-2/libmpdclient-2.22",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "Meson configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ meson setup /tmp/portscout-verify-uugeskle/build-qnx ~/src/qnx/_clones/verify-set-2/libmpdclient-2.22 --cross-file /tmp/portscout-verify-uugeskle/qnx-x86_64.cross -Ddocumentation=false",
+  "Found pkg-config: NO",
+  "Build targets in project: 2",
+  "",
+  "libmpdclient 2.22",
+  "",
+  "  User defined options",
+  "    Cross files  : /tmp/portscout-verify-uugeskle/qnx-x86_64.cross",
+  "    documentation: false",
+  "",
+  "Found ninja-1.13.2 at /usr/bin/ninja",
+  "",
+  "Generating targets:   0%|          | 0/2 eta ?",
+  "                                              ",
+  "",
+  "Writing build.ninja:   0%|          | 0/87 eta ?",
+  "$ meson setup /tmp/portscout-verify-uugeskle/build-host ~/src/qnx/_clones/verify-set-2/libmpdclient-2.22 -Ddocumentation=false",
+  "Configuring version.h using configuration",
+  "Found pkg-config: YES (/usr/bin/pkg-config) 2.5.1",
+  "Build targets in project: 2",
+  "",
+  "libmpdclient 2.22",
+  "",
+  "  User defined options",
+  "    documentation: false",
+  "",
+  "Found ninja-1.13.2 at /usr/bin/ninja",
+  "",
+  "Generating targets:   0%|          | 0/2 eta ?",
+  "                                              ",
+  "",
+  "Writing build.ninja:   0%|          | 0/87 eta ?"
+ ],
+ "build_links": [
+  "gcc_s",
+  "mpdclient"
+ ],
+ "units": [
+  {
+   "source": "src/async.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/audio_format.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/ierror.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/resolver.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/capabilities.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/connection.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/database.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/directory.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/rdirectory.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/error.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/fd_util.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/fingerprint.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/output.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/coutput.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/entity.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/idle.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/iso8601.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/kvlist.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/list.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/mixer.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/mount.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/cmount.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/neighbor.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/cneighbor.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/parser.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/password.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/player.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/playlist.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/rplaylist.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/cplaylist.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/queue.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/quote.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/recv.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/replay_gain.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/response.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/run.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/search.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/send.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/socket.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/song.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/status.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/cstatus.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/stats.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/cstats.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sync.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/tag.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sticker.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/settings.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/message.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/cmessage.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/partition.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/cpartition.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/binary.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/albumart.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/readpicture.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/position.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/example.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "missing_dependencies": [],
+ "rescored": "revised scorer on the frozen findings and errors; scan not re-run",
+ "frozen_summary": {
+  "units": 57,
+  "qcc_ok": 42,
+  "host_ok": 57,
+  "findings": 5,
+  "confirmed": 2,
+  "not confirmed": 2,
+  "not compiled": 0,
+  "not checkable": 1,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.5,
+  "groups_confirmed": 2,
+  "groups_judged": 4,
+  "precision": 0.5,
+  "judged": 4,
+  "confirmed_main": 2,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 18,
+  "found": 18,
+  "missed": 0,
+  "recall": 1.0,
+  "root_errors": 18,
+  "root_found": 18,
+  "root_recall": 1.0,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 1.0,
+   "confirmed": 2
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 114,
+   "findings_unconfigured": 5,
+   "findings_configured": 5,
+   "unconfigured_not_confirmed": 2,
+   "configured_not_confirmed": 2
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "summary": {
+  "units": 57,
+  "qcc_ok": 42,
+  "host_ok": 57,
+  "findings": 5,
+  "confirmed": 2,
+  "not confirmed": 2,
+  "not compiled": 0,
+  "not checkable": 1,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.5,
+  "groups_confirmed": 2,
+  "groups_judged": 4,
+  "precision": 0.5,
+  "judged": 4,
+  "confirmed_main": 2,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 2,
+  "causes_found": 2,
+  "cause_recall": 1.0,
+  "qnx_only_errors": 18,
+  "found": 18,
+  "missed": 0,
+  "recall": 1.0,
+  "line_found": 0,
+  "line_recall": 0.0,
+  "root_errors": 18,
+  "root_found": 18,
+  "root_recall": 1.0,
+  "host_baseline": 1.0,
+  "scored": true,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 15,
+   "errors_cleared": 15,
+   "frozen_errors_reproduced": [
+    15,
+    15
+   ]
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "src/ierror.c",
+   "line": 30,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ierror.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/directory.c",
+   "line": 42,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/directory.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/fd_util.c",
+   "line": 32,
+   "kind": "compile",
+   "symbol": "fcntl",
+   "message": "implicit declaration of function 'fcntl' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/fd_util.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/output.c",
+   "line": 54,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/output.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/kvlist.c",
+   "line": 77,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strndup'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/kvlist.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/mount.c",
+   "line": 28,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/mount.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/neighbor.c",
+   "line": 28,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/neighbor.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/playlist.c",
+   "line": 37,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/playlist.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/search.c",
+   "line": 32,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/search.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/socket.c",
+   "line": 171,
+   "kind": "compile",
+   "symbol": "close",
+   "message": "implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/socket.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/song.c",
+   "line": 107,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/song.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/status.c",
+   "line": 282,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/status.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/settings.c",
+   "line": 117,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/settings.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/message.c",
+   "line": 32,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/message.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/partition.c",
+   "line": 28,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/partition.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "src/resolver.c",
+   "line": 109,
+   "kind": "link-needs-lib",
+   "symbol": "gethostbyname",
+   "message": "undefined reference to 'gethostbyname': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/resolver.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ],
+   "credit": {
+    "PS604": "library"
+   },
+   "cleared_by_qnx_source": false,
+   "cause": "library: libsocket"
+  },
+  {
+   "path": "src/async.c",
+   "line": 179,
+   "kind": "link-needs-lib",
+   "symbol": "recv",
+   "message": "undefined reference to 'recv': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/async.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ],
+   "credit": {
+    "PS604": "library"
+   },
+   "cleared_by_qnx_source": false,
+   "cause": "library: libsocket"
+  },
+  {
+   "path": "src/async.c",
+   "line": 216,
+   "kind": "link-needs-lib",
+   "symbol": "send",
+   "message": "undefined reference to 'send': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/async.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ],
+   "credit": {
+    "PS604": "library"
+   },
+   "cleared_by_qnx_source": false,
+   "cause": "library: libsocket"
+  }
+ ],
+ "findings": [
+  {
+   "rule": "PS227",
+   "severity": "warning",
+   "path": "meson.build",
+   "line": 4,
+   "column": 6,
+   "end_line": 4,
+   "snippet": "'c_std=c99',",
+   "message": "`c_std=c99`: in strict ISO mode QNX's headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf's AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared.",
+   "symbol": "c_std=c99",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For QNX add -D_QNX_SOURCE (or -D_POSIX_C_SOURCE=200809L) to the compile flags, or use the gnu99/gnu11 dialect (CMAKE_C_EXTENSIONS ON).",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS608",
+   "severity": "warning",
+   "path": "meson.build",
+   "line": 75,
+   "column": 4,
+   "end_line": 75,
+   "snippet": "if host_machine.system() == 'linux' and cc.has_link_argument('-Wl,--version-script=' + join_paths(project_root, 'test.ld'))",
+   "message": "`host_machine.system() == 'linux'`: meson reports 'qnx' on QNX, so this branch is skipped there.",
+   "symbol": "host_machine.system() == 'linux'",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Add 'qnx' where it should share the Linux branch, or add a QNX branch.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "src/fd_util.c",
+   "line": 87,
+   "column": 1,
+   "end_line": 87,
+   "snippet": "fd = socket(domain, type, protocol);",
+   "message": "Sources call `socket`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "socket",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "confirmed",
+   "compiler": "undefined reference to 'gethostbyname': on QNX 8.0 it is in libsocket.so, not libc"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "src/socket.h",
+   "line": 61,
+   "column": 66,
+   "end_line": 61,
+   "snippet": "mpd_socket_connect(const char *host, unsigned port, const struct timeval *tv,",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 3 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!defined(MPD_SOCKET_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "src/sync.h",
+   "line": 58,
+   "column": 57,
+   "end_line": 58,
+   "snippet": "mpd_sync_recv_raw(struct mpd_async *async, const struct timeval *tv,",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 11 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!defined(MPD_SYNC_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  }
+ ]
+}

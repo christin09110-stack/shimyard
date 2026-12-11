@@ -1,0 +1,30 @@
+portscout verify: libuev-2.4.1   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 11 from autotools configured for QNX 8.0 (x86_64); qcc compiled 0, host gcc 8
+WARNING: host gcc compiled only 8 of 11 units (73%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 41  confirmed 25  not confirmed 4  not compiled 0  runtime (not checkable by compiling) 0  not checkable 12
+  header: sys/epoll.h  (26 errors)  [found by PS101,PS102]
+      src/private.h:29  sys/epoll.h: No such file or directory
+      src/uev.c:33  sys/epoll.h: No such file or directory
+      src/private.h:83  unknown type name 'uint32_t'
+      ... 23 more of this cause
+  header: sys/timerfd.h  (10 errors)  [found by PS104]
+      src/cron.c:27  sys/timerfd.h: No such file or directory
+      src/timer.c:26  sys/timerfd.h: No such file or directory
+      src/cron.c:66  unknown type name 'time_t'
+      ... 7 more of this cause
+  header: sys/signalfd.h  (6 errors)  [found by PS105]
+      src/private.h:30  sys/signalfd.h: No such file or directory
+      src/signal.c:27  sys/signalfd.h: No such file or directory
+      src/uev.c:36  sys/signalfd.h: No such file or directory
+      ... 3 more of this cause
+  header: sys/eventfd.h  (5 errors)  [found by PS103]
+      src/event.c:26  sys/eventfd.h: No such file or directory
+      src/event.c:56  implicit declaration of function 'eventfd' [-Werror=implicit-function-declaration]
+      src/event.c:56  'EFD_NONBLOCK' undeclared (first use in this function); did you mean 'UEV_NONBLOCK'?
+      ... 2 more of this cause
+  error: src/uev.c:ev  (1 error)  [MISSED]
+      src/uev.c:96  storage size of 'ev' isn't known
+  error: src/uev.c:fdsi  (1 error)  [found by PS105]
+      src/uev.c:365  storage size of 'fdsi' isn't known
+  error: src/uev.h:siginfo  (1 error)  [found by PS105]
+      src/uev.h:83  field 'siginfo' has incomplete type

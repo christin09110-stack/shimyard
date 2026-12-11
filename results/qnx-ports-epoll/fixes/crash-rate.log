@@ -1,0 +1,2 @@
+base exit codes (139 SIGSEGV, 134 SIGABRT, 1 = ran to the end with failures): 139 139 139 139 139 139 139 139 139 139
+close exit codes (139 SIGSEGV, 134 SIGABRT, 1 = ran to the end with failures): 1 1 1 1 1 1 1 1 1 1

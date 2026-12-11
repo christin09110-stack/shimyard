@@ -1,0 +1,71 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/verify-set/tinyproxy-1.11.2</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/verify-set/tinyproxy-1.11.2 · 95 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>2</b><span>errors</span></div><div><b>4</b><span>warnings</span></div>
+<div><b>2</b><span>notes</span></div><div><b>0</b><span>likely optional</span></div><div><b>2.8</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 3 inside a branch QNX never compiles.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS603"><span class="dot error"></span>C90/C89 language standard</a><span>1.0</span></li><li><a href="#PS211"><span class="dot warning"></span>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</a><span>0.8</span></li><li><a href="#PS210"><span class="dot warning"></span>select()/fd_set used without &lt;sys/select.h&gt;</a><span>0.5</span></li><li><a href="#PS605"><span class="dot warning"></span>regcomp() but no libregex on the link line</a><span>0.5</span></li><li><a href="#PS504"><span class="dot note"></span>Periodic loop paced with relative sleeps</a><span>0.0</span></li></ol></nav>
+<section class="issue error" id="PS603">
+<header><span class=sev>error</span><h2>C90/C89 language standard</h2><span class=id>PS603</span>
+<span class=pts>1.0 pts</span></header>
+<p class=msg>`-std=c89`: QNX system headers use the C99 inline keyword, so every file fails at the first #include &lt;stdlib.h&gt;.</p><p class=msg>`-ansi`: QNX system headers use the C99 inline keyword, so every file fails at the first #include &lt;stdlib.h&gt;.</p><p class=fix>Build with -std=c99 or newer; if CMAKE_C_STANDARD is a cache variable, pass -DCMAKE_C_STANDARD=99 instead of patching (cJSON port; QNX agent-skills notes).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>configure.ac</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/configure.ac">152</a> <a href="file://~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/configure.ac">152</a></td><td class=snip>DESIRED_FLAGS=&quot;-fdiagnostics-show-option -Wall -Wextra -Wno-unused-parameter -Wmissing-prototypes -Wstrict-pro</td></tr></tbody></table>
+<footer>2 findings in 1 files · Build system · basis: skill
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue warning" id="PS211">
+<header><span class=sev>warning</span><h2>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</h2><span class=id>PS211</span>
+<span class=pts>0.8 pts</span></header>
+<p class=msg>`timeval` is used but &lt;sys/time.h&gt; is never included; on QNX struct timeval is only declared there.</p><p class=fix>Add #include &lt;sys/time.h&gt; (valkey, emacs, libssh2 ports).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/mypoll.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/src/mypoll.c">15</a></td><td class=snip>struct timeval tv = {0}, *t = 0;</td></tr><tr><td class=path>src/sock.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/src/sock.c">122</a></td><td class=snip>struct timeval tv;</td></tr></tbody></table>
+<footer>2 findings in 2 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS210">
+<header><span class=sev>warning</span><h2>select()/fd_set used without &lt;sys/select.h&gt;</h2><span class=id>PS210</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`select` is used but this file never includes &lt;sys/select.h&gt;; glibc pulls it in indirectly, QNX does not.</p><p class=fix>Add #include &lt;sys/select.h&gt; (fakeroot and p11-kit ports).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/mypoll.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/src/mypoll.c">33</a></td><td class=snip>ret = select(maxfd+1, r, w, 0, t);</td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/select.html">select.html</a></footer></section><section class="issue warning" id="PS605">
+<header><span class=sev>warning</span><h2>regcomp() but no libregex on the link line</h2><span class=id>PS605</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>Sources call `regexec`, but no build file links libregex; on QNX regex is a separate library.</p><p class=fix>Add -lregex on QNX (bash port).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/conf.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/src/conf.c">410</a></td><td class=snip>if (!regexec</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue note" id="PS504">
+<header><span class=sev>note</span><h2>Periodic loop paced with relative sleeps</h2><span class=id>PS504</span>
+<span class=pts>0.0 pts</span></header>
+<p class=msg>`usleep` inside a loop drifts by the loop&#x27;s own run time each cycle.</p><p class=fix>For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/child.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/src/child.c">114</a> <a href="file://~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/src/child.c">190</a></td><td class=snip>usleep(16);</td></tr></tbody></table>
+<footer>2 findings in 1 files · Real-time readiness · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_nanosleep.html">clock_nanosleep.html</a></footer></section>
+</main></html>

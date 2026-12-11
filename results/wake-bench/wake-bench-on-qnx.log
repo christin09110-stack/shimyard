@@ -1,0 +1,26 @@
+# 2026-12-11T15:18:14Z qcc -Vgcc_ntox86_64 (gcc 12.2.0) -O2, ssh port 2265
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+shim eventfd+epoll   idle=0    round trips=20000  median 28.4 us  p99 53.6 us  max 403.1 us
+baseline pipe+poll   idle=0    round trips=20000  median 25.4 us  p99 44.8 us  max 659.6 us
+shim eventfd+epoll   idle=0    round trips=20000  median 28.0 us  p99 53.9 us  max 314.6 us
+baseline pipe+poll   idle=0    round trips=20000  median 23.0 us  p99 40.8 us  max 276.4 us
+shim eventfd+epoll   idle=0    round trips=20000  median 27.7 us  p99 48.3 us  max 313.3 us
+baseline pipe+poll   idle=0    round trips=20000  median 22.2 us  p99 41.0 us  max 131.0 us
+shim eventfd+epoll   idle=16   round trips=20000  median 117.1 us  p99 177.1 us  max 644.2 us
+baseline pipe+poll   idle=16   round trips=20000  median 114.7 us  p99 170.4 us  max 340.8 us
+shim eventfd+epoll   idle=16   round trips=20000  median 117.7 us  p99 172.4 us  max 533.9 us
+baseline pipe+poll   idle=16   round trips=20000  median 116.7 us  p99 173.3 us  max 370.4 us
+shim eventfd+epoll   idle=16   round trips=20000  median 121.2 us  p99 178.9 us  max 434.5 us
+baseline pipe+poll   idle=16   round trips=20000  median 117.1 us  p99 198.2 us  max 753.6 us
+shim eventfd+epoll   idle=64   round trips=20000  median 433.2 us  p99 639.2 us  max 2165.7 us
+baseline pipe+poll   idle=64   round trips=20000  median 422.0 us  p99 585.3 us  max 1075.4 us
+shim eventfd+epoll   idle=64   round trips=20000  median 431.0 us  p99 610.1 us  max 1429.4 us
+baseline pipe+poll   idle=64   round trips=20000  median 416.2 us  p99 564.2 us  max 1354.0 us
+shim eventfd+epoll   idle=64   round trips=20000  median 426.8 us  p99 593.0 us  max 1507.7 us
+baseline pipe+poll   idle=64   round trips=20000  median 429.6 us  p99 589.1 us  max 1215.3 us
+shim eventfd+epoll   idle=256  round trips=20000  median 3157.0 us  p99 4437.1 us  max 7669.1 us
+baseline pipe+poll   idle=256  round trips=20000  median 3223.4 us  p99 4336.1 us  max 7335.2 us
+shim eventfd+epoll   idle=256  round trips=20000  median 3184.8 us  p99 4079.2 us  max 8263.4 us
+baseline pipe+poll   idle=256  round trips=20000  median 3165.5 us  p99 4157.2 us  max 11228.9 us
+shim eventfd+epoll   idle=256  round trips=20000  median 3112.4 us  p99 4101.9 us  max 8377.3 us
+baseline pipe+poll   idle=256  round trips=20000  median 3044.2 us  p99 4082.5 us  max 7608.7 us

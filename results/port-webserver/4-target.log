@@ -1,0 +1,20 @@
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x3938a9a000)
+	libc++.so.2 => /system/lib/libc++.so.2 (0x3938ae9000)
+	libm.so.3 => /proc/boot/libm.so.3 (0x3938c2a000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x3938c63000)
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x3938d16000)
+     pid tid thread name          prio STATE         
+ 3256341   1 1                     10r SIGWAITINFO   
+ 3256341   2 EventLoopThread       10r SIGWAITINFO   
+ 3256341   3 EventLoopThread       10r SIGWAITINFO   
+ 3256341   4 EventLoopThread       10r SIGWAITINFO   
+ 3256341   5 EventLoopThread       10r SIGWAITINFO   
+HTTP/1.1 200 OK
+Content-type: text/plain
+
+Hello World
+Webbench - Simple Web Benchmark 1.5
+Copyright (c) Radim Kolar 1997-2004, GPL Open Source Software.
+Speed=2068326 pages/min, 1930432 bytes/sec.
+Requests: 344721 susceed, 0 failed.

@@ -1,0 +1,49 @@
+portscout verify: can-utils 834ceef  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 55 from CMake configured for QNX 8.0 (x86_64); qcc compiled 0, host gcc 55
+precision 73.5% per rule+file (61 of 83 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 82.6% (152 of 184); likely-optional bucket: 0 of 0 confirmed
+recall 41.3% (74 of 179 QNX-only errors); root causes 36/83 = 43.4% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 41.3% and 159 confirmed findings (strict: 152)
+findings: 473  confirmed 152  not confirmed 32  not compiled 47  runtime (not checkable by compiling) 233  not checkable 9
+configured scan (qcc's own macros for 88 files): 479 -> 473 findings; not confirmed 32 -> 32
+  bcmserver.c:251  'struct ifreq' has no member named 'ifr_ifindex'  [MISSED]
+  bcmserver.c:252  'SIOCGIFNAME' undeclared (first use in this function); did you mean 'SIOCSIFNAME'?  [MISSED]
+  calc-bit-timing/can-calc-bit-timing.c:1349  implicit declaration of function 'get_cia_sample_point' [-Werror=implicit-function-declaration]  [MISSED]
+  calc-bit-timing/compat.h:11  linux/types.h: No such file or directory  [found by PS111]
+      calc-bit-timing/compat.h:11  unknown type name '__u32'  [found by PS111]
+      calc-bit-timing/compat.h:17  unknown type name '__u64'  [MISSED]
+      calc-bit-timing/compat.h:18  unknown type name '__u32'  [MISSED]
+      calc-bit-timing/can-calc-bit-timing.c:1214  unknown type name '__u32'  [MISSED]
+  canbusload.c:291  implicit declaration of function 'MIN'; did you mean 'VMIN'? [-Werror=implicit-function-declaration]  [found by PS226]
+  canbusload.c:292  implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]  [found by PS226]
+  candump.c:57  sys/epoll.h: No such file or directory  [found by PS101]
+      candump.c:197  'SIOCGIFNAME' undeclared (first use in this function); did you mean 'SIOCSIFNAME'?  [MISSED]
+      candump.c:306  array type has incomplete element type 'struct epoll_event'  [MISSED]
+      candump.c:308  'EPOLLIN' undeclared (first use in this function)  [MISSED]
+      candump.c:508  implicit declaration of function 'epoll_create' [-Werror=implicit-function-declaration]  [found by PS101]
+      candump.c:528  implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]  [found by PS101]
+      candump.c:528  'EPOLL_CTL_ADD' undeclared (first use in this function)  [found by PS101]
+      candump.c:748  implicit declaration of function 'epoll_wait' [-Werror=implicit-function-declaration]  [found by PS101]
+  candump.c:196  'struct ifreq' has no member named 'ifr_ifindex'  [MISSED]
+  candump.c:307  variable 'event_setup' has initializer but incomplete type  [MISSED]
+  candump.c:644  'SO_RCVBUFFORCE' undeclared (first use in this function); did you mean 'SO_RCVBUF'?  [MISSED]
+  candump.c:837  expected ';' before 'frames'  [MISSED]
+  candump.c:841  'frames' undeclared (first use in this function); did you mean 'fname'?  [MISSED]
+  canerrsim.c:550  'struct ifreq' has no member named 'ifr_ifindex'  [MISSED]
+  canfdtest.c:325  'MSG_CONFIRM' undeclared (first use in this function)  [MISSED]
+  cangen.c:274  'SO_MARK' undeclared (first use in this function); did you mean 'SA_MASK'?  [MISSED]
+  cangen.c:754  'struct ifreq' has no member named 'ifr_ifindex'  [MISSED]
+  cangen.c:770  'SO_PRIORITY' undeclared (first use in this function)  [MISSED]
+  cangw.c:47  linux/types.h: No such file or directory  [found by PS111]
+      cangw.c:67  unknown type name '__u8'  [MISSED]
+      cangw.c:481  unknown type name '__u32'; did you mean '__le32'?  [MISSED]
+      cangw.c:703  unknown type name '__u16'; did you mean 'u16'?  [MISSED]
+  cangw.c:49  linux/rtnetlink.h: No such file or directory  [found by PS111]
+      cangw.c:88  implicit declaration of function 'RTA_LENGTH' [-Werror=implicit-function-declaration]  [MISSED]
+      cangw.c:91  implicit declaration of function 'RTA_ALIGN'; did you mean 'NLA_ALIGN'? [-Werror=implicit-function-d  [MISSED]
+      cangw.c:97  invalid use of undefined type 'struct rtattr'  [MISSED]
+      cangw.c:99  implicit declaration of function 'RTA_DATA' [-Werror=implicit-function-declaration]  [MISSED]
+      cangw.c:531  implicit declaration of function 'RTA_OK'; did you mean 'R_OK'? [-Werror=implicit-function-declarati  [MISSED]
+      cangw.c:531  implicit declaration of function 'RTA_NEXT' [-Werror=implicit-function-declaration]  [MISSED]
+      cangw.c:896  'RTM_NEWROUTE' undeclared (first use in this function)  [MISSED]
+  ... 139 more in the JSON/HTML report

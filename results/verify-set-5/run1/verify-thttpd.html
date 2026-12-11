@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>portscout verify: thttpd-2.29</title>
+<style>:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--mute:#6b6355;--ok:#2d6a3e;--bad:#b3261e;--note:#3d5a80;
+--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#191712;--ink:#ece6d8;--rule:#3a352b;--mute:#a59d8c;--ok:#86c99a;--bad:#f0907a;--note:#9cb6d8}}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 16px 80px}
+h1{font:600 28px/1.2 var(--mono);margin:0 0 6px} h2{font-size:19px;margin:34px 0 8px}
+.sub{color:var(--mute);font:13px var(--mono);margin:0 0 22px}
+.stats{display:flex;flex-wrap:wrap;gap:30px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0}
+.stats b{display:block;font:600 32px/1 var(--mono)} .stats span{font-size:13px;color:var(--mute)}
+.warn{border-left:4px solid var(--bad);padding:8px 14px;margin:16px 0}
+.cap{font-size:13px;color:var(--mute);max-width:90ch}
+table{border-collapse:collapse;width:100%;font-size:13px} th{text-align:left;font:600 11px var(--mono);color:var(--mute);
+border-bottom:1px solid var(--rule);padding:3px 8px 3px 0} td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+td.w,td.k{font-family:var(--mono);white-space:nowrap} tr.casc td:first-child{padding-left:22px;color:var(--mute)}
+tr.cause td{font-weight:600;border-top:1px solid var(--rule);padding-top:8px}
+.f{color:var(--ok)} .m{color:var(--bad)} .wrap{overflow-x:auto} a{color:var(--note)}</style></head><body><main>
+<h1>thttpd-2.29 under qcc</h1>
+<p class=sub>~/src/qnx/_clones/verify-set-5/thttpd-2.29 @  · qcc 12.2.0,gcc_ntox86_64 · units from each file on its own (autotools configure failed for QNX and the host) ·
+qcc compiled 8 of 13, host gcc 15.2.0 compiled 8 · <a href="verify-thttpd-scan.html">scan report</a></p>
+<p class=warn>host gcc compiled only 8 of 13 units (62%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.</p><div class=stats></div><p class=cap></p>
+<h2>QNX-only compiler errors, by root cause</h2><div class=wrap><table><tr><th>where</th><th>kind</th><th>qcc says</th>
+<th>scan</th></tr><tr class=cause><td colspan=3>error: libhttpd.c:bzero · 1 error</td><td class='f'>PS236</td></tr><tr class='casc'><td class=w>libhttpd.c:443</td><td class=k>compile</td><td>implicit declaration of function &#x27;bzero&#x27; [-Werror=implicit-function-declaration]</td><td class='f'>PS236</td></tr></table></div>
+<h2>Scan findings (configured with qcc's macros)</h2><div class=wrap><table><tr><th>rule</th><th>where</th><th>symbol</th>
+<th>status</th><th>matching error</th></tr><tr><td class=k>PS236</td><td class=w>libhttpd.c:443</td><td>bzero</td><td class=k>confirmed</td><td>implicit declaration of function &#x27;bzero&#x27; [-Werror=implicit-function-declaration]</td></tr><tr><td class=k>PS612</td><td class=w>config.sub:1</td><td>config.sub</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS501</td><td class=w>libhttpd.c:2781</td><td>nice</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS504</td><td class=w>libhttpd.c:3217</td><td>sleep</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS504</td><td class=w>libhttpd.c:3286</td><td>sleep</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS504</td><td class=w>libhttpd.c:3362</td><td>sleep</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS501</td><td class=w>libhttpd.c:3533</td><td>nice</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS504</td><td class=w>libhttpd.c:4228</td><td>sleep</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS504</td><td class=w>libhttpd.c:4256</td><td>sleep</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS227</td><td class=w>configure.in:21</td><td>-ansi</td><td class=k>not confirmed</td><td></td></tr><tr><td class=k>PS603</td><td class=w>configure.in:21</td><td>-ansi</td><td class=k>not confirmed</td><td></td></tr><tr><td class=k>PS211</td><td class=w>mmc.h:47</td><td>timeval</td><td class=k>not confirmed</td><td></td></tr></table></div></main></body></html>

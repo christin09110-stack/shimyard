@@ -1,0 +1,38 @@
+# 2026-12-11T16:16:29Z qcc -Vgcc_ntox86_64 (gcc 12.2.0) -O2, ssh port 2265
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+shim eventfd+epoll ionotify idle=0    round trips=20000  median 35.2 us  p99 59.1 us  max 192.0 us
+shim eventfd+epoll poll     idle=0    round trips=20000  median 31.1 us  p99 59.1 us  max 234.1 us
+baseline pipe+poll          idle=0    round trips=20000  median 26.1 us  p99 49.7 us  max 423.5 us
+shim eventfd+epoll ionotify idle=0    round trips=20000  median 34.8 us  p99 62.2 us  max 366.5 us
+shim eventfd+epoll poll     idle=0    round trips=20000  median 32.0 us  p99 59.9 us  max 142.0 us
+baseline pipe+poll          idle=0    round trips=20000  median 24.4 us  p99 45.1 us  max 80.6 us
+shim eventfd+epoll ionotify idle=0    round trips=20000  median 34.4 us  p99 58.8 us  max 145.8 us
+shim eventfd+epoll poll     idle=0    round trips=20000  median 29.3 us  p99 56.2 us  max 121.7 us
+baseline pipe+poll          idle=0    round trips=20000  median 25.9 us  p99 48.6 us  max 235.5 us
+shim eventfd+epoll ionotify idle=16   round trips=20000  median 35.0 us  p99 59.6 us  max 134.3 us
+shim eventfd+epoll poll     idle=16   round trips=20000  median 124.3 us  p99 205.2 us  max 685.8 us
+baseline pipe+poll          idle=16   round trips=20000  median 127.8 us  p99 201.3 us  max 504.5 us
+shim eventfd+epoll ionotify idle=16   round trips=20000  median 36.0 us  p99 63.6 us  max 455.7 us
+shim eventfd+epoll poll     idle=16   round trips=20000  median 128.6 us  p99 205.3 us  max 565.6 us
+baseline pipe+poll          idle=16   round trips=20000  median 124.1 us  p99 190.9 us  max 750.5 us
+shim eventfd+epoll ionotify idle=16   round trips=20000  median 35.0 us  p99 61.1 us  max 481.5 us
+shim eventfd+epoll poll     idle=16   round trips=20000  median 132.9 us  p99 203.7 us  max 919.0 us
+baseline pipe+poll          idle=16   round trips=20000  median 124.7 us  p99 194.2 us  max 423.8 us
+shim eventfd+epoll ionotify idle=64   round trips=20000  median 35.5 us  p99 60.9 us  max 180.0 us
+shim eventfd+epoll poll     idle=64   round trips=20000  median 456.4 us  p99 623.6 us  max 1448.0 us
+baseline pipe+poll          idle=64   round trips=20000  median 439.0 us  p99 606.1 us  max 2366.8 us
+shim eventfd+epoll ionotify idle=64   round trips=20000  median 35.5 us  p99 60.1 us  max 486.7 us
+shim eventfd+epoll poll     idle=64   round trips=20000  median 453.9 us  p99 608.2 us  max 2324.2 us
+baseline pipe+poll          idle=64   round trips=20000  median 440.9 us  p99 610.7 us  max 1268.0 us
+shim eventfd+epoll ionotify idle=64   round trips=20000  median 34.1 us  p99 61.2 us  max 144.9 us
+shim eventfd+epoll poll     idle=64   round trips=20000  median 447.2 us  p99 614.5 us  max 1436.8 us
+baseline pipe+poll          idle=64   round trips=20000  median 434.5 us  p99 602.6 us  max 1496.1 us
+shim eventfd+epoll ionotify idle=256  round trips=20000  median 33.9 us  p99 59.1 us  max 491.0 us
+shim eventfd+epoll poll     idle=256  round trips=20000  median 3259.9 us  p99 4225.4 us  max 10494.8 us
+baseline pipe+poll          idle=256  round trips=20000  median 3319.9 us  p99 4313.4 us  max 8415.1 us
+shim eventfd+epoll ionotify idle=256  round trips=20000  median 38.2 us  p99 68.4 us  max 227.3 us
+shim eventfd+epoll poll     idle=256  round trips=20000  median 3305.3 us  p99 4374.0 us  max 15407.3 us
+baseline pipe+poll          idle=256  round trips=20000  median 3102.6 us  p99 4145.3 us  max 13881.9 us
+shim eventfd+epoll ionotify idle=256  round trips=20000  median 34.6 us  p99 57.1 us  max 521.4 us
+shim eventfd+epoll poll     idle=256  round trips=20000  median 3187.5 us  p99 4384.5 us  max 18010.1 us
+baseline pipe+poll          idle=256  round trips=20000  median 3097.9 us  p99 4104.7 us  max 10439.6 us

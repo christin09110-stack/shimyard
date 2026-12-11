@@ -1,0 +1,40 @@
+wrote /tmp/scratch/portscout-r5/mc/microcom-2023.09.0/qnx_compat.h
+wrote /tmp/scratch/portscout-r5/mc/microcom-2023.09.0/qnx_serial.h
+# Libraries QNX keeps outside libc for the APIs this project uses: socket
+# (epoll, timerfd and eventfd are the qnx-ports shim libraries, e.g. github.com/qnx-ports/epoll; socket, regex and fsnotify ship with QNX 8.0)
+# CMake:
+if(QNX)
+  target_link_libraries(<target> PRIVATE socket)
+endif()
+# Meson:
+#   link_args : host_machine.system() == 'qnx' ? ['-lsocket'] : []
+# Make / autotools:
+#   LIBS += -lsocket
+
+== without portscout's header (expected to fail on B230400 and CRTSCTS)
+/tmp/scratch/portscout-r5/mc/microcom-2023.09.0/serial.c:105:19: error: 'B230400' undeclared here (not in a function); did you mean 'B2400'?
+/tmp/scratch/portscout-r5/mc/microcom-2023.09.0/serial.c:185:33: error: 'CRTSCTS' undeclared (first use in this function)
+== with qnx_compat.h and the configure arguments the findings name
+microcom built: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dyn
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+	libedit.so.0 => /system/lib/libedit.so.0 (0x219b4be000)
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x219b515000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x219b564000)
+	libregex.so.1 => /proc/boot/libregex.so.1 (0x219b617000)
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x219b62a000)
+=== 1. serial path: microcom on /dev/ttyp0 at 230400 baud, the pty master plays the device
+--- stty -a < /dev/ttyp0 while microcom holds it:
+Name:  /dev/ttyp0
+Type:  pseudo
+Opens: 2
+-parenb -parodd -parstk -cstopb -inpck +hupcl +cread +clocal +isig -icanon
++iexten -echo +echoe -echok +echoke -echonl -echoctl -noflsh -flusho +ignbrk
++brkint -ignpar -parmrk -istrip -inlcr -igncr -icrnl +imaxbel +opost -onlcr
+--- what microcom printed:
+device: hello from the other end of /dev/ptyp0
+device: line two
+--- microcom -l logfile:
+device: hello from the other end of /dev/ptyp0
+device: line two
+
+=== 2. telnet (RFC 2217) path over io-sock: microcom -t 10.0.2.2:2337 (the Linux host)

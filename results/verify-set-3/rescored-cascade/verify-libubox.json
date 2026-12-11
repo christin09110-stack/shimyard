@@ -1,0 +1,1326 @@
+{
+ "tool": "portscout verify",
+ "project": "libubox",
+ "root": "~/src/qnx/_clones/verify-set-3/libubox",
+ "commit": "a396f38",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "each file on its own (CMake configure failed for QNX and the host)",
+ "configure": {
+  "note": "the QNX CMake configure stopped at its first error; checks after it were never run"
+ },
+ "configure_log": [
+  "$ cmake -S ~/src/qnx/_clones/verify-set-3/libubox -B /tmp/portscout-verify-dt7g3h8b/build-qnx -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_LUA=OFF -DBUILD_EXAMPLES=OFF -DCMAKE_TOOLCHAIN_FILE=/tmp/portscout-verify-dt7g3h8b/qnx-x86_64.toolchain.cmake",
+  "-- Check for working C compiler: ~/qnx800/host/linux/x86_64/usr/bin/qcc - skipped",
+  "-- Detecting C compile features",
+  "-- Detecting C compile features - done",
+  "-- Found PkgConfig: /usr/bin/pkg-config (found version \"2.5.1\")",
+  "-- Checking for one of the modules 'json-c'",
+  "-- Looking for clock_gettime",
+  "-- Looking for clock_gettime - found",
+  "-- Looking for shm_open",
+  "-- Looking for shm_open - found",
+  "-- Checking for one of the modules 'lua5.1;lua-5.1'",
+  "-- Configuring incomplete, errors occurred!",
+  "CMake Error at /usr/share/cmake-4.2/Modules/FindPkgConfig.cmake:1203 (message):",
+  "  None of the required 'json-c' found",
+  "Call Stack (most recent call first):",
+  "  CMakeLists.txt:18 (PKG_SEARCH_MODULE)",
+  "$ cmake -S ~/src/qnx/_clones/verify-set-3/libubox -B /tmp/portscout-verify-dt7g3h8b/build-host -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_LUA=OFF -DBUILD_EXAMPLES=OFF",
+  "-- Check for working C compiler: /usr/bin/cc - skipped",
+  "-- Detecting C compile features",
+  "-- Detecting C compile features - done",
+  "-- Found PkgConfig: /usr/bin/pkg-config (found version \"2.5.1\")",
+  "-- Checking for one of the modules 'json-c'",
+  "-- Looking for clock_gettime",
+  "-- Looking for clock_gettime - found",
+  "-- Looking for shm_open",
+  "-- Looking for shm_open - found",
+  "-- Checking for one of the modules 'lua5.1;lua-5.1'",
+  "-- Configuring incomplete, errors occurred!",
+  "CMake Error at /usr/share/cmake-4.2/Modules/FindPkgConfig.cmake:1203 (message):",
+  "  None of the required 'json-c' found",
+  "Call Stack (most recent call first):",
+  "  CMakeLists.txt:18 (PKG_SEARCH_MODULE)"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "avl-cmp.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "avl.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "base64.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  },
+  {
+   "source": "blob.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "blobmsg.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "blobmsg_json.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 8
+  },
+  {
+   "source": "jshn.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 14
+  },
+  {
+   "source": "json_script.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "kvlist.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "md5.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "runqueue.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "safe_list.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "udebug-remote.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "udebug.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "ulog.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "uloop-epoll.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 51
+  },
+  {
+   "source": "uloop-kqueue.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 46
+  },
+  {
+   "source": "uloop.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 23
+  },
+  {
+   "source": "usock.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "ustream-fd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "ustream.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "utils.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "vlist.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "examples/json_script-example.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 5
+  },
+  {
+   "source": "examples/ustream-example.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "lua/uloop.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 54
+  },
+  {
+   "source": "tests/test-avl.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-b64.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-b64_decode.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-b64_encode.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-blob-buflen.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-blob-parse.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-blobmsg-format-json.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-blobmsg-parse.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-blobmsg-procd-instance.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-blobmsg-types.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-blobmsg.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-blobmsg_check_array.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-json-script.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 5
+  },
+  {
+   "source": "tests/test-list.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/test-runqueue.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "tests/fuzz/test-fuzz.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  }
+ ],
+ "summary": {
+  "units": 42,
+  "qcc_ok": 5,
+  "host_ok": 33,
+  "findings": 17,
+  "confirmed": 11,
+  "not confirmed": 1,
+  "not compiled": 1,
+  "not checkable": 4,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.5,
+  "groups_confirmed": 1,
+  "groups_judged": 2,
+  "precision": 0.5,
+  "judged": 2,
+  "confirmed_main": 1,
+  "optional": {
+   "judged": 10,
+   "confirmed": 10,
+   "precision": 1.0,
+   "groups": 5,
+   "groups_confirmed": 5,
+   "group_precision": 1.0
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 5,
+  "causes_found": 3,
+  "cause_recall": 0.6,
+  "qnx_only_errors": 24,
+  "found": 13,
+  "missed": 11,
+  "recall": 0.542,
+  "line_found": 12,
+  "line_recall": 0.5,
+  "root_errors": 5,
+  "root_found": 3,
+  "root_recall": 0.6,
+  "host_baseline": 0.786,
+  "scored": false,
+  "warning": "host gcc compiled only 33 of 42 units (79%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given",
+  "with_proximity": {
+   "recall": 0.542,
+   "confirmed": 11
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 63,
+   "findings_unconfigured": 17,
+   "findings_configured": 17,
+   "unconfigured_not_confirmed": 1,
+   "configured_not_confirmed": 1
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 37,
+   "errors_cleared": 0
+  },
+  "causes_before_cascade_rule": {
+   "causes": 5,
+   "causes_found": 3
+  },
+  "knock_on_folded": 0
+ },
+ "compiler_errors": [
+  {
+   "path": "utils.h",
+   "line": 88,
+   "kind": "header",
+   "symbol": "machine/endian.h",
+   "message": "machine/endian.h: No such file or directory",
+   "libs": [],
+   "unit": "avl-cmp.c",
+   "via": [
+    [
+     "blob.h",
+     29
+    ],
+    [
+     "avl-cmp.c",
+     18
+    ],
+    [
+     "base64.c",
+     70
+    ],
+    [
+     "blob.c",
+     21
+    ],
+    [
+     "blobmsg.h",
+     20
+    ],
+    [
+     "blobmsg.c",
+     18
+    ],
+    [
+     "blobmsg_json.c",
+     17
+    ],
+    [
+     "jshn.c",
+     29
+    ],
+    [
+     "json_script.h",
+     20
+    ],
+    [
+     "json_script.c",
+     20
+    ],
+    [
+     "kvlist.c",
+     21
+    ],
+    [
+     "md5.c",
+     56
+    ],
+    [
+     "safe_list.h",
+     30
+    ],
+    [
+     "runqueue.h",
+     23
+    ],
+    [
+     "runqueue.c",
+     21
+    ],
+    [
+     "safe_list.c",
+     19
+    ],
+    [
+     "udebug-priv.h",
+     21
+    ],
+    [
+     "udebug-remote.c",
+     18
+    ],
+    [
+     "udebug.c",
+     30
+    ],
+    [
+     "uloop.c",
+     33
+    ],
+    [
+     "usock.c",
+     35
+    ],
+    [
+     "utils.c",
+     25
+    ],
+    [
+     "examples/json_script-example.c",
+     5
+    ],
+    [
+     "tests/test-avl.c",
+     7
+    ],
+    [
+     "tests/test-b64.c",
+     5
+    ],
+    [
+     "tests/test-b64_decode.c",
+     1
+    ],
+    [
+     "tests/test-b64_encode.c",
+     1
+    ],
+    [
+     "tests/test-blob-buflen.c",
+     3
+    ],
+    [
+     "tests/test-blob-parse.c",
+     14
+    ],
+    [
+     "tests/test-blobmsg-format-json.c",
+     6
+    ],
+    [
+     "tests/test-blobmsg-parse.c",
+     6
+    ],
+    [
+     "tests/test-blobmsg-procd-instance.c",
+     6
+    ],
+    [
+     "tests/test-blobmsg-types.c",
+     7
+    ],
+    [
+     "tests/test-blobmsg.c",
+     7
+    ],
+    [
+     "tests/test-blobmsg_check_array.c",
+     3
+    ],
+    [
+     "tests/test-json-script.c",
+     5
+    ],
+    [
+     "tests/test-list.c",
+     6
+    ],
+    [
+     "tests/test-runqueue.c",
+     25
+    ],
+    [
+     "tests/fuzz/test-fuzz.c",
+     6
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: machine/endian.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: machine/endian.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop.c",
+   "line": 41,
+   "kind": "header",
+   "symbol": "sys/epoll.h",
+   "message": "sys/epoll.h: No such file or directory",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS101": "line"
+   },
+   "cause": "header: sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop.c",
+   "line": 42,
+   "kind": "header",
+   "symbol": "sys/timerfd.h",
+   "message": "sys/timerfd.h: No such file or directory",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ],
+   "cause_before_cascade_rule": "header: sys/timerfd.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 31,
+   "kind": "compile",
+   "symbol": "epoll_create",
+   "message": "implicit declaration of function 'epoll_create' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS101": "line"
+   },
+   "cause": "header: sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 41,
+   "kind": "compile",
+   "symbol": "ev",
+   "message": "storage size of 'ev' isn't known",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: uloop-epoll.c:ev",
+   "found_by": [],
+   "cause_before_cascade_rule": "error: uloop-epoll.c:ev",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 42,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_MOD",
+   "message": "'EPOLL_CTL_MOD' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 42,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_ADD",
+   "message": "'EPOLL_CTL_ADD' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 44,
+   "kind": "compile",
+   "symbol": "sizeof",
+   "message": "invalid application of 'sizeof' to incomplete type 'struct epoll_event'",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 47,
+   "kind": "compile",
+   "symbol": "EPOLLIN",
+   "message": "'EPOLLIN' undeclared (first use in this function); did you mean 'POLLIN'?",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 50,
+   "kind": "compile",
+   "symbol": "EPOLLOUT",
+   "message": "'EPOLLOUT' undeclared (first use in this function); did you mean 'POLLOUT'?",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 53,
+   "kind": "compile",
+   "symbol": "EPOLLET",
+   "message": "'EPOLLET' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS102": "line"
+   },
+   "cause": "header: sys/epoll.h",
+   "found_by": [
+    "PS102"
+   ],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 56,
+   "kind": "compile",
+   "symbol": "EPOLLPRI",
+   "message": "'EPOLLPRI' undeclared (first use in this function); did you mean 'POLLPRI'?",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 60,
+   "kind": "compile",
+   "symbol": "epoll_ctl",
+   "message": "implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS101": "line"
+   },
+   "cause": "header: sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 63,
+   "kind": "compile",
+   "symbol": "epoll_event",
+   "message": "array type has incomplete element type 'struct epoll_event'",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 68,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_DEL",
+   "message": "'EPOLL_CTL_DEL' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS101": "line"
+   },
+   "cause": "header: sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 75,
+   "kind": "compile",
+   "symbol": "epoll_wait",
+   "message": "implicit declaration of function 'epoll_wait' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS101": "line"
+   },
+   "cause": "header: sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 85,
+   "kind": "compile",
+   "symbol": "EPOLLERR",
+   "message": "'EPOLLERR' undeclared (first use in this function); did you mean 'POLLERR'?",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 85,
+   "kind": "compile",
+   "symbol": "EPOLLHUP",
+   "message": "'EPOLLHUP' undeclared (first use in this function); did you mean 'POLLHUP'?",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/epoll.h",
+   "found_by": [],
+   "cause_before_cascade_rule": "header: sys/epoll.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 133,
+   "kind": "compile",
+   "symbol": "timerfd_create",
+   "message": "implicit declaration of function 'timerfd_create'; did you mean 'timer_create'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ],
+   "cause_before_cascade_rule": "header: sys/timerfd.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 133,
+   "kind": "compile",
+   "symbol": "TFD_CLOEXEC",
+   "message": "'TFD_CLOEXEC' undeclared (first use in this function); did you mean 'FD_CLOEXEC'?",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ],
+   "cause_before_cascade_rule": "header: sys/timerfd.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 133,
+   "kind": "compile",
+   "symbol": "TFD_NONBLOCK",
+   "message": "'TFD_NONBLOCK' undeclared (first use in this function); did you mean 'O_NONBLOCK'?",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ],
+   "cause_before_cascade_rule": "header: sys/timerfd.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 153,
+   "kind": "compile",
+   "symbol": "timerfd_settime",
+   "message": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ],
+   "cause_before_cascade_rule": "header: sys/timerfd.h",
+   "folded_into": ""
+  },
+  {
+   "path": "uloop-epoll.c",
+   "line": 188,
+   "kind": "compile",
+   "symbol": "timerfd_gettime",
+   "message": "implicit declaration of function 'timerfd_gettime'; did you mean 'timer_gettime'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "uloop.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ],
+   "cause_before_cascade_rule": "header: sys/timerfd.h",
+   "folded_into": ""
+  },
+  {
+   "path": "examples/ustream-example.c",
+   "line": 95,
+   "kind": "link-needs-lib",
+   "symbol": "accept",
+   "message": "undefined reference to 'accept': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "examples/ustream-example.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS604": "library"
+   },
+   "cause": "library: libsocket",
+   "found_by": [
+    "PS604"
+   ],
+   "cause_before_cascade_rule": "library: libsocket",
+   "folded_into": ""
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS605",
+   "severity": "warning",
+   "path": "json_script.c",
+   "line": 226,
+   "column": 1,
+   "end_line": 226,
+   "snippet": "regfree(&reg);",
+   "message": "Sources call `regfree`, but no build file links libregex; on QNX regex is a separate library.",
+   "symbol": "regfree",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add -lregex on QNX (bash port).",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "udebug.c",
+   "line": 263,
+   "column": 1,
+   "end_line": 263,
+   "snippet": "bytes = recvmsg(fd, &msghdr, 0);",
+   "message": "Sources call `recvmsg`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "recvmsg",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "confirmed",
+   "compiler": "undefined reference to 'accept': on QNX 8.0 it is in libsocket.so, not libc"
+  },
+  {
+   "rule": "PS401",
+   "severity": "warning",
+   "path": "ulog.c",
+   "line": 41,
+   "column": 20,
+   "end_line": 41,
+   "snippet": "if ((self = fopen(\"/proc/self/status\", \"r\")) != NULL) {",
+   "message": "`/proc/self/status` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/<pid>/as) and different files.",
+   "symbol": "/proc/self/status",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "ulog.c",
+   "line": 96,
+   "column": 20,
+   "end_line": 96,
+   "snippet": "if ((kmsg = fopen(\"/dev/kmsg\", \"r+\")) != NULL) {",
+   "message": "`/dev/kmsg` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/kmsg",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "uloop-epoll.c",
+   "line": 31,
+   "column": 12,
+   "end_line": 31,
+   "snippet": "poll_fd = epoll_create(32);",
+   "message": "`epoll_create` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_create",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_create' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS102",
+   "severity": "warning",
+   "path": "uloop-epoll.c",
+   "line": 53,
+   "column": 16,
+   "end_line": 53,
+   "snippet": "ev.events |= EPOLLET;",
+   "message": "`EPOLLET` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only).",
+   "symbol": "EPOLLET",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.",
+   "status": "confirmed",
+   "compiler": "'EPOLLET' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "uloop-epoll.c",
+   "line": 60,
+   "column": 9,
+   "end_line": 60,
+   "snippet": "return epoll_ctl(poll_fd, op, fd->fd, &ev);",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "uloop-epoll.c",
+   "line": 68,
+   "column": 9,
+   "end_line": 68,
+   "snippet": "return epoll_ctl(poll_fd, EPOLL_CTL_DEL, sock->fd, 0);",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "uloop-epoll.c",
+   "line": 75,
+   "column": 9,
+   "end_line": 75,
+   "snippet": "nfds = epoll_wait(poll_fd, events, ARRAY_SIZE(events), timeout);",
+   "message": "`epoll_wait` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_wait",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_wait' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "warning",
+   "path": "uloop-epoll.c",
+   "line": 133,
+   "column": 12,
+   "end_line": 133,
+   "snippet": "int fd = timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC|TFD_NONBLOCK);",
+   "message": "`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_create",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_create'; did you mean 'timer_create'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "warning",
+   "path": "uloop-epoll.c",
+   "line": 153,
+   "column": 6,
+   "end_line": 153,
+   "snippet": "if (timerfd_settime(tm->priv.ufd.fd, 0, &spec, NULL) == -1)",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "warning",
+   "path": "uloop-epoll.c",
+   "line": 188,
+   "column": 6,
+   "end_line": 188,
+   "snippet": "if (timerfd_gettime(tm->priv.ufd.fd, &spec) == -1)",
+   "message": "`timerfd_gettime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_gettime",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_gettime'; did you mean 'timer_gettime'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "uloop-kqueue.c",
+   "line": 112,
+   "column": 2,
+   "end_line": 112,
+   "snippet": "gettimeofday(&tv, NULL);",
+   "message": "`gettimeofday` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 2 more uses in this file)",
+   "symbol": "gettimeofday",
+   "guard": [
+    "!(defined(CLOCK_MONOTONIC))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "uloop.c",
+   "line": 41,
+   "column": 1,
+   "end_line": 42,
+   "snippet": "#include <sys/epoll.h>",
+   "message": "`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "sys/epoll.h",
+   "guard": [
+    "defined(USE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "sys/epoll.h: No such file or directory"
+  },
+  {
+   "rule": "PS104",
+   "severity": "warning",
+   "path": "uloop.c",
+   "line": 42,
+   "column": 1,
+   "end_line": 43,
+   "snippet": "#include <sys/timerfd.h>",
+   "message": "`sys/timerfd.h` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "sys/timerfd.h",
+   "guard": [
+    "defined(USE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "sys/timerfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "uloop.h",
+   "line": 27,
+   "column": 1,
+   "end_line": 31,
+   "snippet": "#if defined(__APPLE__) || defined(__FreeBSD__)",
+   "message": "This #if enables code for __APPLE__ || __FreeBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__APPLE__ || __FreeBSD__",
+   "guard": [
+    "!defined(_ULOOP_H__)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "utils.h",
+   "line": 78,
+   "column": 1,
+   "end_line": 89,
+   "snippet": "#if defined(__linux__) || defined(__CYGWIN__)",
+   "message": "This #if enables code for __CYGWIN__ || __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__CYGWIN__ || __linux__",
+   "guard": [
+    "!defined(__LIBUBOX_UTILS_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  }
+ ],
+ "rescored_cascade": "re-scored with cascade rule committed at e0edcfe; frozen findings and errors"
+}

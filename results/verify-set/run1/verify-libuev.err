@@ -1,0 +1,2 @@
+18 compile units (each file on its own (autotools configure failed for QNX and the host))
+qcc compiled 0/18; host gcc 17/18

@@ -1,0 +1,113 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/mavlink-router</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/mavlink-router · 516 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>37</b><span>errors</span></div><div><b>5</b><span>warnings</span></div>
+<div><b>0</b><span>notes</span></div><div><b>0</b><span>likely optional</span></div><div><b>35.2</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 1 inside a branch QNX never compiles.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS101"><span class="dot error"></span>epoll is not part of QNX libc</a><span>10.0</span></li><li><a href="#PS104"><span class="dot error"></span>timerfd has no QNX equivalent</a><span>7.0</span></li><li><a href="#PS111"><span class="dot error"></span>Linux kernel headers (linux/*, asm/*) do not exist on QNX</a><span>6.5</span></li><li><a href="#PS124"><span class="dot error"></span>Linux serial-port ABI (termios2, serial_struct, RS-485 ioctls)</a><span>4.5</span></li><li><a href="#PS202"><span class="dot error"></span>GNU extensions missing from QNX libc</a><span>1.5</span></li><li><a href="#PS205"><span class="dot warning"></span>glibc endian.h conversion helpers</a><span>1.5</span></li><li><a href="#PS403"><span class="dot warning"></span>Linux device node names</a><span>1.5</span></li><li><a href="#PS203"><span class="dot error"></span>program_invocation_name is a glibc variable</a><span>1.0</span></li><li><a href="#PS224"><span class="dot error"></span>CRTSCTS hardware flow control flag</a><span>0.8</span></li><li><a href="#PS613"><span class="dot error"></span>The build links librt, which QNX does not have</a><span>0.5</span></li><li><a href="#PS604"><span class="dot warning"></span>Socket code but no libsocket on the link line</a><span>0.5</span></li></ol></nav>
+<section class="issue error" id="PS101">
+<header><span class=sev>error</span><h2>epoll is not part of QNX libc</h2><span class=id>PS101</span>
+<span class=pts>10.0 pts</span></header>
+<p class=msg>`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.</p><p class=msg>`epoll_create1` is a Linux kernel interface; QNX 8.0 has no native epoll.</p><p class=fix>For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/mainloop.cpp</td><td class=n>6</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">22</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">91</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">110</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">125</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">135</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">264</a></td><td class=snip>#include &lt;sys/epoll.h&gt;</td></tr><tr><td class=path>src/endpoint.cpp</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">37</a></td><td class=snip>#include &lt;sys/epoll.h&gt;</td></tr></tbody></table>
+<footer>7 findings in 2 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a> <a href="https://github.com/qnx-ports/epoll">epoll</a></footer></section><section class="issue error" id="PS104">
+<header><span class=sev>error</span><h2>timerfd has no QNX equivalent</h2><span class=id>PS104</span>
+<span class=pts>7.0 pts</span></header>
+<p class=msg>`sys/timerfd.h` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.</p><p class=msg>`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.</p><p class=fix>Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>examples/px4-offboard-mode.cpp</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/examples/px4-offboard-mode.cpp">47</a> <a href="file://~/src/qnx/_clones/mavlink-router/examples/px4-offboard-mode.cpp">630</a> <a href="file://~/src/qnx/_clones/mavlink-router/examples/px4-offboard-mode.cpp">641</a></td><td class=snip>#include &lt;sys/timerfd.h&gt;</td></tr><tr><td class=path>src/mainloop.cpp</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">23</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">513</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/mainloop.cpp">549</a></td><td class=snip>#include &lt;sys/timerfd.h&gt;</td></tr></tbody></table>
+<footer>6 findings in 2 files · Linux kernel interfaces · basis: doc
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html">sysarch_Create_shim.html</a> <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html">timer_create.html</a></footer></section><section class="issue error" id="PS111">
+<header><span class=sev>error</span><h2>Linux kernel headers (linux/*, asm/*) do not exist on QNX</h2><span class=id>PS111</span>
+<span class=pts>6.5 pts</span></header>
+<p class=msg>`&lt;asm/termbits.h&gt;` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.</p><p class=msg>`&lt;asm/ioctls.h&gt;` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.</p><p class=fix>Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.</p><p class='fix per'><code>asm/termbits.h</code> Linux serial ABI (termios2). On QNX use &lt;termios.h&gt;: cfsetispeed()/cfsetospeed() take any integer baud rate, applied by tcsetattr(); see PS124.</p><p class='fix per'><code>asm/ioctls.h</code> Linux ioctl numbers (TCGETS2, TIOCGSERIAL ...). On QNX use the POSIX termios calls; see PS124.</p><p class='fix per'><code>linux/serial.h</code> Linux serial driver structures (serial_struct, serial_rs485). QNX serial ports are devc-ser* resource managers driven through &lt;termios.h&gt;; see PS124.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/comm.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/comm.h">21</a></td><td class=snip>#include &lt;asm/termbits.h&gt;</td></tr><tr><td class=path>src/common/util.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/common/util.h">69</a></td><td class=snip>#    include &lt;asm/ioctls.h&gt;<span class=guard>inside !defined(strndupa)</span></td></tr><tr><td class=path>src/endpoint.cpp</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">30</a></td><td class=snip>#include &lt;linux/serial.h&gt;</td></tr></tbody></table>
+<footer>3 findings in 3 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS124">
+<header><span class=sev>error</span><h2>Linux serial-port ABI (termios2, serial_struct, RS-485 ioctls)</h2><span class=id>PS124</span>
+<span class=pts>4.5 pts</span></header>
+<p class=msg>`termios2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.</p><p class=msg>`TCGETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.</p><p class=fix>Use struct termios from &lt;termios.h&gt;. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/endpoint.cpp</td><td class=n>14</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">801</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">808</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">815</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">819</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">836</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">843</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">854</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">866</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">881</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">908</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">920</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">922</a> +2</td><td class=snip>struct termios2 tc;</td></tr></tbody></table>
+<footer>14 findings in 1 files · Linux kernel interfaces · basis: doc
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/cfsetispeed.html">cfsetispeed.html</a> <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html">termios.html</a></footer></section><section class="issue error" id="PS202">
+<header><span class=sev>error</span><h2>GNU extensions missing from QNX libc</h2><span class=id>PS202</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`strchrnul` is a glibc/BSD extension that is not in the QNX 8.0 C library reference.</p><p class=fix>Provide a local fallback (gnulib has portable versions of most of these) or use the POSIX call: get_current_dir_name -&gt; getcwd(NULL, 0); canonicalize_file_name -&gt; realpath(p, NULL); euidaccess -&gt; access()/faccessat(..., AT_EACCESS); memrchr -&gt; a reverse loop (wayland port); pthread_yield -&gt; sched_yield(); explicit_bzero -&gt; memset_s or a volatile loop. (malloc_trim is exported by the SDP 8.0 libc.so but no SDK header declares it; declare it yourself or drop it.)</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>examples/heartbeat-print.cpp</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/examples/heartbeat-print.cpp">82</a></td><td class=snip>char *portstr = strchrnul(ip, &#x27;:&#x27;);</td></tr><tr><td class=path>examples/px4-offboard-mode.cpp</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/examples/px4-offboard-mode.cpp">654</a></td><td class=snip>char *portstr = strchrnul(ip, &#x27;:&#x27;);</td></tr></tbody></table>
+<footer>2 findings in 2 files · glibc and GNU extensions · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS205">
+<header><span class=sev>warning</span><h2>glibc endian.h conversion helpers</h2><span class=id>PS205</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`endian.h` comes from glibc&#x27;s &lt;endian.h&gt;/&lt;byteswap.h&gt;; QNX 8.0 has no &lt;endian.h&gt; and no bswap_NN, and declares the htole/le..toh family in &lt;net/netbyte.h&gt; instead.</p><p class=msg>`htobe64` comes from glibc&#x27;s &lt;endian.h&gt;/&lt;byteswap.h&gt;; QNX 8.0 has no &lt;endian.h&gt; and no bswap_NN, and declares the htole/le..toh family in &lt;net/netbyte.h&gt; instead.</p><p class=fix>Include &lt;net/netbyte.h&gt; for htole16()/le32toh() and friends, or use the ENDIAN_LE32()/ENDIAN_BE32() family from &lt;gulliver.h&gt; (or &lt;qh/endian.h&gt;, as the openexr port maps htole16 to ENDIAN_HTOLE16), __builtin_bswapNN for byte swaps, and BYTE_ORDER from &lt;sys/param.h&gt; (libfyaml port).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/tlog.cpp</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/tlog.cpp">21</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/tlog.cpp">72</a></td><td class=snip>#include &lt;endian.h&gt;</td></tr></tbody></table>
+<footer>2 findings in 1 files · glibc and GNU extensions · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS403">
+<header><span class=sev>warning</span><h2>Linux device node names</h2><span class=id>PS403</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`/dev/ttyUSB0` is a Linux device name; QNX drivers register their own paths.</p><p class=fix>Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/endpoints_test.cpp</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/endpoints_test.cpp">531</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoints_test.cpp">554</a></td><td class=snip>config.device = &quot;/dev/ttyUSB0&quot;;</td></tr></tbody></table>
+<footer>2 findings in 1 files · /proc, /sys and device paths · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mmap_device_memory.html">mmap_device_memory.html</a></footer></section><section class="issue error" id="PS203">
+<header><span class=sev>error</span><h2>program_invocation_name is a glibc variable</h2><span class=id>PS203</span>
+<span class=pts>1.0 pts</span></header>
+<p class=msg>`program_invocation_short_name` is a glibc global that QNX does not define.</p><p class=fix>Use getprogname(), declared in &lt;sys/process.h&gt; on QNX (gnutls port), or keep argv[0].</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/main.cpp</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/main.cpp">92</a></td><td class=snip>program_invocation_short_name);</td></tr></tbody></table>
+<footer>1 findings in 1 files · glibc and GNU extensions · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/g/getprogname.html">getprogname.html</a></footer></section><section class="issue error" id="PS224">
+<header><span class=sev>error</span><h2>CRTSCTS hardware flow control flag</h2><span class=id>PS224</span>
+<span class=pts>0.8 pts</span></header>
+<p class=msg>`CRTSCTS` is the Linux/BSD spelling; QNX 8.0&#x27;s &lt;termios.h&gt; has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.</p><p class=fix>On QNX use c_cflag |= IHFLOW | OHFLOW (and &amp;= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/endpoint.cpp</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">849</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">851</a> <a href="file://~/src/qnx/_clones/mavlink-router/src/endpoint.cpp">895</a></td><td class=snip>tc.c_cflag |= CRTSCTS;</td></tr></tbody></table>
+<footer>3 findings in 1 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html">termios.html</a></footer></section><section class="issue error" id="PS613">
+<header><span class=sev>error</span><h2>The build links librt, which QNX does not have</h2><span class=id>PS613</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`find_library(&#x27;rt&#x27;`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.</p><p class=fix>Drop rt on QNX: in Meson find_library(&#x27;rt&#x27;, required: host_machine.system() != &#x27;qnx&#x27;), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>meson.build</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/meson.build">27</a></td><td class=snip>dep_rt = cxx.find_library(&#x27;rt&#x27;)</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_gettime.html">clock_gettime.html</a></footer></section><section class="issue warning" id="PS604">
+<header><span class=sev>warning</span><h2>Socket code but no libsocket on the link line</h2><span class=id>PS604</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>Sources call `connect`, but no build file links libsocket; QNX keeps the sockets API out of libc.</p><p class=fix>Link socket on QNX: target_link_libraries(&lt;t&gt; PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>examples/arm-authorizer.cpp</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mavlink-router/examples/arm-authorizer.cpp">364</a></td><td class=snip>int ret = connect(fd, (struct sockaddr *)&amp;sockaddr, sizeof(struct sockaddr_in));</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section>
+</main></html>

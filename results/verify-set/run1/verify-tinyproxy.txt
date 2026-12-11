@@ -1,0 +1,22 @@
+portscout verify: tinyproxy-1.11.2   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 32 from each file on its own (autotools configure failed for QNX and the host); qcc compiled 21, host gcc 21
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+WARNING: host gcc compiled only 21 of 32 units (66%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 8  confirmed 0  not confirmed 3  not compiled 1  runtime (not checkable by compiling) 0  not checkable 4
+configured scan (qcc's own macros for 66 files): 10 -> 8 findings; not confirmed 5 -> 3
+  src/acl.c:123  undefined reference to 'getaddrinfo': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/acl.c:137  undefined reference to 'freeaddrinfo': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/acl.c:151  undefined reference to 'getnameinfo': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/buffer.c:287  undefined reference to 'send': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/network.c:48  undefined reference to 'send': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/network.c:168  undefined reference to 'recv': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:40  undefined reference to 'getaddrinfo': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:40  undefined reference to 'getnameinfo': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:47  undefined reference to 'gai_strerror': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:90  undefined reference to 'bind': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:94  undefined reference to 'freeaddrinfo': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:125  undefined reference to 'setsockopt': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:167  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:188  undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:194  undefined reference to 'getsockname': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  src/sock.c:301  undefined reference to 'listen': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]

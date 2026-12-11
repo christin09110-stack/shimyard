@@ -1,0 +1,18 @@
+portscout verify: paho.mqtt.c 2150ba2  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 28 from CMake configured for QNX 8.0 (x86_64); qcc compiled 14, host gcc 28
+precision 100.0% per rule+file (1 of 1 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 100.0% (1 of 1); likely-optional bucket: 0 of 0 confirmed
+recall 70.0% (7 of 10 QNX-only errors); root causes 7/10 = 70.0% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 70.0% and 1 confirmed findings (strict: 1)
+findings: 66  confirmed 1  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 65
+configured scan (qcc's own macros for 61 files): 71 -> 66 findings; not confirmed 0 -> 0
+  src/MQTTPacket.h:31  two or more data types in declaration specifiers  [MISSED]
+  src/SHA1.c:109  implicit declaration of function 'be32toh' [-Werror=implicit-function-declaration]  [MISSED]
+  src/SHA1.c:156  implicit declaration of function 'htobe32' [-Werror=implicit-function-declaration]  [MISSED]
+  src/Socket.c:688  undefined reference to 'recv': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/Socket.c:818  undefined reference to 'shutdown': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/Socket.c:1191  undefined reference to 'getaddrinfo': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/Socket.c:1230  undefined reference to 'freeaddrinfo': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/Socket.c:1242  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/Socket.c:1273  undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/Socket.c:1641  undefined reference to 'getpeername': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]

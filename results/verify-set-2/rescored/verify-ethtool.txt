@@ -1,0 +1,93 @@
+portscout verify: ethtool-6.11   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 77 from each file on its own (autotools configure failed for QNX and the host); qcc compiled 2, host gcc 0
+configure: configure.ac:0 Package requirements (libmnl) were not met:  [fails on the host too: not a QNX error]
+configure: the QNX autotools configure stopped at its first error; checks after it were never run; the host configure failed too, so units are guessed per file
+WARNING: host gcc compiled only 0 of 77 units (0%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 37  confirmed 31  not confirmed 4  not compiled 0  runtime (not checkable by compiling) 0  not checkable 2
+  header: linux/ethtool_netlink.h  (784 errors)  [found by PS111]
+      netlink/bitset.h:13  linux/ethtool_netlink.h: No such file or directory
+      netlink/desc-ethtool.c:8  linux/ethtool_netlink.h: No such file or directory
+      netlink/netlink.h:13  linux/ethtool_netlink.h: No such file or directory
+      ... 781 more of this cause
+  header: linux/ethtool.h  (675 errors)  [found by PS111]
+      internal.h:45  linux/ethtool.h: No such file or directory
+      amd8111e.c:159  invalid use of undefined type 'struct ethtool_regs'
+      at76c50x-usb.c:18  invalid use of undefined type 'struct ethtool_regs'
+      ... 672 more of this cause
+  header: linux/genetlink.h  (109 errors)  [found by PS111]
+      netlink/bitset.h:12  linux/genetlink.h: No such file or directory
+      netlink/desc-genlctrl.c:7  linux/genetlink.h: No such file or directory
+      netlink/netlink.h:12  linux/genetlink.h: No such file or directory
+      ... 106 more of this cause
+  header: linux/rtnetlink.h  (88 errors)  [found by PS111]
+      netlink/desc-rtnl.c:7  linux/rtnetlink.h: No such file or directory
+      netlink/permaddr.c:10  linux/rtnetlink.h: No such file or directory
+      netlink/prettymsg.c:14  linux/rtnetlink.h: No such file or directory
+      ... 85 more of this cause
+  header: linux/netlink.h  (78 errors)  [found by PS111,PS112,PS604]
+      ethtool.c:52  linux/netlink.h: No such file or directory
+      netlink/bitset.h:11  linux/netlink.h: No such file or directory
+      netlink/netlink.h:11  linux/netlink.h: No such file or directory
+      ... 75 more of this cause
+  header: linux/if.h  (41 errors)  [found by PS111]
+      internal.h:27  linux/if.h: No such file or directory
+      cmis.c:29  unknown type name '__u8'
+      cmis.c:539  '__s16' undeclared (first use in this function)
+      ... 38 more of this cause
+  header: sys/fcntl.h  (4 errors)  [MISSED]
+      test-common.c:18  sys/fcntl.h: No such file or directory
+      test-common.c:140  'O_CREAT' undeclared (first use in this function)
+      test-common.c:153  implicit declaration of function 'open'; did you mean 'popen'? [-Werror=implicit-function-declaratio
+      ... 1 more of this cause
+  header: linux/net_tstamp.h  (3 errors)  [found by PS111]
+      internal.h:46  linux/net_tstamp.h: No such file or directory
+      ethtool.c:1740  'HWTSTAMP_TX_ONESTEP_SYNC' undeclared here (not in a function)
+      ethtool.c:1748  'HWTSTAMP_FILTER_NTP_ALL' undeclared here (not in a function)
+  header: endian.h  (2 errors)  [found by PS205]
+      internal.h:22  endian.h: No such file or directory
+      ethtool.c:1493  field 'features' has incomplete type
+  header: linux/if_link.h  (2 errors)  [found by PS111]
+      netlink/permaddr.c:11  linux/if_link.h: No such file or directory
+      netlink/prettymsg.c:15  linux/if_link.h: No such file or directory
+  header: linux/sockios.h  (2 errors)  [found by PS111]
+      ethtool.c:51  linux/sockios.h: No such file or directory
+      rxclass.c:11  linux/sockios.h: No such file or directory
+  error: amd8111e.c:amd8111e_dump_regs  (1 error)  [MISSED]
+      amd8111e.c:155  conflicting types for 'amd8111e_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_regs 
+  error: at76c50x-usb.c:at76c50x_usb_dump_regs  (1 error)  [MISSED]
+      at76c50x-usb.c:15  conflicting types for 'at76c50x_usb_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_r
+  error: bnxt.c:bnxt_dump_regs  (1 error)  [MISSED]
+      bnxt.c:39  conflicting types for 'bnxt_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_regs *)'
+  error: cmis.c:cmis_show_fw_version_common  (1 error)  [MISSED]
+      cmis.c:909  implicit declaration of function 'cmis_show_fw_version_common' [-Werror=implicit-function-declaratio
+  error: common.c:dump_wol  (1 error)  [MISSED]
+      common.c:131  conflicting types for 'dump_wol'; have 'int(struct ethtool_wolinfo *)'
+  error: cpsw.c:cpsw_dump_regs  (1 error)  [MISSED]
+      cpsw.c:180  conflicting types for 'cpsw_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_regs *)'
+  error: de2104x.c:de2104x_dump_regs  (1 error)  [MISSED]
+      de2104x.c:772  conflicting types for 'de2104x_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_regs *
+  error: dsa.c:dsa_dump_regs  (1 error)  [MISSED]
+      dsa.c:873  conflicting types for 'dsa_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_regs *)'
+  error: e100.c:e100_dump_regs  (1 error)  [MISSED]
+      e100.c:39  conflicting types for 'e100_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_regs *)'
+  error: e1000.c:e1000_dump_regs  (1 error)  [MISSED]
+      e1000.c:366  conflicting types for 'e1000_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_regs *)'
+  error: et131x.c:et131x_dump_regs  (1 error)  [MISSED]
+      et131x.c:5  conflicting types for 'et131x_dump_regs'; have 'int(struct ethtool_drvinfo *, struct ethtool_regs *)
+  error: ethtool.c:const struct ethtool_channels  (1 error)  [MISSED]
+      ethtool.c:1388  invalid use of undefined type 'const struct ethtool_channels'
+  error: ethtool.c:const struct ethtool_coalesce  (1 error)  [MISSED]
+      ethtool.c:1409  invalid use of undefined type 'const struct ethtool_coalesce'
+  error: ethtool.c:const struct ethtool_pauseparam  (1 error)  [MISSED]
+      ethtool.c:1320  invalid use of undefined type 'const struct ethtool_pauseparam'
+  error: ethtool.c:const struct ethtool_ringparam  (1 error)  [MISSED]
+      ethtool.c:1360  invalid use of undefined type 'const struct ethtool_ringparam'
+  error: ethtool.c:const struct ethtool_ts_info  (1 error)  [MISSED]
+      ethtool.c:1776  invalid use of undefined type 'const struct ethtool_ts_info'
+  error: ethtool.c:do_srxntuple  (1 error)  [MISSED]
+      ethtool.c:4639  conflicting types for 'do_srxntuple'; have 'int(struct cmd_context *, struct ethtool_rx_flow_spec *)
+  error: ethtool.c:drvinfo  (1 error)  [MISSED]
+      ethtool.c:1937  storage size of 'drvinfo' isn't known
+  error: ethtool.c:ds  (1 error)  [MISSED]
+      ethtool.c:5308  field 'ds' has incomplete type
+  ... 806 more causes in the JSON/HTML report

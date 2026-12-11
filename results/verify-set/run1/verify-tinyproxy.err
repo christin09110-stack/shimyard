@@ -1,0 +1,2 @@
+32 compile units (each file on its own (autotools configure failed for QNX and the host))
+qcc compiled 21/32; host gcc 21/32

@@ -1,0 +1,1562 @@
+{
+ "tool": "portscout verify",
+ "project": "libuev-2.4.1",
+ "root": "~/src/qnx/_clones/verify-set/libuev-2.4.1",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set/libuev-2.4.1/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "checking for perl... /usr/bin/perl",
+  "checking that generated files are newer than configure... done",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating doc/Makefile",
+  "config.status: creating doc/Doxyfile",
+  "config.status: creating examples/Makefile",
+  "config.status: creating src/libuev.pc",
+  "config.status: creating src/Makefile",
+  "config.status: creating test/Makefile",
+  "config.status: creating config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing libtool commands",
+  "configure: WARNING: using cross tools not prefixed with host triplet",
+  "configure: WARNING: doxygen not found - will not generate any doxygen documentation",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set/libuev-2.4.1/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "checking for doxygen... no",
+  "checking for perl... /usr/bin/perl",
+  "checking that generated files are newer than configure... done",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating doc/Makefile",
+  "config.status: creating doc/Doxyfile",
+  "config.status: creating examples/Makefile",
+  "config.status: creating src/libuev.pc",
+  "config.status: creating src/Makefile",
+  "config.status: creating test/Makefile",
+  "config.status: creating config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing libtool commands",
+  "configure: WARNING: doxygen not found - will not generate any doxygen documentation",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "src/bench.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 4
+  },
+  {
+   "source": "src/uev.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 25
+  },
+  {
+   "source": "src/io.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "src/timer.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 15
+  },
+  {
+   "source": "src/signal.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 8
+  },
+  {
+   "source": "src/cron.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 8
+  },
+  {
+   "source": "src/event.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 12
+  }
+ ],
+ "summary": {
+  "units": 7,
+  "qcc_ok": 0,
+  "host_ok": 7,
+  "findings": 40,
+  "confirmed": 25,
+  "not confirmed": 2,
+  "not compiled": 1,
+  "not checkable": 12,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 11,
+  "groups_judged": 11,
+  "precision": 0.926,
+  "judged": 27,
+  "confirmed_main": 25,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 48,
+  "found": 32,
+  "missed": 16,
+  "recall": 0.667,
+  "root_errors": 11,
+  "root_found": 10,
+  "root_recall": 0.909,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.708,
+   "confirmed": 25
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 9,
+   "findings_unconfigured": 40,
+   "findings_configured": 40,
+   "unconfigured_not_confirmed": 2,
+   "configured_not_confirmed": 2
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "compiler_errors": [
+  {
+   "path": "src/private.h",
+   "line": 29,
+   "kind": "header",
+   "symbol": "sys/epoll.h",
+   "message": "sys/epoll.h: No such file or directory",
+   "libs": [],
+   "unit": "src/bench.c",
+   "via": [
+    [
+     "src/uev.h",
+     39
+    ],
+    [
+     "src/bench.c",
+     58
+    ],
+    [
+     "src/io.c",
+     26
+    ],
+    [
+     "src/timer.c",
+     29
+    ],
+    [
+     "src/signal.c",
+     30
+    ],
+    [
+     "src/cron.c",
+     30
+    ],
+    [
+     "src/event.c",
+     29
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/private.h",
+   "line": 30,
+   "kind": "header",
+   "symbol": "sys/signalfd.h",
+   "message": "sys/signalfd.h: No such file or directory",
+   "libs": [],
+   "unit": "src/bench.c",
+   "via": [
+    [
+     "src/uev.h",
+     39
+    ],
+    [
+     "src/bench.c",
+     58
+    ],
+    [
+     "src/io.c",
+     26
+    ],
+    [
+     "src/timer.c",
+     29
+    ],
+    [
+     "src/cron.c",
+     30
+    ],
+    [
+     "src/event.c",
+     29
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": [
+    "PS105"
+   ]
+  },
+  {
+   "path": "src/uev.h",
+   "line": 83,
+   "kind": "compile",
+   "symbol": "siginfo",
+   "message": "field 'siginfo' has incomplete type",
+   "libs": [],
+   "unit": "src/bench.c",
+   "via": [
+    [
+     "src/bench.c",
+     58
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": [
+    "PS105"
+   ]
+  },
+  {
+   "path": "src/uev.h",
+   "line": 46,
+   "kind": "compile",
+   "symbol": "EPOLLIN",
+   "message": "'EPOLLIN' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/bench.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.c",
+   "line": 33,
+   "kind": "header",
+   "symbol": "sys/epoll.h",
+   "message": "sys/epoll.h: No such file or directory",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 36,
+   "kind": "header",
+   "symbol": "sys/signalfd.h",
+   "message": "sys/signalfd.h: No such file or directory",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS105"
+   ]
+  },
+  {
+   "path": "src/private.h",
+   "line": 83,
+   "kind": "compile",
+   "symbol": "uint32_t",
+   "message": "unknown type name 'uint32_t'",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [
+    [
+     "src/uev.h",
+     39
+    ],
+    [
+     "src/uev.c",
+     39
+    ],
+    [
+     "src/io.c",
+     26
+    ],
+    [
+     "src/timer.c",
+     29
+    ],
+    [
+     "src/signal.c",
+     30
+    ],
+    [
+     "src/cron.c",
+     30
+    ],
+    [
+     "src/event.c",
+     29
+    ]
+   ],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.c",
+   "line": 46,
+   "kind": "compile",
+   "symbol": "epoll_create1",
+   "message": "implicit declaration of function 'epoll_create1' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 46,
+   "kind": "compile",
+   "symbol": "EPOLL_CLOEXEC",
+   "message": "'EPOLL_CLOEXEC' undeclared (first use in this function); did you mean 'O_CLOEXEC'?",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 96,
+   "kind": "compile",
+   "symbol": "ev",
+   "message": "storage size of 'ev' isn't known",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.c",
+   "line": 106,
+   "kind": "compile",
+   "symbol": "EPOLLRDHUP",
+   "message": "'EPOLLRDHUP' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS102"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 108,
+   "kind": "compile",
+   "symbol": "epoll_ctl",
+   "message": "implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 108,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_ADD",
+   "message": "'EPOLL_CTL_ADD' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 149,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_DEL",
+   "message": "'EPOLL_CTL_DEL' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 176,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_MOD",
+   "message": "'EPOLL_CTL_MOD' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 324,
+   "kind": "compile",
+   "symbol": "epoll_event",
+   "message": "array type has incomplete element type 'struct epoll_event'",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.c",
+   "line": 351,
+   "kind": "compile",
+   "symbol": "epoll_wait",
+   "message": "implicit declaration of function 'epoll_wait' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 365,
+   "kind": "compile",
+   "symbol": "fdsi",
+   "message": "storage size of 'fdsi' isn't known",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS105"
+   ]
+  },
+  {
+   "path": "src/uev.c",
+   "line": 367,
+   "kind": "compile",
+   "symbol": "uint32_t",
+   "message": "unknown type name 'uint32_t'",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.c",
+   "line": 368,
+   "kind": "compile",
+   "symbol": "uint64_t",
+   "message": "unknown type name 'uint64_t'",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.c",
+   "line": 375,
+   "kind": "compile",
+   "symbol": "EPOLLHUP",
+   "message": "'EPOLLHUP' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.c",
+   "line": 375,
+   "kind": "compile",
+   "symbol": "EPOLLERR",
+   "message": "'EPOLLERR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.h",
+   "line": 47,
+   "kind": "compile",
+   "symbol": "EPOLLOUT",
+   "message": "'EPOLLOUT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.h",
+   "line": 48,
+   "kind": "compile",
+   "symbol": "EPOLLPRI",
+   "message": "'EPOLLPRI' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.h",
+   "line": 50,
+   "kind": "compile",
+   "symbol": "EPOLLRDHUP",
+   "message": "'EPOLLRDHUP' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS102"
+   ]
+  },
+  {
+   "path": "src/uev.h",
+   "line": 51,
+   "kind": "compile",
+   "symbol": "EPOLLET",
+   "message": "'EPOLLET' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS102"
+   ]
+  },
+  {
+   "path": "src/uev.h",
+   "line": 52,
+   "kind": "compile",
+   "symbol": "EPOLLONESHOT",
+   "message": "'EPOLLONESHOT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/uev.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS102"
+   ]
+  },
+  {
+   "path": "src/private.h",
+   "line": 104,
+   "kind": "compile",
+   "symbol": "time_t",
+   "message": "unknown type name 'time_t'",
+   "libs": [],
+   "unit": "src/io.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/uev.h",
+   "line": 117,
+   "kind": "compile",
+   "symbol": "time_t",
+   "message": "unknown type name 'time_t'",
+   "libs": [],
+   "unit": "src/io.c",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/timer.c",
+   "line": 26,
+   "kind": "header",
+   "symbol": "sys/timerfd.h",
+   "message": "sys/timerfd.h: No such file or directory",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/timer.c",
+   "line": 40,
+   "kind": "compile",
+   "symbol": "timespec",
+   "message": "invalid use of undefined type 'struct timespec'",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": []
+  },
+  {
+   "path": "src/timer.c",
+   "line": 86,
+   "kind": "compile",
+   "symbol": "timerfd_create",
+   "message": "implicit declaration of function 'timerfd_create' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/timer.c",
+   "line": 86,
+   "kind": "compile",
+   "symbol": "CLOCK_MONOTONIC",
+   "message": "'CLOCK_MONOTONIC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/timer.c",
+   "line": 86,
+   "kind": "compile",
+   "symbol": "TFD_NONBLOCK",
+   "message": "'TFD_NONBLOCK' undeclared (first use in this function); did you mean 'UEV_NONBLOCK'?",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/timer.c",
+   "line": 86,
+   "kind": "compile",
+   "symbol": "TFD_CLOEXEC",
+   "message": "'TFD_CLOEXEC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/timer.c",
+   "line": 143,
+   "kind": "compile",
+   "symbol": "time",
+   "message": "storage size of 'time' isn't known",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": []
+  },
+  {
+   "path": "src/timer.c",
+   "line": 147,
+   "kind": "compile",
+   "symbol": "timerfd_settime",
+   "message": "implicit declaration of function 'timerfd_settime' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/signal.c",
+   "line": 27,
+   "kind": "header",
+   "symbol": "sys/signalfd.h",
+   "message": "sys/signalfd.h: No such file or directory",
+   "libs": [],
+   "unit": "src/signal.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS105"
+   ]
+  },
+  {
+   "path": "src/signal.c",
+   "line": 64,
+   "kind": "compile",
+   "symbol": "signalfd",
+   "message": "implicit declaration of function 'signalfd'; did you mean 'signal'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/signal.c",
+   "via": [],
+   "cascade_of": "sys/signalfd.h",
+   "found_by": [
+    "PS105"
+   ]
+  },
+  {
+   "path": "src/signal.c",
+   "line": 64,
+   "kind": "compile",
+   "symbol": "SFD_NONBLOCK",
+   "message": "'SFD_NONBLOCK' undeclared (first use in this function); did you mean 'UEV_NONBLOCK'?",
+   "libs": [],
+   "unit": "src/signal.c",
+   "via": [],
+   "cascade_of": "sys/signalfd.h",
+   "found_by": [
+    "PS105"
+   ]
+  },
+  {
+   "path": "src/signal.c",
+   "line": 64,
+   "kind": "compile",
+   "symbol": "SFD_CLOEXEC",
+   "message": "'SFD_CLOEXEC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/signal.c",
+   "via": [],
+   "cascade_of": "sys/signalfd.h",
+   "found_by": [
+    "PS105"
+   ]
+  },
+  {
+   "path": "src/cron.c",
+   "line": 27,
+   "kind": "header",
+   "symbol": "sys/timerfd.h",
+   "message": "sys/timerfd.h: No such file or directory",
+   "libs": [],
+   "unit": "src/cron.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/cron.c",
+   "line": 66,
+   "kind": "compile",
+   "symbol": "time_t",
+   "message": "unknown type name 'time_t'",
+   "libs": [],
+   "unit": "src/cron.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": []
+  },
+  {
+   "path": "src/event.c",
+   "line": 26,
+   "kind": "header",
+   "symbol": "sys/eventfd.h",
+   "message": "sys/eventfd.h: No such file or directory",
+   "libs": [],
+   "unit": "src/event.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS103"
+   ]
+  },
+  {
+   "path": "src/event.c",
+   "line": 56,
+   "kind": "compile",
+   "symbol": "eventfd",
+   "message": "implicit declaration of function 'eventfd' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/event.c",
+   "via": [],
+   "cascade_of": "sys/eventfd.h",
+   "found_by": [
+    "PS103"
+   ]
+  },
+  {
+   "path": "src/event.c",
+   "line": 56,
+   "kind": "compile",
+   "symbol": "EFD_NONBLOCK",
+   "message": "'EFD_NONBLOCK' undeclared (first use in this function); did you mean 'UEV_NONBLOCK'?",
+   "libs": [],
+   "unit": "src/event.c",
+   "via": [],
+   "cascade_of": "sys/eventfd.h",
+   "found_by": [
+    "PS103"
+   ]
+  },
+  {
+   "path": "src/event.c",
+   "line": 56,
+   "kind": "compile",
+   "symbol": "EFD_CLOEXEC",
+   "message": "'EFD_CLOEXEC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/event.c",
+   "via": [],
+   "cascade_of": "sys/eventfd.h",
+   "found_by": [
+    "PS103"
+   ]
+  },
+  {
+   "path": "src/event.c",
+   "line": 72,
+   "kind": "compile",
+   "symbol": "uint64_t",
+   "message": "unknown type name 'uint64_t'",
+   "libs": [],
+   "unit": "src/event.c",
+   "via": [],
+   "cascade_of": "sys/eventfd.h",
+   "found_by": []
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 6044,
+   "column": 1,
+   "end_line": 6044,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 9138,
+   "column": 1,
+   "end_line": 9138,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 9633,
+   "column": 1,
+   "end_line": 9633,
+   "snippet": "linux* | k*bsd*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 11636,
+   "column": 1,
+   "end_line": 11636,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 2839,
+   "column": 1,
+   "end_line": 2839,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 3556,
+   "column": 1,
+   "end_line": 3556,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 4375,
+   "column": 1,
+   "end_line": 4375,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 4699,
+   "column": 1,
+   "end_line": 4699,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 4957,
+   "column": 1,
+   "end_line": 4957,
+   "snippet": "linux* | k*bsd*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 5022,
+   "column": 1,
+   "end_line": 5022,
+   "snippet": "linux* | k*bsd*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 6955,
+   "column": 1,
+   "end_line": 6955,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "src/bench.c",
+   "line": 214,
+   "column": 1,
+   "end_line": 214,
+   "snippet": "if (socketpair(AF_UNIX, SOCK_STREAM | SOCK_NONBLOCK, 0, cp) == -1) {",
+   "message": "Sources call `socketpair`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "socketpair",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/cron.c",
+   "line": 27,
+   "column": 1,
+   "end_line": 28,
+   "snippet": "#include <sys/timerfd.h>",
+   "message": "`sys/timerfd.h` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "sys/timerfd.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "sys/timerfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/cron.c",
+   "line": 75,
+   "column": 7,
+   "end_line": 75,
+   "snippet": "fd = timerfd_create(CLOCK_REALTIME, TFD_NONBLOCK | TFD_CLOEXEC);",
+   "message": "`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_create",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/cron.c",
+   "line": 132,
+   "column": 7,
+   "end_line": 132,
+   "snippet": "if (timerfd_settime(w->fd, TFD_SETTIME_FLAGS, &time, NULL) < 0)",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS103",
+   "severity": "error",
+   "path": "src/event.c",
+   "line": 26,
+   "column": 1,
+   "end_line": 27,
+   "snippet": "#include <sys/eventfd.h>",
+   "message": "`sys/eventfd.h` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd.",
+   "symbol": "sys/eventfd.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Link the eventfd shim library (-leventfd, as the foot port does) or QNX's shim example (gitlab.com/qnx/projects/shim-demo), or replace it with a pipe for wake-ups. Inside a QNX-native design, send a pulse instead.",
+   "status": "confirmed",
+   "compiler": "sys/eventfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS103",
+   "severity": "error",
+   "path": "src/event.c",
+   "line": 56,
+   "column": 7,
+   "end_line": 56,
+   "snippet": "fd = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);",
+   "message": "`eventfd` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd.",
+   "symbol": "eventfd",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Link the eventfd shim library (-leventfd, as the foot port does) or QNX's shim example (gitlab.com/qnx/projects/shim-demo), or replace it with a pipe for wake-ups. Inside a QNX-native design, send a pulse instead.",
+   "status": "confirmed",
+   "compiler": "sys/eventfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/private.h",
+   "line": 29,
+   "column": 1,
+   "end_line": 30,
+   "snippet": "#include <sys/epoll.h>",
+   "message": "`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "sys/epoll.h",
+   "guard": [
+    "!defined(LIBUEV_PRIVATE_H_)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "sys/epoll.h: No such file or directory"
+  },
+  {
+   "rule": "PS105",
+   "severity": "error",
+   "path": "src/private.h",
+   "line": 30,
+   "column": 1,
+   "end_line": 31,
+   "snippet": "#include <sys/signalfd.h>",
+   "message": "`sys/signalfd.h` is Linux-only; QNX 8.0 cannot read signals from a descriptor.",
+   "symbol": "sys/signalfd.h",
+   "guard": [
+    "!defined(LIBUEV_PRIVATE_H_)"
+   ],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Block the signals and collect them in a dedicated thread with sigwaitinfo(), forwarding them through a pipe or a pulse, or use a shim.",
+   "status": "confirmed",
+   "compiler": "sys/signalfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS105",
+   "severity": "error",
+   "path": "src/signal.c",
+   "line": 27,
+   "column": 1,
+   "end_line": 28,
+   "snippet": "#include <sys/signalfd.h>",
+   "message": "`sys/signalfd.h` is Linux-only; QNX 8.0 cannot read signals from a descriptor.",
+   "symbol": "sys/signalfd.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Block the signals and collect them in a dedicated thread with sigwaitinfo(), forwarding them through a pipe or a pulse, or use a shim.",
+   "status": "confirmed",
+   "compiler": "sys/signalfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS105",
+   "severity": "error",
+   "path": "src/signal.c",
+   "line": 64,
+   "column": 7,
+   "end_line": 64,
+   "snippet": "fd = signalfd(-1, &mask, SFD_NONBLOCK | SFD_CLOEXEC);",
+   "message": "`signalfd` is Linux-only; QNX 8.0 cannot read signals from a descriptor.",
+   "symbol": "signalfd",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Block the signals and collect them in a dedicated thread with sigwaitinfo(), forwarding them through a pipe or a pulse, or use a shim.",
+   "status": "confirmed",
+   "compiler": "sys/signalfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS105",
+   "severity": "error",
+   "path": "src/signal.c",
+   "line": 115,
+   "column": 6,
+   "end_line": 115,
+   "snippet": "if (signalfd(w->fd, &mask, SFD_NONBLOCK) < 0)",
+   "message": "`signalfd` is Linux-only; QNX 8.0 cannot read signals from a descriptor.",
+   "symbol": "signalfd",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Block the signals and collect them in a dedicated thread with sigwaitinfo(), forwarding them through a pipe or a pulse, or use a shim.",
+   "status": "confirmed",
+   "compiler": "sys/signalfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/timer.c",
+   "line": 26,
+   "column": 1,
+   "end_line": 27,
+   "snippet": "#include <sys/timerfd.h>",
+   "message": "`sys/timerfd.h` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "sys/timerfd.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "sys/timerfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/timer.c",
+   "line": 86,
+   "column": 7,
+   "end_line": 86,
+   "snippet": "fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK | TFD_CLOEXEC);",
+   "message": "`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_create",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_create' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/timer.c",
+   "line": 147,
+   "column": 7,
+   "end_line": 147,
+   "snippet": "if (timerfd_settime(w->fd, 0, &time, NULL) < 0)",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_settime' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/uev.c",
+   "line": 33,
+   "column": 1,
+   "end_line": 34,
+   "snippet": "#include <sys/epoll.h>",
+   "message": "`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "sys/epoll.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "sys/epoll.h: No such file or directory"
+  },
+  {
+   "rule": "PS105",
+   "severity": "error",
+   "path": "src/uev.c",
+   "line": 36,
+   "column": 1,
+   "end_line": 37,
+   "snippet": "#include <sys/signalfd.h>\t/* struct signalfd_siginfo */",
+   "message": "`sys/signalfd.h` is Linux-only; QNX 8.0 cannot read signals from a descriptor.",
+   "symbol": "sys/signalfd.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Block the signals and collect them in a dedicated thread with sigwaitinfo(), forwarding them through a pipe or a pulse, or use a shim.",
+   "status": "confirmed",
+   "compiler": "sys/signalfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/uev.c",
+   "line": 46,
+   "column": 7,
+   "end_line": 46,
+   "snippet": "fd = epoll_create1(EPOLL_CLOEXEC);",
+   "message": "`epoll_create1` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_create1",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_create1' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS102",
+   "severity": "warning",
+   "path": "src/uev.c",
+   "line": 106,
+   "column": 28,
+   "end_line": 106,
+   "snippet": "ev.events   = w->events | EPOLLRDHUP;",
+   "message": "`EPOLLRDHUP` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only).",
+   "symbol": "EPOLLRDHUP",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.",
+   "status": "confirmed",
+   "compiler": "'EPOLLRDHUP' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/uev.c",
+   "line": 108,
+   "column": 6,
+   "end_line": 108,
+   "snippet": "if (epoll_ctl(w->ctx->fd, EPOLL_CTL_ADD, w->fd, &ev) < 0) {",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/uev.c",
+   "line": 149,
+   "column": 6,
+   "end_line": 149,
+   "snippet": "if (epoll_ctl(w->ctx->fd, EPOLL_CTL_DEL, w->fd, NULL) < 0)",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS102",
+   "severity": "warning",
+   "path": "src/uev.c",
+   "line": 174,
+   "column": 28,
+   "end_line": 174,
+   "snippet": "ev.events   = w->events | EPOLLRDHUP;",
+   "message": "`EPOLLRDHUP` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only).",
+   "symbol": "EPOLLRDHUP",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.",
+   "status": "confirmed",
+   "compiler": "'EPOLLRDHUP' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/uev.c",
+   "line": 176,
+   "column": 6,
+   "end_line": 176,
+   "snippet": "if (epoll_ctl(w->ctx->fd, EPOLL_CTL_MOD, w->fd, &ev) < 0)",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/uev.c",
+   "line": 351,
+   "column": 18,
+   "end_line": 351,
+   "snippet": "while ((nfds = epoll_wait(ctx->fd, ee, maxevents, timeout)) < 0) {",
+   "message": "`epoll_wait` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_wait",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'epoll_wait' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS105",
+   "severity": "error",
+   "path": "src/uev.c",
+   "line": 365,
+   "column": 11,
+   "end_line": 365,
+   "snippet": "struct signalfd_siginfo fdsi;",
+   "message": "`signalfd_siginfo` is Linux-only; QNX 8.0 cannot read signals from a descriptor.",
+   "symbol": "signalfd_siginfo",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Block the signals and collect them in a dedicated thread with sigwaitinfo(), forwarding them through a pipe or a pulse, or use a shim.",
+   "status": "confirmed",
+   "compiler": "storage size of 'fdsi' isn't known"
+  },
+  {
+   "rule": "PS102",
+   "severity": "warning",
+   "path": "src/uev.h",
+   "line": 50,
+   "column": 1,
+   "end_line": 50,
+   "snippet": "#define UEV_RDHUP       EPOLLRDHUP\t/**< peer shutdown    */",
+   "message": "`EPOLLRDHUP` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only). (inside a macro body)",
+   "symbol": "EPOLLRDHUP",
+   "guard": [
+    "!defined(LIBUEV_UEV_H_)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.",
+   "status": "confirmed",
+   "compiler": "'EPOLLRDHUP' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS102",
+   "severity": "warning",
+   "path": "src/uev.h",
+   "line": 51,
+   "column": 1,
+   "end_line": 51,
+   "snippet": "#define UEV_EDGE        EPOLLET\t\t/**< edge triggered   */",
+   "message": "`EPOLLET` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only). (inside a macro body)",
+   "symbol": "EPOLLET",
+   "guard": [
+    "!defined(LIBUEV_UEV_H_)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.",
+   "status": "confirmed",
+   "compiler": "'EPOLLET' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS102",
+   "severity": "warning",
+   "path": "src/uev.h",
+   "line": 52,
+   "column": 1,
+   "end_line": 52,
+   "snippet": "#define UEV_ONESHOT     EPOLLONESHOT\t/**< one-shot event   */",
+   "message": "`EPOLLONESHOT` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only). (inside a macro body)",
+   "symbol": "EPOLLONESHOT",
+   "guard": [
+    "!defined(LIBUEV_UEV_H_)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.",
+   "status": "confirmed",
+   "compiler": "'EPOLLONESHOT' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS105",
+   "severity": "error",
+   "path": "src/uev.h",
+   "line": 83,
+   "column": 9,
+   "end_line": 83,
+   "snippet": "struct signalfd_siginfo siginfo; /**< received signal  */",
+   "message": "`signalfd_siginfo` is Linux-only; QNX 8.0 cannot read signals from a descriptor.",
+   "symbol": "signalfd_siginfo",
+   "guard": [
+    "!defined(LIBUEV_UEV_H_)"
+   ],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Block the signals and collect them in a dedicated thread with sigwaitinfo(), forwarding them through a pipe or a pulse, or use a shim.",
+   "status": "confirmed",
+   "compiler": "field 'siginfo' has incomplete type"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/event.c",
+   "line": 67,
+   "column": 3,
+   "end_line": 67,
+   "snippet": "usleep(10000);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  }
+ ]
+}

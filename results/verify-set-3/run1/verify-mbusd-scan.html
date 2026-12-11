@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/verify-set-3/mbusd</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/verify-set-3/mbusd · 25 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>1</b><span>errors</span></div><div><b>2</b><span>warnings</span></div>
+<div><b>1</b><span>notes</span></div><div><b>0</b><span>likely optional</span></div><div><b>2.2</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 20 inside a branch QNX never compiles.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS301"><span class="dot warning"></span>OS list in a conditional that leaves QNX out</a><span>1.0</span></li><li><a href="#PS224"><span class="dot error"></span>CRTSCTS hardware flow control flag</a><span>0.8</span></li><li><a href="#PS604"><span class="dot warning"></span>Socket code but no libsocket on the link line</a><span>0.5</span></li><li><a href="#PS504"><span class="dot note"></span>Periodic loop paced with relative sleeps</a><span>0.0</span></li></ol></nav>
+<section class="issue warning" id="PS301">
+<header><span class=sev>warning</span><h2>OS list in a conditional that leaves QNX out</h2><span class=id>PS301</span>
+<span class=pts>1.0 pts</span></header>
+<p class=msg>This #if enables code for __linux__ but not QNX; QNX takes the other branch.</p><p class=fix>Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/tty.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/mbusd/src/tty.h">57</a></td><td class=snip>#elif defined (__linux__)<span class=guard>inside !(defined (__CYGWIN__))</span></td></tr></tbody></table>
+<footer>1 findings in 1 files · Platform conditionals · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS224">
+<header><span class=sev>error</span><h2>CRTSCTS hardware flow control flag</h2><span class=id>PS224</span>
+<span class=pts>0.8 pts</span></header>
+<p class=msg>`CRTSCTS` is the Linux/BSD spelling; QNX 8.0&#x27;s &lt;termios.h&gt; has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.</p><p class=fix>On QNX use c_cflag |= IHFLOW | OHFLOW (and &amp;= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/tty.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/mbusd/src/tty.c">151</a></td><td class=snip>mod-&gt;tios.c_cflag &amp;= ~(CSIZE | CSTOPB | PARENB | PARODD | CRTSCTS);</td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html">termios.html</a></footer></section><section class="issue warning" id="PS604">
+<header><span class=sev>warning</span><h2>Socket code but no libsocket on the link line</h2><span class=id>PS604</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>Sources call `inet_ntop`, but no build file links libsocket; QNX keeps the sockets API out of libc.</p><p class=fix>Link socket on QNX: target_link_libraries(&lt;t&gt; PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/conn.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/mbusd/src/conn.c">145</a></td><td class=snip>inet_ntop(rmt_addr.ss_family, sock_addr((struct sockaddr *)&amp;rmt_addr),</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue note" id="PS504">
+<header><span class=sev>note</span><h2>Periodic loop paced with relative sleeps</h2><span class=id>PS504</span>
+<span class=pts>0.0 pts</span></header>
+<p class=msg>`usleep` inside a loop drifts by the loop&#x27;s own run time each cycle.</p><p class=fix>For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/conn.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/mbusd/src/conn.c">80</a></td><td class=snip>usleep(delay);</td></tr></tbody></table>
+<footer>1 findings in 1 files · Real-time readiness · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_nanosleep.html">clock_nanosleep.html</a></footer></section>
+</main></html>

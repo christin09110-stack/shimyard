@@ -1,0 +1,152 @@
+# 2026-12-11T10:40:59Z qcc -Vgcc_ntox86_64 (gcc 12.2.0) -O2 -Wall -Wextra -Werror, ssh port 2265
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== epoll_test
+PASS pipes
+PASS epoll_create1
+PASS ctl add a
+PASS add twice -> EEXIST
+PASS EPOLLEXCLUSIVE -> EINVAL
+PASS et: pipe and set
+PASS et: EPOLLIN|EPOLLET|EPOLLONESHOT accepted
+PASS et: one event
+PASS et: oneshot silent until re-armed
+PASS et: MOD re-arms, data still there
+PASS et: drained to EAGAIN, 3 bytes
+PASS et: drained -> no event
+PASS xthread: pipe and set
+     xthread add: n=1 0.051 s
+PASS xthread: ADD from another thread wakes a wait with timeout -1
+PASS xthread: one-shot entry now disarmed
+     xthread mod: n=1 0.051 s
+PASS xthread: MOD re-arm from another thread wakes a wait with timeout -1
+     xthread del: n=0 0.401 s
+PASS xthread: DEL from another thread, the removed pipe is not reported and the wait runs to its timeout
+PASS waiters: pipe and set
+     16 waiters: 0.000 s CPU in the 500 ms after the ADD
+PASS waiters: 16 threads on one set go back to sleep after a change
+PASS waiters: all 16 see the pipe once it is ready
+PASS ctl add b oneshot
+PASS nothing ready -> 0
+PASS a readable, data.u64 kept
+PASS level-triggered: still readable
+PASS b readable
+PASS oneshot: disarmed after one report
+PASS MOD re-arms
+PASS DEL removes
+PASS DEL again -> ENOENT
+PASS pwait: SIGUSR1 blocked and pending before the wait
+     pwait: n=-1 errno=4 handler=1 0.000 s
+PASS pwait: mask applied, pending signal interrupts the wait
+PASS pwait: caller's mask restored after the wait
+PASS pwait: second pending signal also delivered
+PASS pwait NULL mask: plain timeout
+PASS blocks until another thread writes
+PASS EPOLLOUT on pipe write end
+     after close: n=1 events=0x1
+PASS writer closed -> read end reported (HUP or EOF), closed write end dropped from the set
+PASS DEL of a closed fd -> -1 (EBADF)
+PASS second set independent
+PASS reused epfd number starts empty
+PASS reused number: new pipe got fd 12 (old 12)
+PASS reused number: stale entry not reported for the new file (n=0)
+PASS reused number: ADD of the new file succeeds
+PASS reused number: new entry reported with its own data
+PASS socketpair
+PASS rdhup: nothing before the shutdown
+PASS rdhup: data alone is EPOLLIN only (0x1)
+PASS rdhup: peer SHUT_WR -> EPOLLIN|EPOLLRDHUP (0x2001)
+ALL PASS: 0 failed
+== eventfd_test
+PASS eventfd(0, EFD_NONBLOCK|EFD_CLOEXEC)
+PASS counter 0: not readable
+PASS counter 0: read -> EAGAIN
+PASS after writes: readable
+PASS read returns the sum, 7 (got 7)
+PASS read resets to 0
+PASS read of 4 bytes -> EINVAL
+PASS write of 2^64-1 -> EINVAL
+PASS EFD_SEMAPHORE with initval 2: readable
+PASS semaphore: 1, 1, then EAGAIN
+PASS blocking read wakes on another thread's write (0.201 s)
+PASS epoll: idle eventfd -> 0 events
+PASS epoll: write -> EPOLLIN
+PASS epoll: after eventfd_read -> 0 events
+PASS 4 threads x 25000 writes: read 100000
+PASS close frees the eventfd
+PASS pipe after close
+PASS plain pipe read/write still plain
+ALL PASS: 0 failed
+== eventfd_all
+PASS eventfd(0, EFD_NONBLOCK|EFD_CLOEXEC)
+PASS counter 0: not readable
+PASS counter 0: read -> EAGAIN
+PASS after writes: readable
+PASS read returns the sum, 7 (got 7)
+PASS read resets to 0
+PASS read of 4 bytes -> EINVAL
+PASS write of 2^64-1 -> EINVAL
+PASS EFD_SEMAPHORE with initval 2: readable
+PASS semaphore: 1, 1, then EAGAIN
+PASS blocking read wakes on another thread's write (0.201 s)
+PASS epoll: idle eventfd -> 0 events
+PASS epoll: write -> EPOLLIN
+PASS epoll: after eventfd_read -> 0 events
+PASS 4 threads x 25000 writes: read 100000
+PASS close frees the eventfd
+PASS pipe after close
+PASS plain pipe read/write still plain
+ALL PASS: 0 failed
+== timerfd_wrap
+PASS 105 ms of a 10 ms periodic timer: readable
+PASS first read returns the summed count: r=8 value=10 (Linux: 10)
+PASS second read at once: EAGAIN (r=-1, Resource temporarily unavailable)
+PASS no spurious readiness after the read
+PASS 4-byte read: EINVAL (r=-1)
+PASS re-arm drops unread expiries (r=-1)
+PASS blocking read of a 20 ms one-shot: value=1 after 20.9 ms
+PASS 10 ms timer, reader every 35 ms: 201 expiries in 56 reads over 2016 ms (expected 202)
+PASS plain pipe read through the same call: 3 bytes
+ALL PASS: 0 failed
+== timerfd_api
+PASS 105 ms of a 10 ms periodic timer: readable
+PASS first read returns the summed count: r=8 value=10 (Linux: 10)
+PASS second read at once: EAGAIN (r=-1, Resource temporarily unavailable)
+PASS no spurious readiness after the read
+PASS 4-byte read: EINVAL (r=-1)
+PASS re-arm drops unread expiries (r=-1)
+PASS blocking read of a 20 ms one-shot: value=1 after 20.9 ms
+PASS 10 ms timer, reader every 35 ms: 201 expiries in 56 reads over 2016 ms (expected 202)
+PASS plain pipe read through the same call: 3 bytes
+ALL PASS: 0 failed
+== timerfd_cxx
+PASS 105 ms of a 10 ms periodic timer: readable
+PASS first read returns the summed count: r=8 value=10 (Linux: 10)
+PASS second read at once: EAGAIN (r=-1, Resource temporarily unavailable)
+PASS no spurious readiness after the read
+PASS 4-byte read: EINVAL (r=-1)
+PASS re-arm drops unread expiries (r=-1)
+PASS blocking read of a 20 ms one-shot: value=1 after 21.0 ms
+PASS 10 ms timer, reader every 35 ms: 201 expiries in 56 reads over 2016 ms (expected 202)
+PASS plain pipe read through the same call: 3 bytes
+ALL PASS: 0 failed
+== multi_wrap
+PASS  create in main.c, arm in arm.c
+PASS  one-shot 20 ms fires, read from arm.c
+PASS  gettime after the one-shot: disarmed
+PASS  two threads x 40 creates: all ok=1, fds distinct=1, 80/80 fired
+PASS  300 create/arm/close() cycles: 300 done (errno -)
+PASS  a timer still works after them
+PASS  reused fd 3 (was 3): settime fails with EBADF/EINVAL (rc -1, Bad file descriptor)
+PASS  400 timers at once: 400 created, 400 fired
+ALL PASS
+== multi_nowrap
+PASS  create in main.c, arm in arm.c
+PASS  one-shot 20 ms fires, read from arm.c
+PASS  gettime after the one-shot: disarmed
+PASS  two threads x 40 creates: all ok=1, fds distinct=1, 80/80 fired
+PASS  300 create/arm/close() cycles: 300 done (errno -)
+PASS  a timer still works after them
+PASS  reused fd 3 (was 3): settime fails with EBADF/EINVAL (rc -1, Bad file descriptor)
+PASS  400 timers at once: 400 created, 400 fired
+ALL PASS
+== target exit 0

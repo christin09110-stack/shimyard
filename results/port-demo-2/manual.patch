@@ -1,0 +1,285 @@
+diff -ru -x .git pristine/meson.build mavlink-router/meson.build
+--- pristine/meson.build	2026-11-13 23:48:51.367139651 +0000
++++ mavlink-router/meson.build	2026-11-13 23:49:30.936433179 +0000
+@@ -24,7 +24,7 @@
+ 
+ # Mandatory dependencies
+ dep_math = cxx.find_library('m')
+-dep_rt = cxx.find_library('rt')
++dep_rt = cxx.find_library('rt', required: host_machine.system() != 'qnx')  # QNX: librt does not exist (portscout PS613)
+ dep_thread = dependency('threads')
+ 
+ # Optional dependencies
+diff -ru -x .git pristine/src/comm.h mavlink-router/src/comm.h
+--- pristine/src/comm.h	2026-11-13 23:48:51.368304735 +0000
++++ mavlink-router/src/comm.h	2026-11-13 23:50:52.520591691 +0000
+@@ -18,7 +18,11 @@
+ #pragma once
+ 
+ #include <arpa/inet.h>
++#ifdef __linux__
+ #include <asm/termbits.h>
++#else
++#include <termios.h> /* QNX: no asm/ headers (portscout PS111) */
++#endif
+ #include <errno.h>
+ #include <inttypes.h>
+ 
+diff -ru -x .git pristine/src/common/log.cpp mavlink-router/src/common/log.cpp
+--- pristine/src/common/log.cpp	2026-11-13 23:48:51.368773130 +0000
++++ mavlink-router/src/common/log.cpp	2026-11-13 23:56:33.942992460 +0000
+@@ -122,6 +122,28 @@
+ 
+     errno = save_errno;
+ 
++#ifdef __QNX__
++    /* QNX's printf family does not expand the glibc %m conversion: substitute strerror(errno) */
++    char qnx_fmt[LINE_MAX];
++    size_t o = 0;
++    for (const char *f = format; *f && o + 1 < sizeof(qnx_fmt); f++) {
++        if (f[0] == '%' && f[1] == '%') {
++            qnx_fmt[o++] = *f++;
++            if (o + 1 < sizeof(qnx_fmt)) qnx_fmt[o++] = *f;
++        } else if (f[0] == '%' && f[1] == 'm') {
++            for (const char *e = strerror(save_errno); *e && o + 2 < sizeof(qnx_fmt); e++) {
++                if (*e == '%') qnx_fmt[o++] = '%';
++                qnx_fmt[o++] = *e;
++            }
++            f++;
++        } else {
++            qnx_fmt[o++] = *f;
++        }
++    }
++    qnx_fmt[o] = '\0';
++    format = qnx_fmt;
++#endif
++
+ #pragma GCC diagnostic push
+ #pragma GCC diagnostic ignored "-Wformat-nonliteral"
+     vsnprintf(buffer, sizeof(buffer), format, ap);
+diff -ru -x .git pristine/src/common/util.h mavlink-router/src/common/util.h
+--- pristine/src/common/util.h	2026-11-13 23:48:51.368773130 +0000
++++ mavlink-router/src/common/util.h	2026-11-13 23:50:52.520780534 +0000
+@@ -66,5 +66,7 @@
+             (char *)memcpy(__out, __in, __len);      \
+         }))
+ 
+-#    include <asm/ioctls.h>
++#    ifdef __linux__
++#        include <asm/ioctls.h>
++#    endif
+ #endif
+diff -ru -x .git pristine/src/common/xtermios.cpp mavlink-router/src/common/xtermios.cpp
+--- pristine/src/common/xtermios.cpp	2026-11-13 23:48:51.368773130 +0000
++++ mavlink-router/src/common/xtermios.cpp	2026-11-13 23:51:41.342715796 +0000
+@@ -29,8 +29,10 @@
+         = {03, 034, 0177, 025, 04, 0, 0, 0, 021, 023, 032, 0, 022, 017, 027, 026,
+            0,  0,   0,    0,   0,  0, 0, 0, 0,   0,   0,   0, 0,   0,   0,   0};
+ 
++#ifndef __QNX__
+     static_assert(sizeof(default_cc) == sizeof(tc.c_cc),
+                   "Unknown termios struct with different size");
++#endif
+ 
+     if (tcgetattr(fd, &tc) < 0) {
+         return -1;
+@@ -46,10 +48,18 @@
+     tc.c_oflag &= ~(OLCUC | OCRNL | ONLRET | OFILL | OFDEL | NL0 | CR0 | TAB0 | BS0 | VT0 | FF0);
+ 
+     tc.c_lflag |= ISIG | ICANON | IEXTEN | ECHO | ECHOE | ECHOK | ECHOCTL | ECHOKE;
++#ifdef __QNX__
++    tc.c_lflag &= ~(ECHONL | NOFLSH | TOSTOP); /* no XCASE/ECHOPRT on QNX */
++#else
+     tc.c_lflag &= ~(ECHONL | NOFLSH | XCASE | TOSTOP | ECHOPRT);
++#endif
+ 
+     /* special characters to their default values */
++#ifdef __QNX__
++    /* QNX's c_cc has 40 slots in its own order (VINTR..): keep the driver's defaults */
++#else
+     memcpy(tc.c_cc, default_cc, sizeof(default_cc));
++#endif
+ 
+     if (tcsetattr(fd, TCSANOW, &tc) < 0) {
+         return -1;
+diff -ru -x .git pristine/src/endpoint.cpp mavlink-router/src/endpoint.cpp
+--- pristine/src/endpoint.cpp	2026-11-13 23:48:51.369139614 +0000
++++ mavlink-router/src/endpoint.cpp	2026-11-13 23:51:57.577313038 +0000
+@@ -27,7 +27,12 @@
+ #include <errno.h>
+ #include <fcntl.h>
+ #include <ifaddrs.h>
++#ifdef __linux__
+ #include <linux/serial.h>
++#else
++#include <termios.h>
++#include "qnx_serial.h" /* portscout shim for PS124/PS224 */
++#endif
+ #include <net/if.h>
+ #include <netdb.h>
+ #include <netinet/tcp.h>
+@@ -47,6 +52,10 @@
+ 
+ #include "mainloop.h"
+ 
++#ifndef IPV6_ADD_MEMBERSHIP
++#define IPV6_ADD_MEMBERSHIP IPV6_JOIN_GROUP /* QNX has only the RFC 3493 name */
++#endif
++
+ #define RX_BUF_MAX_SIZE (MAVLINK_MAX_PACKET_LEN * 4)
+ #define TX_BUF_MAX_SIZE (8U * 1024U)
+ 
+@@ -798,6 +807,22 @@
+ 
+ int UartEndpoint::set_speed(speed_t baudrate)
+ {
++#ifdef __QNX__
++    /* QNX: speed_t is the rate itself; no termios2/BOTHER (portscout PS124, qnx_serial.h) */
++    if (fd < 0) {
++        return -1;
++    }
++    if (qnx_serial_set_speed(fd, baudrate) == -1) {
++        log_error("UART [%d]%s: Could not set speed %u (%m)", fd, _name.c_str(), baudrate);
++        return -1;
++    }
++    log_info("UART [%d]%s: speed = %u", fd, _name.c_str(), baudrate);
++    if (tcflush(fd, TCIOFLUSH) == -1) {
++        log_error("UART [%d]%s: Could not flush terminal (%m)", fd, _name.c_str());
++        return -1;
++    }
++    return 0;
++#else
+     struct termios2 tc;
+ 
+     if (fd < 0) {
+@@ -829,10 +854,23 @@
+     }
+ 
+     return 0;
++#endif
+ }
+ 
+ int UartEndpoint::set_flow_control(bool enabled)
+ {
++#ifdef __QNX__
++    /* QNX: RTS/CTS is IHFLOW | OHFLOW (portscout PS224, qnx_serial.h) */
++    if (fd < 0) {
++        return -1;
++    }
++    if (qnx_serial_set_rtscts(fd, enabled) == -1) {
++        log_error("UART [%d]%s: Could not set terminal attributes (%m)", fd, _name.c_str());
++        return -1;
++    }
++    log_info("UART [%d]%s: flowcontrol = %s", fd, _name.c_str(), enabled ? "enabled" : "disabled");
++    return 0;
++#else
+     struct termios2 tc;
+ 
+     if (fd < 0) {
+@@ -859,11 +897,16 @@
+     log_info("UART [%d]%s: flowcontrol = %s", fd, _name.c_str(), enabled ? "enabled" : "disabled");
+ 
+     return 0;
++#endif
+ }
+ 
+ bool UartEndpoint::open(const char *path)
+ {
++#ifdef __QNX__
++    struct termios tc; /* POSIX termios on QNX (portscout PS124) */
++#else
+     struct termios2 tc;
++#endif
+ 
+     fd = ::open(path, O_RDWR | O_NONBLOCK | O_CLOEXEC | O_NOCTTY);
+     if (fd < 0) {
+@@ -878,7 +921,11 @@
+ 
+     bzero(&tc, sizeof(tc));
+ 
++#ifdef __QNX__
++    if (tcgetattr(fd, &tc) == -1) {
++#else
+     if (ioctl(fd, TCGETS2, &tc) == -1) {
++#endif
+         log_error("Could not get termios2 on %s (%m)", path);
+         goto fail;
+     }
+@@ -905,7 +952,11 @@
+     tc.c_cc[VMIN] = 0;
+     tc.c_cc[VTIME] = 0;
+ 
++#ifdef __QNX__
++    if (tcsetattr(fd, TCSANOW, &tc) == -1) {
++#else
+     if (ioctl(fd, TCSETS2, &tc) == -1) {
++#endif
+         log_error("Could not set terminal attributes on %s (%m)", path);
+         goto fail;
+     }
+@@ -916,6 +967,7 @@
+     // chip sets if their driver does not support this
+     // configuration request
+ 
++#ifdef __linux__ /* serial_struct/ASYNC_LOW_LATENCY: Linux driver ABI only (portscout PS124) */
+     {
+         struct serial_struct serial_ctl;
+ 
+@@ -936,7 +988,12 @@
+     }
+ 
+ set_latency_failed:
++#endif
++#ifdef __QNX__
++    if (tcflush(fd, TCIOFLUSH) == -1) {
++#else
+     if (ioctl(fd, TCFLSH, TCIOFLUSH) == -1) {
++#endif
+         log_error("Could not flush terminal on %s (%m)", path);
+         goto fail;
+     }
+@@ -1252,7 +1309,7 @@
+             nullptr);
+     }
+ 
+-    if (fcntl(fd, F_SETFL, O_NONBLOCK | FASYNC) < 0) {
++    if (fcntl(fd, F_SETFL, O_NONBLOCK | O_ASYNC /* FASYNC is a BSD alias; QNX has it only in <unix.h> */) < 0) {
+         log_error("Error setting socket fd as non-blocking for %s:%lu (%m)", ip, port);
+         goto fail;
+     }
+@@ -1630,7 +1687,7 @@
+         goto fail;
+     }
+ 
+-    if (fcntl(fd, F_SETFL, O_NONBLOCK | FASYNC) < 0) {
++    if (fcntl(fd, F_SETFL, O_NONBLOCK | O_ASYNC /* FASYNC is a BSD alias; QNX has it only in <unix.h> */) < 0) {
+         log_error("Error setting socket fd as non-blocking for %s:%lu (%m)", ip.c_str(), port);
+         goto fail;
+     }
+diff -ru -x .git pristine/src/mainloop.cpp mavlink-router/src/mainloop.cpp
+--- pristine/src/mainloop.cpp	2026-11-13 23:48:51.369139614 +0000
++++ mavlink-router/src/mainloop.cpp	2026-11-13 23:51:31.847524126 +0000
+@@ -19,6 +19,8 @@
+ 
+ #include <assert.h>
+ #include <signal.h>
++#include <sys/socket.h> /* QNX: not pulled in by other headers */
++#include <netinet/in.h>
+ #include <sys/epoll.h>
+ #include <sys/timerfd.h>
+ #include <unistd.h>
+diff -ru -x .git pristine/src/tlog.cpp mavlink-router/src/tlog.cpp
+--- pristine/src/tlog.cpp	2026-11-13 23:48:51.370139596 +0000
++++ mavlink-router/src/tlog.cpp	2026-11-13 23:50:52.520904772 +0000
+@@ -18,7 +18,11 @@
+ #include "tlog.h"
+ 
+ #include <assert.h>
++#ifdef __QNX__
++#include <net/netbyte.h> /* htobe64 (portscout PS205) */
++#else
+ #include <endian.h>
++#endif
+ #include <fcntl.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>

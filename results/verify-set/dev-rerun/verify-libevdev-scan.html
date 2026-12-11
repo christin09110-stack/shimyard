@@ -1,0 +1,99 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/verify-set/libevdev-1.13.3</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/verify-set/libevdev-1.13.3 · 52 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>13</b><span>errors</span></div><div><b>12</b><span>warnings</span></div>
+<div><b>8</b><span>notes</span></div><div><b>0</b><span>likely optional</span></div><div><b>25.2</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 4 inside a branch QNX never compiles; 6 files skipped: bundled copy of a Linux kernel header.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS111"><span class="dot error"></span>Linux kernel headers (linux/*, asm/*) do not exist on QNX</a><span>15.5</span></li><li><a href="#PS402"><span class="dot error"></span>/sys does not exist on QNX</a><span>3.0</span></li><li><a href="#PS603"><span class="dot error"></span>C90/C89 language standard</a><span>1.5</span></li><li><a href="#PS301"><span class="dot warning"></span>OS list in a conditional that leaves QNX out</a><span>1.5</span></li><li><a href="#PS607"><span class="dot warning"></span>configure host_os case lists without QNX</a><span>1.5</span></li><li><a href="#PS208"><span class="dot note"></span>Unguarded min/max macros collide with QNX headers</a><span>1.0</span></li><li><a href="#PS613"><span class="dot error"></span>The build links librt, which QNX does not have</a><span>0.5</span></li><li><a href="#PS227"><span class="dot warning"></span>Strict ISO C mode; QNX ignores _GNU_SOURCE</a><span>0.5</span></li><li><a href="#PS506"><span class="dot note"></span>Variable-length array on the stack</a><span>0.2</span></li></ol></nav>
+<section class="issue error" id="PS111">
+<header><span class=sev>error</span><h2>Linux kernel headers (linux/*, asm/*) do not exist on QNX</h2><span class=id>PS111</span>
+<span class=pts>15.5 pts</span></header>
+<p class=msg>`&lt;linux/uinput.h&gt;` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.</p><p class=msg>`&lt;linux/input.h&gt;` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.</p><p class=fix>Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.</p><p class='fix per'><code>linux/input.h</code> QNX input comes from the input services (devi-*/io-hid); the Wayland ports ship a copy of input-event-codes.h for the key codes.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>libevdev/libevdev-uinput.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/libevdev/libevdev-uinput.c">10</a></td><td class=snip>#include &lt;linux/uinput.h&gt;</td></tr><tr><td class=path>test/test-common-uinput.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/test/test-common-uinput.c">13</a></td><td class=snip>#include &lt;linux/uinput.h&gt;</td></tr><tr><td class=path>test/test-kernel.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/test/test-kernel.c">15</a></td><td class=snip>#include &lt;linux/input.h&gt;</td></tr><tr><td class=path>test/test-libevdev-events.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/test/test-libevdev-events.c">7</a></td><td class=snip>#include &lt;linux/input.h&gt;</td></tr><tr><td class=path>test/test-libevdev-has-event.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/test/test-libevdev-has-event.c">7</a></td><td class=snip>#include &lt;linux/input.h&gt;</td></tr><tr><td class=path>test/test-uinput.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/test/test-uinput.c">7</a></td><td class=snip>#include &lt;linux/input.h&gt;</td></tr><tr><td class=path>tools/libevdev-events.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/tools/libevdev-events.c">11</a></td><td class=snip>#include &lt;linux/input.h&gt;</td></tr><tr><td class=path>tools/libevdev-list-codes.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/tools/libevdev-list-codes.c">11</a></td><td class=snip>#include &lt;linux/input.h&gt;</td></tr><tr><td class=path>tools/libevdev-tweak-device.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/tools/libevdev-tweak-device.c">14</a></td><td class=snip>#include &lt;linux/input.h&gt;</td></tr></tbody></table>
+<footer>9 findings in 9 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS402">
+<header><span class=sev>error</span><h2>/sys does not exist on QNX</h2><span class=id>PS402</span>
+<span class=pts>3.0 pts</span></header>
+<p class=msg>`/sys/class/dmi/id/modalias` is a sysfs path; QNX has no sysfs.</p><p class=fix>Hardware state on QNX comes from the drivers&#x27; resource managers under /dev (query with devctl()) or from the system page.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>tools/touchpad-edge-detector.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/tools/touchpad-edge-detector.c">148</a></td><td class=snip>fp = fopen(&quot;/sys/class/dmi/id/modalias&quot;, &quot;r&quot;);</td></tr></tbody></table>
+<footer>1 findings in 1 files · /proc, /sys and device paths · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS603">
+<header><span class=sev>error</span><h2>C90/C89 language standard</h2><span class=id>PS603</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`-std=c89`: QNX system headers use the C99 inline keyword, so every file fails at the first #include &lt;stdlib.h&gt;. (gnu89/gnu90 are fine: GNU C90 knows inline.)</p><p class=fix>Build with -std=c99 or newer; if CMAKE_C_STANDARD is a cache variable, pass -DCMAKE_C_STANDARD=99 instead of patching (cJSON port; QNX agent-skills notes).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>meson.build</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/meson.build">147</a></td><td class=snip>c_args: [&#x27;-pedantic&#x27;, &#x27;-Werror&#x27;, &#x27;-std=c89&#x27;],</td></tr><tr><td class=path>test/Makefile.am</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/test/Makefile.am">13</a></td><td class=snip>test_compile_pedantic_CFLAGS = $(AM_CPPFLAGS) -pedantic -Werror -std=c89</td></tr></tbody></table>
+<footer>2 findings in 2 files · Build system · basis: skill
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue warning" id="PS301">
+<header><span class=sev>warning</span><h2>OS list in a conditional that leaves QNX out</h2><span class=id>PS301</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>This #if enables code for __linux__ but not QNX; QNX takes the other branch.</p><p class=fix>Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>include/linux/input.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/include/linux/input.h">1</a></td><td class=snip>#ifdef __linux__</td></tr><tr><td class=path>include/linux/uinput.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/include/linux/uinput.h">1</a></td><td class=snip>#ifdef __linux__</td></tr></tbody></table>
+<footer>2 findings in 2 files · Platform conditionals · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS607">
+<header><span class=sev>warning</span><h2>configure host_os case lists without QNX</h2><span class=id>PS607</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.</p><p class=fix>Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>m4/libtool.m4</td><td class=n>5</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/m4/libtool.m4">2860</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/m4/libtool.m4">3568</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/m4/libtool.m4">4386</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/m4/libtool.m4">4710</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/m4/libtool.m4">6956</a></td><td class=snip>linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)</td></tr><tr><td class=path>configure</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/configure">6144</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/configure">9223</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/configure">11713</a></td><td class=snip>linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)</td></tr></tbody></table>
+<footer>8 findings in 2 files · Build system · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue note" id="PS208">
+<header><span class=sev>note</span><h2>Unguarded min/max macros collide with QNX headers</h2><span class=id>PS208</span>
+<span class=pts>1.0 pts</span></header>
+<p class=msg>`#define min(...)` without `#ifndef min`; QNX &lt;stdlib.h&gt; already defines min() (outside C++), so qcc warns &quot;min redefined&quot;; it is an error only under -Werror.</p><p class=msg>`#define max(...)` without `#ifndef max`; QNX &lt;stdlib.h&gt; already defines max() (outside C++), so qcc warns &quot;max redefined&quot;; it is an error only under -Werror.</p><p class=fix>Wrap the definition in #ifndef ... #endif, as the foot and valkey ports do, or rename it.</p><p class='fix per'><code>min</code> Wrap the definition in #ifndef min ... #endif, as the foot and valkey ports do, or rename it.</p><p class='fix per'><code>max</code> Wrap the definition in #ifndef max ... #endif, as the foot and valkey ports do, or rename it.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>libevdev/libevdev-util.h</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/libevdev/libevdev-util.h">21</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/libevdev/libevdev-util.h">26</a></td><td class=snip>#define min(a,b) \<span class=guard>inside defined(__GNUC__)</span></td></tr><tr><td class=path>tools/mouse-dpi-tool.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/tools/mouse-dpi-tool.c">22</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/tools/mouse-dpi-tool.c">23</a></td><td class=snip>#define min(a, b) (((a) &lt; (b)) ? (a) : (b))</td></tr><tr><td class=path>tools/touchpad-edge-detector.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/tools/touchpad-edge-detector.c">23</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/tools/touchpad-edge-detector.c">24</a></td><td class=snip>#define min(a, b) (((a) &lt; (b)) ? (a) : (b))</td></tr></tbody></table>
+<footer>6 findings in 3 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS613">
+<header><span class=sev>error</span><h2>The build links librt, which QNX does not have</h2><span class=id>PS613</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`find_library(&#x27;rt&#x27;`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.</p><p class=fix>Drop rt on QNX: in Meson find_library(&#x27;rt&#x27;, required: host_machine.system() != &#x27;qnx&#x27;), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>meson.build</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/meson.build">41</a></td><td class=snip>dep_rt = cc.find_library(&#x27;rt&#x27;)</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_gettime.html">clock_gettime.html</a></footer></section><section class="issue warning" id="PS227">
+<header><span class=sev>warning</span><h2>Strict ISO C mode; QNX ignores _GNU_SOURCE</h2><span class=id>PS227</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`-std=c89`: in strict ISO mode QNX&#x27;s headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf&#x27;s AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared.</p><p class=fix>For QNX add -D_QNX_SOURCE (or -D_POSIX_C_SOURCE=200809L) to the compile flags, or use the gnu99/gnu11 dialect (CMAKE_C_EXTENSIONS ON).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>meson.build</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/meson.build">147</a></td><td class=snip>c_args: [&#x27;-pedantic&#x27;, &#x27;-Werror&#x27;, &#x27;-std=c89&#x27;],</td></tr><tr><td class=path>test/Makefile.am</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/test/Makefile.am">13</a></td><td class=snip>test_compile_pedantic_CFLAGS = $(AM_CPPFLAGS) -pedantic -Werror -std=c89</td></tr></tbody></table>
+<footer>2 findings in 2 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/summary.html">summary.html</a></footer></section><section class="issue note" id="PS506">
+<header><span class=sev>note</span><h2>Variable-length array on the stack</h2><span class=id>PS506</span>
+<span class=pts>0.2 pts</span></header>
+<p class=msg>`unused[dev-&gt;num_slots]` is sized at run time on the stack; a large size overruns a QNX thread&#x27;s fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.</p><p class=msg>`changes[dev-&gt;num_slots &gt; 0 ? dev-&gt;num_slots : 1]` is sized at run time on the stack; a large size overruns a QNX thread&#x27;s fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.</p><p class=fix>Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>libevdev/libevdev.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/libevdev/libevdev.c">528</a> <a href="file://~/src/qnx/_clones/verify-set/libevdev-1.13.3/libevdev/libevdev.c">913</a></td><td class=snip>struct slot_change_state unused[dev-&gt;num_slots];</td></tr></tbody></table>
+<footer>2 findings in 1 files · Real-time readiness · basis: doc
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_attr_init.html">pthread_attr_init.html</a> <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/kernel.html">kernel.html</a></footer></section>
+</main></html>

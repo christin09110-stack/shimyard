@@ -1,0 +1,78 @@
+portscout verify: i2c-tools-4.4   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 11 from each file on its own (no usable build system; include paths guessed); qcc compiled 1, host gcc 10
+recall per root cause 14.3% (4 of 28 causes)  <- headline: project-wide causes counted once
+  per error 14.2% (21 of 148); line level only 14.2% (21 of 148: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 10 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 100.0% per rule+file (11 of 11 groups, strict matching, likely-optional findings excluded)
+  per finding 91.3% (21 of 23); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 15.5% and 23 confirmed findings (strict: 21)
+findings: 26  confirmed 21  not confirmed 2  not compiled 0  runtime (not checkable by compiling) 0  not checkable 3
+configured scan (qcc's own macros for 17 files): 26 -> 26 findings; not confirmed 2 -> 2
+  header: linux/i2c.h  (83 errors)  [found by PS111]
+      eeprog/24cXX.c:19  linux/i2c.h: No such file or directory
+      include/i2c/smbus.h:20  linux/i2c.h: No such file or directory
+      py-smbus/smbusmodule.c:21  linux/i2c.h: No such file or directory
+      ... 80 more of this cause
+  header: linux/i2c-dev.h  (27 errors)  [found by PS111]
+      eeprog/24cXX.c:20  linux/i2c-dev.h: No such file or directory
+      lib/smbus.c:20  linux/i2c-dev.h: No such file or directory
+      py-smbus/smbusmodule.c:22  linux/i2c-dev.h: No such file or directory
+      ... 24 more of this cause
+  header: linux/fs.h  (9 errors)  [found by PS111]
+      eeprog/24cXX.c:18  linux/fs.h: No such file or directory
+      eeprog/24cXX.c:36  unknown type name '__u8'
+      eeprog/24cXX.c:153  'BLKFLSBUF' undeclared (first use in this function)
+      ... 6 more of this cause
+  header: linux/types.h  (5 errors)  [found by PS111]
+      eeprog/24cXX.h:16  linux/types.h: No such file or directory
+      include/i2c/smbus.h:19  linux/types.h: No such file or directory
+      lib/smbus.c:30  unknown type name '__s32'
+      ... 2 more of this cause
+  error: eeprog/eeprog.c:eeprom_read_byte  (1 error)  [MISSED]
+      eeprog/eeprog.c:125  implicit declaration of function 'eeprom_read_byte'; did you mean 'eeprom_read_current_byte'? [-Werr
+  error: eeprog/eeprog.c:eeprom_write_byte  (1 error)  [MISSED]
+      eeprog/eeprog.c:160  implicit declaration of function 'eeprom_write_byte' [-Werror=implicit-function-declaration]
+  error: lib/smbus.c:i2c_smbus_access  (1 error)  [MISSED]
+      lib/smbus.c:58  implicit declaration of function 'i2c_smbus_access' [-Werror=implicit-function-declaration]
+  error: tools/i2cdetect.c:i2c_smbus_write_quick  (1 error)  [MISSED]
+      tools/i2cdetect.c:100  implicit declaration of function 'i2c_smbus_write_quick' [-Werror=implicit-function-declaration]
+  error: tools/i2cdump.c:i2c_smbus_read_byte_data  (1 error)  [MISSED]
+      tools/i2cdump.c:286  implicit declaration of function 'i2c_smbus_read_byte_data'; did you mean 'i2c_smbus_read_byte'? [-W
+  error: tools/i2cdump.c:i2c_smbus_read_i2c_block_data  (1 error)  [MISSED]
+      tools/i2cdump.c:305  implicit declaration of function 'i2c_smbus_read_i2c_block_data' [-Werror=implicit-function-declarat
+  error: tools/i2cdump.c:i2c_smbus_read_word_data  (1 error)  [MISSED]
+      tools/i2cdump.c:355  implicit declaration of function 'i2c_smbus_read_word_data'; did you mean 'i2c_smbus_read_byte'? [-W
+  error: tools/i2cdump.c:i2c_smbus_write_byte  (1 error)  [MISSED]
+      tools/i2cdump.c:322  implicit declaration of function 'i2c_smbus_write_byte'; did you mean 'i2c_smbus_read_byte'? [-Werro
+  error: tools/i2cdump.c:i2c_smbus_write_byte_data  (1 error)  [MISSED]
+      tools/i2cdump.c:289  implicit declaration of function 'i2c_smbus_write_byte_data'; did you mean 'i2c_smbus_read_byte'? [-
+  error: tools/i2cget.c:i2c_smbus_read_block_data  (1 error)  [MISSED]
+      tools/i2cget.c:283  implicit declaration of function 'i2c_smbus_read_block_data'; did you mean 'i2c_smbus_read_byte'? [-
+  error: tools/i2cget.c:i2c_smbus_read_byte_data  (1 error)  [MISSED]
+      tools/i2cget.c:289  implicit declaration of function 'i2c_smbus_read_byte_data'; did you mean 'i2c_smbus_read_byte'? [-W
+  error: tools/i2cget.c:i2c_smbus_read_i2c_block_data  (1 error)  [MISSED]
+      tools/i2cget.c:286  implicit declaration of function 'i2c_smbus_read_i2c_block_data' [-Werror=implicit-function-declarat
+  error: tools/i2cget.c:i2c_smbus_read_word_data  (1 error)  [MISSED]
+      tools/i2cget.c:280  implicit declaration of function 'i2c_smbus_read_word_data'; did you mean 'i2c_smbus_read_byte'? [-W
+  error: tools/i2cget.c:i2c_smbus_write_byte  (1 error)  [MISSED]
+      tools/i2cget.c:273  implicit declaration of function 'i2c_smbus_write_byte'; did you mean 'i2c_smbus_read_byte'? [-Werro
+  error: tools/i2cset.c:i2c_smbus_read_byte_data  (1 error)  [MISSED]
+      tools/i2cset.c:325  implicit declaration of function 'i2c_smbus_read_byte_data'; did you mean 'i2c_smbus_read_byte'? [-W
+  error: tools/i2cset.c:i2c_smbus_read_word_data  (1 error)  [MISSED]
+      tools/i2cset.c:322  implicit declaration of function 'i2c_smbus_read_word_data'; did you mean 'i2c_smbus_read_byte'? [-W
+  error: tools/i2cset.c:i2c_smbus_write_block_data  (1 error)  [MISSED]
+      tools/i2cset.c:366  implicit declaration of function 'i2c_smbus_write_block_data' [-Werror=implicit-function-declaration
+  error: tools/i2cset.c:i2c_smbus_write_byte  (1 error)  [MISSED]
+      tools/i2cset.c:360  implicit declaration of function 'i2c_smbus_write_byte'; did you mean 'i2c_smbus_read_byte'? [-Werro
+  error: tools/i2cset.c:i2c_smbus_write_byte_data  (1 error)  [MISSED]
+      tools/i2cset.c:372  implicit declaration of function 'i2c_smbus_write_byte_data'; did you mean 'i2c_smbus_read_byte'? [-
+  error: tools/i2cset.c:i2c_smbus_write_i2c_block_data  (1 error)  [MISSED]
+      tools/i2cset.c:369  implicit declaration of function 'i2c_smbus_write_i2c_block_data' [-Werror=implicit-function-declara
+  error: tools/i2cset.c:i2c_smbus_write_word_data  (1 error)  [MISSED]
+      tools/i2cset.c:363  implicit declaration of function 'i2c_smbus_write_word_data' [-Werror=implicit-function-declaration]
+  error: tools/i2ctransfer.c:confirm  (1 error)  [MISSED]
+      tools/i2ctransfer.c:333  implicit declaration of function 'confirm' [-Werror=implicit-function-declaration]
+  error: tools/i2ctransfer.c:print_msgs  (1 error)  [MISSED]
+      tools/i2ctransfer.c:352  implicit declaration of function 'print_msgs' [-Werror=implicit-function-declaration]
+  error: tools/i2ctransfer.c:rdwr  (1 error)  [MISSED]
+      tools/i2ctransfer.c:334  storage size of 'rdwr' isn't known

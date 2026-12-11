@@ -1,0 +1,16 @@
+portscout verify: libmnl-1.0.5   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 4 from autotools configured for the host (the QNX configure failed); qcc compiled 0, host gcc 4
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+recall per root cause 50.0% (1 of 2 causes)  <- headline: project-wide causes counted once
+  per error 66.7% (2 of 3); line level only 66.7% (2 of 3: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 4 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 50.0% per rule+file (1 of 2 groups, strict matching, likely-optional findings excluded)
+  per finding 7.7% (1 of 13); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 66.7% and 1 confirmed findings (strict: 1)
+findings: 91  confirmed 1  not confirmed 12  not compiled 72  runtime (not checkable by compiling) 0  not checkable 6
+configured scan (qcc's own macros for 8 files): 91 -> 91 findings; not confirmed 12 -> 12
+  header: linux/types.h  (2 errors)  [found by PS111]
+      include/libmnl/libmnl.h:9  linux/types.h: No such file or directory
+      include/libmnl/libmnl.h:9  unknown type name '__u32'
+  error: configure.ac:21  (1 error)  [MISSED]
+      configure.ac:21  Linux only, dude!

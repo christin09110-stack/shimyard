@@ -1,0 +1,28 @@
+wrote gen/qnx_compat.h
+wrote gen/qnx_include/sys/epoll.h  (add -I for its directory)
+wrote gen/qnx_epoll.c  (compile once and link it)
+wrote gen/qnx_include/sys/eventfd.h  (add -I for its directory)
+wrote gen/qnx_eventfd.c  (compile once and link it with -Wl,--wrap=read,--wrap=write,--wrap=close)
+# Libraries QNX keeps outside libc for the APIs this project uses: socket
+# (socket, regex and fsnotify ship with QNX 8.0; epoll, eventfd and timerfd come as generated sources instead)
+# CMake:
+if(QNX)
+  target_link_libraries(<target> PRIVATE socket)
+endif()
+# Meson:
+#   link_args : host_machine.system() == 'qnx' ? ['-lsocket'] : []
+# Make / autotools:
+#   LIBS += -lsocket
+
+wrote gen-bench/qnx_compat.h
+# Libraries QNX keeps outside libc for the APIs this project uses: socket
+# (socket, regex and fsnotify ship with QNX 8.0; epoll, eventfd and timerfd come as generated sources instead)
+# CMake:
+if(QNX)
+  target_link_libraries(<target> PRIVATE socket)
+endif()
+# Meson:
+#   link_args : host_machine.system() == 'qnx' ? ['-lsocket'] : []
+# Make / autotools:
+#   LIBS += -lsocket
+

@@ -1,0 +1,41 @@
+portscout verify: libgpiod-2.1.3   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 89 from autotools configured for the host (the QNX configure failed); qcc compiled 48, host gcc 62
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+WARNING: host gcc compiled only 62 of 89 units (70%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 66  confirmed 8  not confirmed 10  not compiled 2  runtime (not checkable by compiling) 0  not checkable 46
+  header: linux/version.h  (6 errors)  [found by PS111]
+      bindings/cxx/tests/check-kernel.cpp:4  linux/version.h: No such file or directory
+      tests/gpiod-test.c:5  linux/version.h: No such file or directory
+      tests/gpiosim/gpiosim.c:8  linux/version.h: No such file or directory
+      ... 3 more of this cause
+  header: sys/prctl.h  (3 errors)  [found by PS107]
+      tests/gpiosim/gpiosim.c:16  sys/prctl.h: No such file or directory
+      tests/gpiosim/gpiosim.c:374  implicit declaration of function 'prctl' [-Werror=implicit-function-declaration]
+      tests/gpiosim/gpiosim.c:374  'PR_GET_NAME' undeclared (first use in this function)
+  header: linux/types.h  (2 errors)  [MISSED]
+      lib/internal.h:11  linux/types.h: No such file or directory
+      lib/internal.h:11  unknown type name '__u32'
+  error: configure.ac:0  (1 error)  [MISSED]
+      configure.ac:0  linux/const.h header not found (needed to build the library)
+  error: examples/find_line_by_name.c:versionsort  (1 error)  [MISSED]
+      examples/find_line_by_name.c:38  'versionsort' undeclared (first use in this function)
+  error: lib/line-config.c:MIN  (1 error)  [found by PS226]
+      lib/line-config.c:228  implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]
+  error: lib/line-request.c:MIN  (1 error)  [found by PS226]
+      lib/line-request.c:85  implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]
+  error: tests/gpiosim/gpiosim.c:MS_RELATIME  (1 error)  [MISSED]
+      tests/gpiosim/gpiosim.c:509  'MS_RELATIME' undeclared (first use in this function)
+  error: tests/gpiosim/gpiosim.c:mount  (1 error)  [MISSED]
+      tests/gpiosim/gpiosim.c:509  too few arguments to function 'mount'
+  error: tests/gpiosim/gpiosim.c:tdestroy  (1 error)  [MISSED]
+      tests/gpiosim/gpiosim.c:45  implicit declaration of function 'tdestroy'; did you mean 'hdestroy'? [-Werror=implicit-function-dec
+  error: tests/gpiosim/gpiosim.c:umount  (1 error)  [MISSED]
+      tests/gpiosim/gpiosim.c:518  too few arguments to function 'umount'
+  error: tools/tools-common.c:versionsort  (1 error)  [MISSED]
+      tools/tools-common.c:472  'versionsort' undeclared (first use in this function)
+  header: linux/const.h  (1 error)  [MISSED]
+      lib/internal.h:11  linux/const.h: No such file or directory
+  header: linux/ioctl.h  (1 error)  [MISSED]
+      lib/internal.h:11  linux/ioctl.h: No such file or directory
+  header: sys/random.h  (1 error)  [found by PS118]
+      tests/gpiosim/gpiosim.c:17  sys/random.h: No such file or directory

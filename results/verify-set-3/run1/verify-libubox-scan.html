@@ -1,0 +1,99 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/verify-set-3/libubox</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/verify-set-3/libubox · 70 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>0</b><span>errors</span></div><div><b>7</b><span>warnings</span></div>
+<div><b>0</b><span>notes</span></div><div><b>10</b><span>likely optional</span></div><div><b>7.0</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 2 inside a branch QNX never compiles.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS401"><span class="dot warning"></span>Linux /proc layout</a><span>2.5</span></li><li><a href="#PS301"><span class="dot warning"></span>OS list in a conditional that leaves QNX out</a><span>1.5</span></li><li><a href="#PS403"><span class="dot warning"></span>Linux device node names</a><span>1.5</span></li><li><a href="#PS211"><span class="dot warning"></span>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</a><span>0.5</span></li><li><a href="#PS604"><span class="dot warning"></span>Socket code but no libsocket on the link line</a><span>0.5</span></li><li><a href="#PS605"><span class="dot warning"></span>regcomp() but no libregex on the link line</a><span>0.5</span></li><li><a href="#PS101"><span class="dot warning"></span>epoll is not part of QNX libc</a><span>0</span></li><li><a href="#PS102"><span class="dot warning"></span>epoll features the qnx-ports shim does not provide</a><span>0</span></li><li><a href="#PS104"><span class="dot warning"></span>timerfd has no QNX equivalent</a><span>0</span></li></ol></nav>
+<section class="issue warning" id="PS401">
+<header><span class=sev>warning</span><h2>Linux /proc layout</h2><span class=id>PS401</span>
+<span class=pts>2.5 pts</span></header>
+<p class=msg>`/proc/self/status` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/&lt;pid&gt;/as) and different files.</p><p class=fix>Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>ulog.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/ulog.c">41</a></td><td class=snip>if ((self = fopen(&quot;/proc/self/status&quot;, &quot;r&quot;)) != NULL) {</td></tr></tbody></table>
+<footer>1 findings in 1 files · /proc, /sys and device paths · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS301">
+<header><span class=sev>warning</span><h2>OS list in a conditional that leaves QNX out</h2><span class=id>PS301</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>This #if enables code for __APPLE__ || __FreeBSD__ but not QNX; QNX takes the other branch.</p><p class=msg>This #if enables code for __CYGWIN__ || __linux__ but not QNX; QNX takes the other branch.</p><p class=fix>Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>uloop.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop.h">27</a></td><td class=snip>#if defined(__APPLE__) || defined(__FreeBSD__)</td></tr><tr><td class=path>utils.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/utils.h">78</a></td><td class=snip>#if defined(__linux__) || defined(__CYGWIN__)</td></tr></tbody></table>
+<footer>2 findings in 2 files · Platform conditionals · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS403">
+<header><span class=sev>warning</span><h2>Linux device node names</h2><span class=id>PS403</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`/dev/kmsg` is a Linux device name; QNX drivers register their own paths.</p><p class=fix>Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>ulog.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/ulog.c">96</a></td><td class=snip>if ((kmsg = fopen(&quot;/dev/kmsg&quot;, &quot;r+&quot;)) != NULL) {</td></tr></tbody></table>
+<footer>1 findings in 1 files · /proc, /sys and device paths · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mmap_device_memory.html">mmap_device_memory.html</a></footer></section><section class="issue warning" id="PS211">
+<header><span class=sev>warning</span><h2>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</h2><span class=id>PS211</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`gettimeofday` is used but &lt;sys/time.h&gt; is never included; on QNX struct timeval is only declared there.</p><p class=fix>Add #include &lt;sys/time.h&gt; (valkey, emacs, libssh2 ports).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>uloop-kqueue.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-kqueue.c">112</a></td><td class=snip>gettimeofday(&amp;tv, NULL);<span class=guard>inside !(defined(CLOCK_MONOTONIC))</span></td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS604">
+<header><span class=sev>warning</span><h2>Socket code but no libsocket on the link line</h2><span class=id>PS604</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>Sources call `recvmsg`, but no build file links libsocket; QNX keeps the sockets API out of libc.</p><p class=fix>Link socket on QNX: target_link_libraries(&lt;t&gt; PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>udebug.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/udebug.c">263</a></td><td class=snip>bytes = recvmsg(fd, &amp;msghdr, 0);</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue warning" id="PS605">
+<header><span class=sev>warning</span><h2>regcomp() but no libregex on the link line</h2><span class=id>PS605</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>Sources call `regfree`, but no build file links libregex; on QNX regex is a separate library.</p><p class=fix>Add -lregex on QNX (bash port).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>json_script.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/json_script.c">226</a></td><td class=snip>regfree(&amp;reg);</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue warning" id="PS101">
+<header><span class=sev>warning</span><h2>epoll is not part of QNX libc</h2><span class=id>PS101</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`epoll_create` is a Linux kernel interface; QNX 8.0 has no native epoll.</p><p class=msg>`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>uloop-epoll.c</td><td class=n>4</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-epoll.c">31</a> <a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-epoll.c">60</a> <a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-epoll.c">68</a> <a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-epoll.c">75</a></td><td class=snip>poll_fd = epoll_create(32);</td></tr><tr><td class=path>uloop.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop.c">41</a></td><td class=snip>#include &lt;sys/epoll.h&gt;<span class=guard>inside defined(USE_EPOLL)</span></td></tr></tbody></table>
+<footer>5 findings in 2 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a> <a href="https://github.com/qnx-ports/epoll">epoll</a></footer></section><section class="issue warning" id="PS102">
+<header><span class=sev>warning</span><h2>epoll features the qnx-ports shim does not provide</h2><span class=id>PS102</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`EPOLLET` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only).</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>uloop-epoll.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-epoll.c">53</a></td><td class=snip>ev.events |= EPOLLET;</td></tr></tbody></table>
+<footer>1 findings in 1 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://github.com/qnx-ports/epoll">epoll</a></footer></section><section class="issue warning" id="PS104">
+<header><span class=sev>warning</span><h2>timerfd has no QNX equivalent</h2><span class=id>PS104</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.</p><p class=msg>`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>uloop-epoll.c</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-epoll.c">133</a> <a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-epoll.c">153</a> <a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop-epoll.c">188</a></td><td class=snip>int fd = timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC|TFD_NONBLOCK);</td></tr><tr><td class=path>uloop.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-3/libubox/uloop.c">42</a></td><td class=snip>#include &lt;sys/timerfd.h&gt;<span class=guard>inside defined(USE_EPOLL)</span></td></tr></tbody></table>
+<footer>4 findings in 2 files · Linux kernel interfaces · basis: doc
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html">sysarch_Create_shim.html</a> <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html">timer_create.html</a></footer></section>
+</main></html>

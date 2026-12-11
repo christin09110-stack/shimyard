@@ -1,0 +1,26 @@
+portscout verify: libmpdclient-2.22   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 57 from Meson configured for QNX 8.0 (x86_64); qcc compiled 42, host gcc 57
+precision 50.0% per rule+file (2 of 4 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 50.0% (2 of 4); likely-optional bucket: 0 of 0 confirmed
+recall 100.0% (18 of 18 QNX-only errors); root causes 18/18 = 100.0% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 100.0% and 2 confirmed findings (strict: 2)
+findings: 5  confirmed 2  not confirmed 2  not compiled 0  runtime (not checkable by compiling) 0  not checkable 1
+configured scan (qcc's own macros for 114 files): 5 -> 5 findings; not confirmed 2 -> 2
+  src/async.c:179  undefined reference to 'recv': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/async.c:216  undefined reference to 'send': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/directory.c:42  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/fd_util.c:32  implicit declaration of function 'fcntl' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/ierror.c:30  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/kvlist.c:77  implicit declaration of function 'strdup'; did you mean 'strndup'? [-Werror=implicit-function-declar  [found by PS227]
+  src/message.c:32  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/mount.c:28  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/neighbor.c:28  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/output.c:54  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/partition.c:28  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/playlist.c:37  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/resolver.c:109  undefined reference to 'gethostbyname': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/search.c:32  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/settings.c:117  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/socket.c:171  implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declarat  [found by PS227]
+  src/song.c:107  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/status.c:282  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]

@@ -1,0 +1,16 @@
+$ portscout shims mavlink-router -o shims
+wrote results/port-demo-2/shims/qnx_compat.h
+wrote results/port-demo-2/shims/qnx_timerfd.h
+wrote results/port-demo-2/shims/qnx_timerfd.c  (compile once and link it; -Wl,--wrap=close makes plain close() free timers)
+wrote results/port-demo-2/shims/qnx_serial.h
+# Libraries QNX keeps outside libc for the APIs this project uses: epoll, socket
+# (epoll, timerfd and eventfd are the qnx-ports shim libraries, e.g. github.com/qnx-ports/epoll; socket, regex and fsnotify ship with QNX 8.0)
+# CMake:
+if(QNX)
+  target_link_libraries(<target> PRIVATE epoll socket)
+endif()
+# Meson:
+#   link_args : host_machine.system() == 'qnx' ? ['-lepoll', '-lsocket'] : []
+# Make / autotools:
+#   LIBS += -lepoll -lsocket
+

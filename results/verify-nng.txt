@@ -1,0 +1,9 @@
+portscout verify: nng caf6f9f0  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 92 from CMake configured for QNX 8.0 (x86_64); qcc compiled 91, host gcc 90
+precision 100.0% per rule+file (1 of 1 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 100.0% (1 of 1); likely-optional bucket: 0 of 0 confirmed
+recall 100.0% (1 of 1 QNX-only errors); root causes 1/1 = 100.0% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 100.0% and 1 confirmed findings (strict: 1)
+findings: 30  confirmed 1  not confirmed 0  not compiled 16  runtime (not checkable by compiling) 0  not checkable 13
+configured scan (qcc's own macros for 144 files): 40 -> 30 findings; not confirmed 9 -> 0
+  src/platform/posix/posix_udp.c:14  sys/errno.h: No such file or directory  [found by PS222]

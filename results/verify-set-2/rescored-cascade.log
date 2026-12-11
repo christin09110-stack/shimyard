@@ -1,0 +1,8 @@
+ethtool-6.11: causes 11/836 -> 11/831 (5 knock-on errors folded)
+iputils: causes 28/94 -> 28/94 (0 knock-on errors folded)
+libmpdclient-2.22: causes 2/2 -> 2/2 (0 knock-on errors folded)
+libserialport-0.1.2: causes 2/4 -> 2/4 (0 knock-on errors folded)
+lldpd-1.0.19: causes 5/71 -> 5/71 (0 knock-on errors folded)
+nanomsg: causes 0/0 -> 0/0 (0 knock-on errors folded)
+paho.mqtt.c: causes 1/4 -> 1/4 (0 knock-on errors folded)
+socat-1.8.0.3: causes 1/4 -> 1/4 (0 knock-on errors folded)

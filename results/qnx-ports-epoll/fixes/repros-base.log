@@ -1,0 +1,23 @@
+# 2026-12-11T21:28:20Z base: aea4585 workflow: add QNX build (#1)
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== 01_close_armed
+20 of 20 rounds reported the pipe
+== 01_close_armed exit 0
+== 02_many_waiters
+1 of 16 waiters returned the pipe
+== 02_many_waiters exit 1
+== 03_add_ready
+n=1 after 3.001 s (expected n=1 after ~0.05 s)
+== 03_add_ready exit 1
+== 04_two_sets
+add to a: 0, add to b: 0
+set a: 1, set b: 0 (expected 1 and 1)
+== 04_two_sets exit 1
+== 05_edge_triggered
+ctl: 0
+21163 events in 200 ms (expected 1 with EPOLLET)
+== 05_edge_triggered exit 1
+== 06_oneshot_pwait
+ctl: 0 (errno 0)
+first wait: 1, second wait: 1 (expected 1 then 0)
+== 06_oneshot_pwait exit 1

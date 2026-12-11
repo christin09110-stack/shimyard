@@ -1,0 +1,17 @@
+portscout verify: mbusd c91a1ed  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 11 from CMake configured for QNX 8.0 (aarch64le); qcc compiled 10, host gcc 11
+recall per root cause 100.0% (2 of 2 causes)  <- headline: project-wide causes counted once
+  per error 100.0% (6 of 6); line level only 16.7% (1 of 6: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 1 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 100.0% per rule+file (2 of 2 groups, strict matching, likely-optional findings excluded)
+  per finding 100.0% (2 of 2); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 100.0% and 2 confirmed findings (strict: 2)
+findings: 4  confirmed 2  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 2
+configured scan (qcc's own macros for 22 files): 10 -> 4 findings; not confirmed 6 -> 0
+  library: libsocket  (5 errors)  [found by PS604]
+      src/sock.c:65  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc
+      src/sock.c:155  undefined reference to 'setsockopt': on QNX 8.0 it is in libsocket.so, not libc
+      src/sock.c:184  undefined reference to 'bind': on QNX 8.0 it is in libsocket.so, not libc
+      ... 2 more of this cause
+  error: src/tty.c:CRTSCTS  (1 error)  [found by PS224]
+      src/tty.c:151  'CRTSCTS' undeclared (first use in this function)

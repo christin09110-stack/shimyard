@@ -1,0 +1,5 @@
+portscout verify: memtester-4.7.1   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 3 from each file on its own (no usable build system; include paths guessed); qcc compiled 2, host gcc 2
+WARNING: host gcc compiled only 2 of 3 units (67%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 1  confirmed 0  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 1
+configured scan (qcc's own macros for 7 files): 1 -> 1 findings; not confirmed 0 -> 0

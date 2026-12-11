@@ -1,0 +1,411 @@
+{
+ "tool": "portscout verify",
+ "project": "thttpd-2.29",
+ "root": "~/src/qnx/_clones/verify-set-5/thttpd-2.29",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "each file on its own (autotools configure failed for QNX and the host)",
+ "configure": {
+  "host_too": [
+   {
+    "path": "configure.in",
+    "line": 0,
+    "message": "can only configure for one host and one target at a time"
+   }
+  ],
+  "note": "the QNX autotools configure stopped at its first error; checks after it were never run; the host configure failed too, so units are guessed per file"
+ },
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set-5/thttpd-2.29/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "configure: warning: CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc: invalid host type",
+  "configure: warning: CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++: invalid host type",
+  "configure: error: can only configure for one host and one target at a time",
+  "$ ~/src/qnx/_clones/verify-set-5/thttpd-2.29/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "configure: warning: CC=/usr/bin/gcc: invalid host type",
+  "configure: warning: CXX=/usr/bin/g++: invalid host type",
+  "configure: error: can only configure for one host and one target at a time"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "fdwatch.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "libhttpd.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 12
+  },
+  {
+   "source": "match.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "mmc.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "strerror.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "tdate_parse.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "thttpd.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 4
+  },
+  {
+   "source": "timers.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "cgi-src/phf.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "cgi-src/redirect.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "cgi-src/ssi.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "extras/htpasswd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "extras/makeweb.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  }
+ ],
+ "summary": {
+  "units": 13,
+  "qcc_ok": 8,
+  "host_ok": 8,
+  "findings": 12,
+  "confirmed": 1,
+  "not confirmed": 3,
+  "not compiled": 0,
+  "not checkable": 8,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.25,
+  "groups_confirmed": 1,
+  "groups_judged": 4,
+  "precision": 0.25,
+  "judged": 4,
+  "confirmed_main": 1,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 1,
+  "causes_found": 1,
+  "cause_recall": 1.0,
+  "qnx_only_errors": 1,
+  "found": 1,
+  "missed": 0,
+  "recall": 1.0,
+  "line_found": 1,
+  "line_recall": 1.0,
+  "root_errors": 1,
+  "root_found": 1,
+  "root_recall": 1.0,
+  "host_baseline": 0.615,
+  "scored": false,
+  "warning": "host gcc compiled only 8 of 13 units (62%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given",
+  "with_proximity": {
+   "recall": 1.0,
+   "confirmed": 1
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 23,
+   "findings_unconfigured": 13,
+   "findings_configured": 12,
+   "unconfigured_not_confirmed": 4,
+   "configured_not_confirmed": 3
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "knock_on_folded": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 5,
+   "errors_cleared": 0
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "libhttpd.c",
+   "line": 443,
+   "kind": "compile",
+   "symbol": "bzero",
+   "message": "implicit declaration of function 'bzero' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "libhttpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS236": "line"
+   },
+   "cause": "error: libhttpd.c:bzero",
+   "folded_into": "",
+   "found_by": [
+    "PS236"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS612",
+   "severity": "note",
+   "path": "config.sub",
+   "line": 1,
+   "column": 1,
+   "end_line": 1,
+   "snippet": "#! /bin/sh",
+   "message": "This config.sub predates the aarch64le CPU name (GNU config learned `aarch64le-*` in 2022), so ./configure --host=aarch64le-unknown-nto-qnx8.0.0 stops with 'machine not recognized'. x86_64 hosts still work.",
+   "symbol": "config.sub",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Refresh config.sub and config.guess from GNU config (Alpine-style APKBUILDs call update_config_sub, as the fftw port does), or run autoreconf -fi.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS227",
+   "severity": "warning",
+   "path": "configure.in",
+   "line": 21,
+   "column": 22,
+   "end_line": 21,
+   "snippet": "V_CCOPT=\"-g $V_CCOPT -ansi -pedantic -U__STRICT_ANSI__ -Wall -Wpointer-arith -Wshadow -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wmissing-declarations -Wredundant-decls -Wno-lo",
+   "message": "`-ansi`: in strict ISO mode QNX's headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf's AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared.",
+   "symbol": "-ansi",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For QNX add -D_QNX_SOURCE to the compile flags (or use the gnu99/gnu11 dialect: CMAKE_C_EXTENSIONS ON, -std=gnu11). -D_POSIX_C_SOURCE=200809L is not enough: with qcc -std=c99 it still leaves the BSD/XSI names undeclared (timeradd, IMAXBEL, IXANY, ONLRET, ONOCR, LOCK_EX, PATH_MAX), and -D_XOPEN_SOURCE=700 leaves timeradd, IMAXBEL, LOCK_EX and PATH_MAX.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS603",
+   "severity": "error",
+   "path": "configure.in",
+   "line": 21,
+   "column": 22,
+   "end_line": 21,
+   "snippet": "V_CCOPT=\"-g $V_CCOPT -ansi -pedantic -U__STRICT_ANSI__ -Wall -Wpointer-arith -Wshadow -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wmissing-declarations -Wredundant-decls -Wno-lo",
+   "message": "`-ansi`: QNX system headers use the C99 inline keyword, so every file fails at the first #include <stdlib.h>. (gnu89/gnu90 are fine: GNU C90 knows inline.)",
+   "symbol": "-ansi",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "skill",
+   "fix": "Build with -std=c99 or newer; if CMAKE_C_STANDARD is a cache variable, pass -DCMAKE_C_STANDARD=99 instead of patching (cJSON port; QNX agent-skills notes).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS236",
+   "severity": "error",
+   "path": "libhttpd.c",
+   "line": 443,
+   "column": 12,
+   "end_line": 443,
+   "snippet": "(void) bzero( &af, sizeof(af) );",
+   "message": "`bzero()` is a legacy BSD function that QNX 8.0 neither declares (<strings.h> has only ffs and the strcasecmp family) nor exports from libc: the call fails to compile, or to link.",
+   "symbol": "bzero",
+   "guard": [
+    "defined(SO_ACCEPTFILTER)"
+   ],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "bzero(p, n) -> memset(p, 0, n); bcopy(s, d, n) -> memmove(d, s, n) (note the swapped order); bcmp -> memcmp; index -> strchr; rindex -> strrchr. `portscout shims` maps them in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'bzero' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS501",
+   "severity": "warning",
+   "path": "libhttpd.c",
+   "line": 2781,
+   "column": 13,
+   "end_line": 2781,
+   "snippet": "(void) nice( CGI_NICE );",
+   "message": "`nice` adjusts a process-wide priority. It builds on QNX 8.0 (libc has setpriority, getpriority and nice), but QNX schedules threads, and on 8.0 nice() does nothing but return 0.",
+   "symbol": "nice",
+   "guard": [
+    "defined(GENERATE_INDEXES)",
+    "defined(CGI_NICE)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Set the priority of the threads that matter with pthread_setschedparam() (SCHED_FIFO/SCHED_RR) or SchedSet().",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "libhttpd.c",
+   "line": 3217,
+   "column": 6,
+   "end_line": 3217,
+   "snippet": "sleep( 1 );",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "libhttpd.c",
+   "line": 3286,
+   "column": 6,
+   "end_line": 3286,
+   "snippet": "sleep( 1 );",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "libhttpd.c",
+   "line": 3362,
+   "column": 6,
+   "end_line": 3362,
+   "snippet": "sleep( 1 );",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS501",
+   "severity": "warning",
+   "path": "libhttpd.c",
+   "line": 3533,
+   "column": 12,
+   "end_line": 3533,
+   "snippet": "(void) nice( CGI_NICE );",
+   "message": "`nice` adjusts a process-wide priority. It builds on QNX 8.0 (libc has setpriority, getpriority and nice), but QNX schedules threads, and on 8.0 nice() does nothing but return 0.",
+   "symbol": "nice",
+   "guard": [
+    "defined(CGI_NICE)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Set the priority of the threads that matter with pthread_setschedparam() (SCHED_FIFO/SCHED_RR) or SchedSet().",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "libhttpd.c",
+   "line": 4228,
+   "column": 6,
+   "end_line": 4228,
+   "snippet": "sleep( 1 );",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "libhttpd.c",
+   "line": 4256,
+   "column": 6,
+   "end_line": 4256,
+   "snippet": "sleep( 1 );",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "mmc.h",
+   "line": 47,
+   "column": 26,
+   "end_line": 47,
+   "snippet": "void mmc_cleanup( struct timeval* nowP );",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 5 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!defined(_MMC_H_)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  }
+ ]
+}

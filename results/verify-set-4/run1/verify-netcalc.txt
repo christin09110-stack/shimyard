@@ -1,0 +1,10 @@
+portscout verify: netcalc-2.1.7   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 4 from autotools configured for QNX 8.0 (x86_64); qcc compiled 4, host gcc 4
+recall per root cause n/a (0 of 0 causes)  <- headline: project-wide causes counted once
+  per error n/a (0 of 0); line level only n/a (0 of 0: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 0 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision n/a per rule+file (0 of 0 groups, strict matching, likely-optional findings excluded)
+  per finding n/a (0 of 0); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall n/a and 0 confirmed findings (strict: 0)
+findings: 0  confirmed 0  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 0
+configured scan (qcc's own macros for 6 files): 0 -> 0 findings; not confirmed 0 -> 0

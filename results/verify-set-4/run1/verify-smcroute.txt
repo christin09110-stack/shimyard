@@ -1,0 +1,19 @@
+portscout verify: smcroute-2.5.7   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 18 from autotools configured for QNX 8.0 (x86_64); qcc compiled 3, host gcc 18
+recall per root cause 66.7% (2 of 3 causes)  <- headline: project-wide causes counted once
+  per error 34.6% (9 of 26); line level only 30.8% (8 of 26: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 15 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 90.0% per rule+file (9 of 10 groups, strict matching, likely-optional findings excluded)
+  per finding 90.0% (9 of 10); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 34.6% and 9 confirmed findings (strict: 9)
+findings: 18  confirmed 9  not confirmed 1  not compiled 3  runtime (not checkable by compiling) 0  not checkable 5
+configured scan (qcc's own macros for 35 files): 18 -> 18 findings; not confirmed 1 -> 1
+  header: sysexits.h  (24 errors)  [found by PS209]
+      src/conf.c:23  sysexits.h: No such file or directory
+      src/iface.c:30  sysexits.h: No such file or directory
+      src/mroute.c:30  sysexits.h: No such file or directory
+      ... 21 more of this cause
+  error: src/mroute.h:v_spin  (1 error)  [MISSED]
+      src/mroute.h:38  field 'v_spin' has incomplete type
+  library: libsocket  (1 error)  [found by PS604]
+      src/inet.c:0  undefined reference to 'in6addr_any': on QNX 8.0 it is in libsocket.so, not libc

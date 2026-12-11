@@ -1,0 +1,9 @@
+portscout verify: dtach-0.9   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 3 from autotools configured for QNX 8.0 (x86_64); qcc compiled 2, host gcc 3
+precision 100.0% per rule+file (1 of 1 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 100.0% (2 of 2); likely-optional bucket: 0 of 0 confirmed
+recall 100.0% (1 of 1 QNX-only errors); root causes 1/1 = 100.0% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 100.0% and 2 confirmed findings (strict: 2)
+findings: 2  confirmed 2  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 0
+configured scan (qcc's own macros for 4 files): 3 -> 2 findings; not confirmed 3 -> 0
+  master.c:118  implicit declaration of function 'forkpty'; did you mean 'fork'? [-Werror=implicit-function-declarat  [found by PS212]

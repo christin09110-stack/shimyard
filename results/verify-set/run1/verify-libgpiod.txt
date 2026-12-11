@@ -1,0 +1,27 @@
+portscout verify: libgpiod-2.1.3   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 97 from each file on its own (autotools configure failed for QNX and the host); qcc compiled 48, host gcc 58
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+WARNING: host gcc compiled only 58 of 97 units (60%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 66  confirmed 10  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 56
+configured scan (qcc's own macros for 125 files): 67 -> 66 findings; not confirmed 0 -> 0
+  bindings/cxx/tests/check-kernel.cpp:4  linux/version.h: No such file or directory  [found by PS111]
+      bindings/cxx/tests/check-kernel.cpp:35  'KERNEL_VERSION' was not declared in this scope  [MISSED]
+  bindings/python/tests/procname/ext.c:5  sys/prctl.h: No such file or directory  [found by PS107]
+  configure.ac:0  linux/const.h header not found (needed to build the library)  [MISSED]
+  lib/internal.h:11  linux/const.h: No such file or directory  [MISSED]
+  lib/internal.h:11  linux/ioctl.h: No such file or directory  [MISSED]
+  lib/internal.h:11  linux/types.h: No such file or directory  [MISSED]
+      lib/internal.h:11  unknown type name '__u32'  [MISSED]
+  lib/line-config.c:228  implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]  [found by PS226]
+  lib/line-request.c:85  implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]  [found by PS226]
+  tests/gpiod-test.c:5  linux/version.h: No such file or directory  [found by PS111]
+      tests/gpiod-test.c:43  implicit declaration of function 'KERNEL_VERSION'; did you mean 'MIN_KERNEL_VERSION'? [-Werror=impli  [MISSED]
+  tests/gpiosim/gpiosim.c:8  linux/version.h: No such file or directory  [found by PS111]
+      tests/gpiosim/gpiosim.c:298  implicit declaration of function 'KERNEL_VERSION'; did you mean 'MIN_KERNEL_VERSION'? [-Werror=impli  [MISSED]
+  tests/gpiosim/gpiosim.c:16  sys/prctl.h: No such file or directory  [found by PS107]
+      tests/gpiosim/gpiosim.c:374  implicit declaration of function 'prctl' [-Werror=implicit-function-declaration]  [found by PS107]
+      tests/gpiosim/gpiosim.c:374  'PR_GET_NAME' undeclared (first use in this function)  [found by PS107]
+  tests/gpiosim/gpiosim.c:17  sys/random.h: No such file or directory  [found by PS118]
+  tests/gpiosim/gpiosim.c:509  'MS_RELATIME' undeclared (first use in this function)  [MISSED]
+  tests/gpiosim/gpiosim.c:509  too few arguments to function 'mount'  [MISSED]
+  tests/gpiosim/gpiosim.c:518  too few arguments to function 'umount'  [MISSED]

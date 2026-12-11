@@ -1,0 +1,375 @@
+{
+ "tool": "portscout verify",
+ "project": "pv-1.8.5",
+ "root": "~/src/qnx/_clones/verify-set-5/pv-1.8.5",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set-5/pv-1.8.5/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "checking for ssize_t... yes",
+  "checking for uid_t in sys/types.h... yes",
+  "checking for sys/ipc.h... yes",
+  "checking for sys/param.h... yes",
+  "checking for shmget... no",
+  "checking for splice... no",
+  "checking that generated files are newer than configure... done",
+  "configure: creating ./config.status",
+  "config.status: creating po/Makefile.in",
+  "config.status: creating Makefile",
+  "config.status: creating src/include/config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing po-directories commands",
+  "config.status: creating po/POTFILES",
+  "config.status: creating po/Makefile",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set-5/pv-1.8.5/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "checking for ssize_t... yes",
+  "checking for uid_t in sys/types.h... yes",
+  "checking for sys/ipc.h... yes",
+  "checking for sys/param.h... yes",
+  "checking for shmget... yes",
+  "checking for splice... yes",
+  "checking that generated files are newer than configure... done",
+  "configure: creating ./config.status",
+  "config.status: creating po/Makefile.in",
+  "config.status: creating Makefile",
+  "config.status: creating src/include/config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing po-directories commands",
+  "config.status: creating po/POTFILES",
+  "config.status: creating po/Makefile",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k",
+  "$ make -k -j4"
+ ],
+ "build_links": [
+  "intl"
+ ],
+ "units": [
+  {
+   "source": "src/main/debug.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/main/help.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/main/main.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/main/options.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/main/remote.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/main/version.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/cursor.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/display.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/elapsedtime.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/file.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/loop.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/number.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/signal.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/state.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/string.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/transfer.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pv/watchpid.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "summary": {
+  "units": 17,
+  "qcc_ok": 16,
+  "host_ok": 17,
+  "findings": 7,
+  "confirmed": 0,
+  "not confirmed": 0,
+  "not compiled": 0,
+  "not checkable": 7,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": null,
+  "groups_confirmed": 0,
+  "groups_judged": 0,
+  "precision": null,
+  "judged": 0,
+  "confirmed_main": 0,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 1,
+  "causes_found": 0,
+  "cause_recall": 0.0,
+  "qnx_only_errors": 1,
+  "found": 0,
+  "missed": 1,
+  "recall": 0.0,
+  "line_found": 0,
+  "line_recall": 0.0,
+  "root_errors": 1,
+  "root_found": 0,
+  "root_recall": 0.0,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.0,
+   "confirmed": 0
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 21,
+   "findings_unconfigured": 14,
+   "findings_configured": 7,
+   "unconfigured_not_confirmed": 7,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "knock_on_folded": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 1,
+   "errors_cleared": 0
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "src/main/help.c",
+   "line": 79,
+   "kind": "compile",
+   "symbol": "wcswidth",
+   "message": "implicit declaration of function 'wcswidth'; did you mean 'wcwidth'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/main/help.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: src/main/help.c:wcswidth",
+   "folded_into": "",
+   "found_by": []
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 6965,
+   "column": 1,
+   "end_line": 6965,
+   "snippet": "linux* | gnu* | k*bsd*-gnu) haveit=yes;;",
+   "message": "`linux* | gnu* | k*bsd*-gnu)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | gnu* | k*bsd*-gnu)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 7013,
+   "column": 1,
+   "end_line": 7013,
+   "snippet": "linux* | gnu* | k*bsd*-gnu) haveit=yes;;",
+   "message": "`linux* | gnu* | k*bsd*-gnu)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | gnu* | k*bsd*-gnu)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 7910,
+   "column": 1,
+   "end_line": 7910,
+   "snippet": "linux* | gnu* | k*bsd*-gnu) haveit=yes;;",
+   "message": "`linux* | gnu* | k*bsd*-gnu)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | gnu* | k*bsd*-gnu)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 7958,
+   "column": 1,
+   "end_line": 7958,
+   "snippet": "linux* | gnu* | k*bsd*-gnu) haveit=yes;;",
+   "message": "`linux* | gnu* | k*bsd*-gnu)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | gnu* | k*bsd*-gnu)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS401",
+   "severity": "warning",
+   "path": "src/main/options.c",
+   "line": 553,
+   "column": 19,
+   "end_line": 553,
+   "snippet": "if (0 != access(\"/proc/self/fdinfo\", X_OK)) {\t/* flawfinder: ignore */",
+   "message": "`/proc/self/fdinfo` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/<pid>/as) and different files.",
+   "symbol": "/proc/self/fdinfo",
+   "guard": [
+    "!defined(__APPLE__)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS401",
+   "severity": "warning",
+   "path": "src/pv/watchpid.c",
+   "line": 170,
+   "column": 55,
+   "end_line": 170,
+   "snippet": "(void) pv_snprintf(info->file_fd, PV_SIZEOF_FILE_FD, \"/proc/%u/fd/%d\", info->watch_pid, info->watch_fd);",
+   "message": "`/proc/%u/fd/%d` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/<pid>/as) and different files.",
+   "symbol": "/proc/%u/fd/%d",
+   "guard": [
+    "!(defined(__APPLE__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS401",
+   "severity": "warning",
+   "path": "src/pv/watchpid.c",
+   "line": 386,
+   "column": 45,
+   "end_line": 386,
+   "snippet": "(void) pv_snprintf(fd_dir, sizeof(fd_dir), \"/proc/%u/fd\", watch_pid);",
+   "message": "`/proc/%u/fd` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/<pid>/as) and different files.",
+   "symbol": "/proc/%u/fd",
+   "guard": [
+    "!(defined(__APPLE__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.",
+   "status": "not checkable"
+  }
+ ]
+}

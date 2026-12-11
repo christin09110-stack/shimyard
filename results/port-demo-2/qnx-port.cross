@@ -1,0 +1,15 @@
+[binaries]
+c = '~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-gcc'
+cpp = '~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++'
+ar = '~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar'
+strip = '~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-strip'
+[host_machine]
+system = 'qnx'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+[built-in options]
+c_args = ['-include', '~/src/qnx/portscout/results/port-demo-2/shims/qnx_compat.h', '-include', '~/src/qnx/_clones/port-demo-2/qnx/qnx_port.h', '-I~/src/qnx/portscout/results/port-demo-2/shims', '-I~/src/qnx/_clones/port-demo-2/qnx/qnx_include']
+cpp_args = ['-include', '~/src/qnx/portscout/results/port-demo-2/shims/qnx_compat.h', '-include', '~/src/qnx/_clones/port-demo-2/qnx/qnx_port.h', '-I~/src/qnx/portscout/results/port-demo-2/shims', '-I~/src/qnx/_clones/port-demo-2/qnx/qnx_include']
+c_link_args = ['-lgcc_s']
+cpp_link_args = ['-lgcc_s', '~/src/qnx/_clones/port-demo-2/qnx/obj/qnx_timerfd.o', '~/src/qnx/_clones/port-demo-2/qnx/obj/qnx_epoll.o', '-Wl,--wrap=close', '-lsocket']

@@ -1,0 +1,75 @@
+portscout verify: lldpd-1.0.19   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 90 from autotools configured for the host (the QNX configure failed); qcc compiled 8, host gcc 90
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+recall per root cause 7.0% (5 of 71 causes)  <- headline: project-wide causes counted once
+  per error 18.2% (16 of 88); line level only 18.2% (16 of 88: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 82 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 36.4% per rule+file (4 of 11 groups, strict matching, likely-optional findings excluded)
+  per finding 92.6% (125 of 135); likely-optional bucket: 14 of 62 confirmed
+findings: 249  confirmed 139  not confirmed 58  not compiled 10  runtime (not checkable by compiling) 0  not checkable 42
+  header: sys/epoll.h  (16 errors)  [found by PS101,PS102]
+      libevent/epoll.c:39  sys/epoll.h: No such file or directory
+      libevent/epoll.c:148  implicit declaration of function 'epoll_create1' [-Werror=implicit-function-declaration]
+      libevent/epoll.c:148  'EPOLL_CLOEXEC' undeclared (first use in this function); did you mean 'SOCK_CLOEXEC'?
+      ... 13 more of this cause
+  header: sys/eventfd.h  (2 errors)  [found by PS103]
+      libevent/util-internal.h:42  sys/eventfd.h: No such file or directory
+      libevent/evutil.c:2739  implicit declaration of function 'eventfd' [-Werror=implicit-function-declaration]
+  library: libsocket  (2 errors)  [MISSED]
+      libevent/sample/dns-example.c:200  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc
+      libevent/sample/dns-example.c:209  undefined reference to 'bind': on QNX 8.0 it is in libsocket.so, not libc
+  error: configure.ac:0  (1 error)  [MISSED]
+      configure.ac:0  *** unsupported OS nto-qnx
+  error: libevent/epoll.c:epev  (1 error)  [MISSED]
+      libevent/epoll.c:271  storage size of 'epev' isn't known
+  error: libevent/evutil_rand.c:arc4random  (1 error)  [MISSED]
+      libevent/evutil_rand.c:56  implicit declaration of function 'arc4random'; did you mean 'srandom'? [-Werror=implicit-function-de
+  error: libevent/evutil_rand.c:arc4random_buf  (1 error)  [MISSED]
+      libevent/evutil_rand.c:75  implicit declaration of function 'arc4random_buf'; did you mean 'ev_arc4random_buf'? [-Werror=implic
+  error: libevent/signal.c:SA_RESTART  (1 error)  [found by PS216]
+      libevent/signal.c:257  'SA_RESTART' undeclared (first use in this function); did you mean 'ERESTART'?
+  error: src/client/commands.c:0  (1 error)  [MISSED]
+      src/client/commands.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/conf-dot3.c:0  (1 error)  [MISSED]
+      src/client/conf-dot3.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/conf-inv.c:0  (1 error)  [MISSED]
+      src/client/conf-inv.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/conf-lldp.c:0  (1 error)  [MISSED]
+      src/client/conf-lldp.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/conf-med.c:0  (1 error)  [MISSED]
+      src/client/conf-med.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/conf-power.c:0  (1 error)  [MISSED]
+      src/client/conf-power.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/conf-system.c:0  (1 error)  [MISSED]
+      src/client/conf-system.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/conf.c:0  (1 error)  [MISSED]
+      src/client/conf.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/display.c:0  (1 error)  [MISSED]
+      src/client/display.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/json_writer.c:0  (1 error)  [MISSED]
+      src/client/json_writer.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/kv_writer.c:0  (1 error)  [MISSED]
+      src/client/kv_writer.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/lldpcli.c:0  (1 error)  [MISSED]
+      src/client/lldpcli.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/misc.c:0  (1 error)  [MISSED]
+      src/client/misc.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/show.c:0  (1 error)  [MISSED]
+      src/client/show.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/text_writer.c:0  (1 error)  [MISSED]
+      src/client/text_writer.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/tokenizer.c:0  (1 error)  [MISSED]
+      src/client/tokenizer.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/utf8.c:0  (1 error)  [MISSED]
+      src/client/utf8.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/client/xml_writer.c:0  (1 error)  [MISSED]
+      src/client/xml_writer.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/compat/empty.c:0  (1 error)  [MISSED]
+      src/compat/empty.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/compat/setproctitle.c:0  (1 error)  [MISSED]
+      src/compat/setproctitle.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/compat/strtonum.c:0  (1 error)  [MISSED]
+      src/compat/strtonum.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  error: src/ctl.c:0  (1 error)  [MISSED]
+      src/ctl.c:0  compiler driver: compilation terminated due to -Wfatal-errors.
+  ... 41 more causes in the JSON/HTML report

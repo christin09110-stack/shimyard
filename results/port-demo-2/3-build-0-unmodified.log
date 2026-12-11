@@ -1,0 +1,30 @@
+$ meson setup b0 --cross-file qnx-x86_64.cross -Dsystemdsystemunitdir=no
+The Meson build system
+Version: 1.10.1
+Source dir: ~/src/qnx/_clones/port-demo-2/pristine
+Build dir: ~/src/qnx/_clones/port-demo-2/b0
+Build type: cross build
+Project name: mavlink-router
+Project version: 3
+C compiler for the host machine: ~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-gcc (gcc 12.2.0 "ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0")
+C linker for the host machine: ~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-gcc ld.bfd 2.43.0
+C++ compiler for the host machine: ~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ (gcc 12.2.0 "ntox86_64-g++ (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0")
+C++ linker for the host machine: ~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ ld.bfd 2.43.0
+C compiler for the build machine: /usr/bin/ccache cc (gcc 15.2.0 "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+C linker for the build machine: cc ld.bfd 2.46
+C++ compiler for the build machine: /usr/bin/ccache c++ (gcc 15.2.0 "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+C++ linker for the build machine: c++ ld.bfd 2.46
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Target machine cpu family: x86_64
+Target machine cpu: x86_64
+Library m found: YES
+
+pristine/meson.build:27:13: ERROR: C++ shared or static library 'rt' not found
+
+A full log can be found at ~/src/qnx/_clones/port-demo-2/b0/meson-logs/meson-log.txt
+$ ninja -C b0 -j4 -k 0
+ninja: Entering directory `b0'
+ninja: error: loading 'build.ninja': No such file or directory

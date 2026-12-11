@@ -1,0 +1,99 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/mosquitto</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/mosquitto · 344 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>5</b><span>errors</span></div><div><b>16</b><span>warnings</span></div>
+<div><b>11</b><span>notes</span></div><div><b>1</b><span>likely optional</span></div><div><b>7.2</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 14 inside a branch QNX never compiles.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS301"><span class="dot warning"></span>OS list in a conditional that leaves QNX out</a><span>1.5</span></li><li><a href="#PS601"><span class="dot warning"></span>CMake logic that equates Unix with Linux</a><span>1.5</span></li><li><a href="#PS609"><span class="dot warning"></span>Makefile platform switch on uname -s</a><span>1.5</span></li><li><a href="#PS204"><span class="dot warning"></span>Code that picks the GNU variant of a function when _GNU_SOURCE is set</a><span>1.2</span></li><li><a href="#PS613"><span class="dot error"></span>The build links librt, which QNX does not have</a><span>0.5</span></li><li><a href="#PS211"><span class="dot warning"></span>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</a><span>0.5</span></li><li><a href="#PS506"><span class="dot note"></span>Variable-length array on the stack</a><span>0.2</span></li><li><a href="#PS610"><span class="dot note"></span>Link libraries that may not exist on QNX</a><span>0.2</span></li><li><a href="#PS504"><span class="dot note"></span>Periodic loop paced with relative sleeps</a><span>0.0</span></li></ol></nav>
+<section class="issue warning" id="PS301">
+<header><span class=sev>warning</span><h2>OS list in a conditional that leaves QNX out</h2><span class=id>PS301</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>This #if enables code for __APPLE__ || __FreeBSD__ but not QNX; QNX takes the other branch.</p><p class=msg>This #if enables code for __FreeBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.</p><p class=fix>Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>lib/thread_mosq.c</td><td class=n>4</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/lib/thread_mosq.c">26</a> <a href="file://~/src/qnx/_clones/mosquitto/lib/thread_mosq.c">28</a> <a href="file://~/src/qnx/_clones/mosquitto/lib/thread_mosq.c">46</a> <a href="file://~/src/qnx/_clones/mosquitto/lib/thread_mosq.c">50</a></td><td class=snip>#if defined(__linux__) || defined(__NetBSD__)<span class=guard>inside defined(WITH_THREADING)</span></td></tr><tr><td class=path>lib/memory_mosq.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/lib/memory_mosq.h">26</a></td><td class=snip>#  if defined(__APPLE__) || defined(__FreeBSD__) || defined(__GLIBC__)<span class=guard>inside defined(WITH_MEMORY_TRACKING) &amp;&amp; defined(WITH_BROKER)</span></td></tr><tr><td class=path>lib/socks_mosq.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/lib/socks_mosq.c">33</a></td><td class=snip>#if defined(__FreeBSD__) || defined(__OpenBSD__)</td></tr></tbody></table>
+<footer>6 findings in 3 files · Platform conditionals · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS601">
+<header><span class=sev>warning</span><h2>CMake logic that equates Unix with Linux</h2><span class=id>PS601</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`UNIX AND NOT APPLE`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.</p><p class=msg>`CMAKE_SYSTEM_NAME STREQUAL Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.</p><p class=fix>Add an explicit QNX branch (CMAKE_SYSTEM_NAME is &quot;QNX&quot;, and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>lib/CMakeLists.txt</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/lib/CMakeLists.txt">65</a> <a href="file://~/src/qnx/_clones/mosquitto/lib/CMakeLists.txt">70</a> <a href="file://~/src/qnx/_clones/mosquitto/lib/CMakeLists.txt">111</a></td><td class=snip>if (UNIX AND NOT APPLE AND NOT ANDROID)</td></tr><tr><td class=path>src/CMakeLists.txt</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/src/CMakeLists.txt">131</a> <a href="file://~/src/qnx/_clones/mosquitto/src/CMakeLists.txt">139</a></td><td class=snip>if (CMAKE_SYSTEM_NAME STREQUAL Linux)</td></tr></tbody></table>
+<footer>5 findings in 2 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue warning" id="PS609">
+<header><span class=sev>warning</span><h2>Makefile platform switch on uname -s</h2><span class=id>PS609</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`ifeq ($(UNAME),Linux)`: on QNX uname -s prints QNX, so the Linux-only flags here are not applied (and nothing replaces them).</p><p class=fix>Add an ifeq ($(uname_S),QNX) block with -lsocket and friends (valkey port).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>config.mk</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/config.mk">205</a> <a href="file://~/src/qnx/_clones/mosquitto/config.mk">362</a></td><td class=snip>ifeq ($(UNAME),Linux)</td></tr><tr><td class=path>apps/db_dump/Makefile</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/apps/db_dump/Makefile">24</a></td><td class=snip>ifeq ($(UNAME),Linux)</td></tr></tbody></table>
+<footer>3 findings in 2 files · Build system · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS204">
+<header><span class=sev>warning</span><h2>Code that picks the GNU variant of a function when _GNU_SOURCE is set</h2><span class=id>PS204</span>
+<span class=pts>1.2 pts</span></header>
+<p class=msg>Branch on `_GNU_SOURCE` assumes glibc; on QNX the macro can be set while the GNU variants (e.g. char* strerror_r) do not exist.</p><p class=fix>Test for glibc instead (defined(__GLIBC__)), or add &amp;&amp; !defined(__QNX__) as the lely-core and rcutils ports do. QNX strerror_r() is the POSIX int-returning version.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>config.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/config.h">22</a></td><td class=snip>#ifndef _GNU_SOURCE</td></tr></tbody></table>
+<footer>1 findings in 1 files · glibc and GNU extensions · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/strerror_r.html">strerror_r.html</a></footer></section><section class="issue error" id="PS613">
+<header><span class=sev>error</span><h2>The build links librt, which QNX does not have</h2><span class=id>PS613</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`-lrt`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.</p><p class=msg>`find_library(LIBRT rt`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.</p><p class=fix>Drop rt on QNX: in Meson find_library(&#x27;rt&#x27;, required: host_machine.system() != &#x27;qnx&#x27;), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>config.mk</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/config.mk">206</a> <a href="file://~/src/qnx/_clones/mosquitto/config.mk">208</a></td><td class=snip>BROKER_LDADD:=$(BROKER_LDADD) -lrt</td></tr><tr><td class=path>apps/db_dump/Makefile</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/apps/db_dump/Makefile">25</a></td><td class=snip>LIBS:=$(LIBS) -lrt</td></tr><tr><td class=path>lib/CMakeLists.txt</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/lib/CMakeLists.txt">66</a></td><td class=snip>find_library(LIBRT rt)</td></tr><tr><td class=path>src/CMakeLists.txt</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/src/CMakeLists.txt">190</a></td><td class=snip>find_library(LIBRT rt)</td></tr></tbody></table>
+<footer>5 findings in 4 files · Build system · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_gettime.html">clock_gettime.html</a></footer></section><section class="issue warning" id="PS211">
+<header><span class=sev>warning</span><h2>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</h2><span class=id>PS211</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`timeval` is used but &lt;sys/time.h&gt; is never included; on QNX struct timeval is only declared there.</p><p class=fix>Add #include &lt;sys/time.h&gt; (valkey, emacs, libssh2 ports).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>lib/loop.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/lib/loop.c">187</a></td><td class=snip>struct timeval local_timeout;<span class=guard>inside !(defined(HAVE_PSELECT))</span></td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue note" id="PS506">
+<header><span class=sev>note</span><h2>Variable-length array on the stack</h2><span class=id>PS506</span>
+<span class=pts>0.2 pts</span></header>
+<p class=msg>`value[count]` is sized at run time on the stack; a large size overruns a QNX thread&#x27;s fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.</p><p class=fix>Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>test/unit/datatype_read.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/test/unit/datatype_read.c">150</a></td><td class=snip>uint8_t value[count];</td></tr></tbody></table>
+<footer>1 findings in 1 files · Real-time readiness · basis: doc
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_attr_init.html">pthread_attr_init.html</a> <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/kernel.html">kernel.html</a></footer></section><section class="issue note" id="PS610">
+<header><span class=sev>note</span><h2>Link libraries that may not exist on QNX</h2><span class=id>PS610</span>
+<span class=pts>0.2 pts</span></header>
+<p class=msg>`-lsystemd`: systemd, udev, libcap, libnuma, libaio and glibc&#x27;s libanl are Linux libraries with no QNX build.</p><p class=msg>`-lanl`: systemd, udev, libcap, libnuma, libaio and glibc&#x27;s libanl are Linux libraries with no QNX build.</p><p class=fix>Wrap the library and the code that needs it in if(NOT QNX), or make the feature optional at configure time.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>config.mk</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/config.mk">301</a> <a href="file://~/src/qnx/_clones/mosquitto/config.mk">321</a></td><td class=snip>BROKER_LDADD:=$(BROKER_LDADD) -lsystemd</td></tr></tbody></table>
+<footer>2 findings in 1 files · Build system · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue note" id="PS504">
+<header><span class=sev>note</span><h2>Periodic loop paced with relative sleeps</h2><span class=id>PS504</span>
+<span class=pts>0.0 pts</span></header>
+<p class=msg>`nanosleep` inside a loop drifts by the loop&#x27;s own run time each cycle.</p><p class=msg>`sleep` inside a loop drifts by the loop&#x27;s own run time each cycle.</p><p class=fix>For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>client/pub_client.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/client/pub_client.c">255</a> <a href="file://~/src/qnx/_clones/mosquitto/client/pub_client.c">322</a></td><td class=snip>nanosleep(&amp;ts, NULL);<span class=guard>inside !(defined(WIN32))</span></td></tr><tr><td class=path>examples/mysql_log/mysql_log.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/examples/mysql_log/mysql_log.c">99</a></td><td class=snip>sleep(20);</td></tr><tr><td class=path>lib/thread_mosq.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/lib/thread_mosq.c">118</a></td><td class=snip>nanosleep(&amp;ts, NULL);<span class=guard>inside defined(WITH_THREADING) &amp;&amp; !(defined(WIN32))</span></td></tr><tr><td class=path>test/lib/c/02-subscribe-qos1-async1.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/test/lib/c/02-subscribe-qos1-async1.c">64</a></td><td class=snip>nanosleep(&amp;tv, NULL);</td></tr><tr><td class=path>test/lib/c/02-subscribe-qos1-async2.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/test/lib/c/02-subscribe-qos1-async2.c">62</a></td><td class=snip>nanosleep(&amp;tv, NULL);</td></tr><tr><td class=path>test/old/msgsps_pub.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/test/old/msgsps_pub.c">36</a></td><td class=snip>usleep(100);</td></tr><tr><td class=path>test/old/msgsps_sub.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/mosquitto/test/old/msgsps_sub.c">35</a></td><td class=snip>sleep(1);</td></tr></tbody></table>
+<footer>8 findings in 7 files · Real-time readiness · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_nanosleep.html">clock_nanosleep.html</a></footer></section>
+</main></html>

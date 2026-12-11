@@ -1,0 +1,715 @@
+{
+ "tool": "portscout verify",
+ "project": "iperf-3.17.1",
+ "root": "~/src/qnx/_clones/verify-set-3/iperf-3.17.1",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set-3/iperf-3.17.1/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "checking for struct tcp_info.tcpi_snd_wnd... yes",
+  "checking for library containing clock_gettime... none required",
+  "checking for clock_gettime... yes",
+  "checking that generated files are newer than configure... done",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating src/Makefile",
+  "config.status: creating src/version.h",
+  "config.status: creating examples/Makefile",
+  "config.status: creating iperf3.spec",
+  "config.status: creating src/iperf_config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing libtool commands",
+  "configure: WARNING: using cross tools not prefixed with host triplet",
+  "configure: WARNING: Couldn't find endian.h or sys/endian.h files: doing compile-time tests.",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set-3/iperf-3.17.1/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "checking IP_DONTFRAGMENT socket option... no",
+  "checking any kind of DF socket option... yes",
+  "checking for struct tcp_info.tcpi_snd_wnd... yes",
+  "checking for library containing clock_gettime... none required",
+  "checking for clock_gettime... yes",
+  "checking that generated files are newer than configure... done",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating src/Makefile",
+  "config.status: creating src/version.h",
+  "config.status: creating examples/Makefile",
+  "config.status: creating iperf3.spec",
+  "config.status: creating src/iperf_config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing libtool commands",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4"
+ ],
+ "build_links": [
+  "crypto",
+  "m",
+  "socket",
+  "ssl"
+ ],
+ "units": [
+  {
+   "source": "src/main.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/cjson.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/iperf_api.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/iperf_error.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/iperf_auth.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/iperf_client_api.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/iperf_locale.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/iperf_server_api.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/iperf_tcp.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/iperf_udp.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/iperf_sctp.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/iperf_util.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/iperf_time.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/iperf_pthread.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/dscp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/net.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/tcp_info.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/timer.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/units.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/t_timer.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/t_units.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/t_uuid.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/t_api.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/t_auth.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "examples/mic.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "examples/mis.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "summary": {
+  "units": 26,
+  "qcc_ok": 11,
+  "host_ok": 26,
+  "findings": 22,
+  "confirmed": 1,
+  "not confirmed": 4,
+  "not compiled": 3,
+  "not checkable": 14,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.25,
+  "groups_confirmed": 1,
+  "groups_judged": 4,
+  "precision": 0.2,
+  "judged": 5,
+  "confirmed_main": 1,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 1,
+  "causes_found": 1,
+  "cause_recall": 1.0,
+  "qnx_only_errors": 1,
+  "found": 1,
+  "missed": 0,
+  "recall": 1.0,
+  "line_found": 1,
+  "line_recall": 1.0,
+  "root_errors": 1,
+  "root_found": 1,
+  "root_recall": 1.0,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 1.0,
+   "confirmed": 1
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 42,
+   "findings_unconfigured": 40,
+   "findings_configured": 22,
+   "unconfigured_not_confirmed": 10,
+   "configured_not_confirmed": 4
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 15,
+   "errors_cleared": 0
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "src/portable_endian.h",
+   "line": 137,
+   "kind": "header",
+   "symbol": "endian.h",
+   "message": "endian.h: No such file or directory",
+   "libs": [],
+   "unit": "src/main.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS205": "line"
+   },
+   "cause": "header: endian.h",
+   "found_by": [
+    "PS205"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 6314,
+   "column": 1,
+   "end_line": 6314,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 9463,
+   "column": 1,
+   "end_line": 9463,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 11964,
+   "column": 1,
+   "end_line": 11964,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "src/flowlabel.h",
+   "line": 31,
+   "column": 1,
+   "end_line": 32,
+   "snippet": "#include <linux/types.h>",
+   "message": "`<linux/types.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/types.h",
+   "guard": [
+    "!defined(__FLOW_LABEL_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path. Use <stdint.h> types.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "src/flowlabel.h",
+   "line": 32,
+   "column": 1,
+   "end_line": 33,
+   "snippet": "#include <linux/version.h>",
+   "message": "`<linux/version.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/version.h",
+   "guard": [
+    "!defined(__FLOW_LABEL_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "src/flowlabel.h",
+   "line": 35,
+   "column": 1,
+   "end_line": 36,
+   "snippet": "#include <linux/in6.h>",
+   "message": "`<linux/in6.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/in6.h",
+   "guard": [
+    "!defined(__FLOW_LABEL_H)",
+    "LINUX_VERSION_CODE >= KERNEL_VERSION(3,7,0)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS204",
+   "severity": "warning",
+   "path": "src/iperf.h",
+   "line": 38,
+   "column": 1,
+   "end_line": 40,
+   "snippet": "#ifndef _GNU_SOURCE",
+   "message": "Branch on `_GNU_SOURCE` assumes glibc; on QNX the macro can be set while the GNU variants (e.g. char* strerror_r) do not exist.",
+   "symbol": "_GNU_SOURCE",
+   "guard": [
+    "!defined(__IPERF_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Test for glibc instead (defined(__GLIBC__)), or add && !defined(__QNX__) as the lely-core and rcutils ports do. QNX strerror_r() is the POSIX int-returning version.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/iperf.h",
+   "line": 103,
+   "column": 1,
+   "end_line": 109,
+   "snippet": "#if (defined(linux) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)) && \\",
+   "message": "This #if enables code for __FreeBSD__ || __NetBSD__ || __OpenBSD__ || linux but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __NetBSD__ || __OpenBSD__ || linux",
+   "guard": [
+    "!defined(__IPERF_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS204",
+   "severity": "warning",
+   "path": "src/iperf_api.c",
+   "line": 27,
+   "column": 1,
+   "end_line": 29,
+   "snippet": "#ifndef _GNU_SOURCE",
+   "message": "Branch on `_GNU_SOURCE` assumes glibc; on QNX the macro can be set while the GNU variants (e.g. char* strerror_r) do not exist.",
+   "symbol": "_GNU_SOURCE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Test for glibc instead (defined(__GLIBC__)), or add && !defined(__QNX__) as the lely-core and rcutils ports do. QNX strerror_r() is the POSIX int-returning version.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/iperf_api.c",
+   "line": 1277,
+   "column": 1,
+   "end_line": 1283,
+   "snippet": "#if defined(linux) || defined(__FreeBSD__)",
+   "message": "This #if enables code for __FreeBSD__ || linux but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/iperf_locale.c",
+   "line": 461,
+   "column": 1,
+   "end_line": 464,
+   "snippet": "#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)",
+   "message": "This #if enables code for __FreeBSD__ || __NetBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __NetBSD__ || __OpenBSD__",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS205",
+   "severity": "warning",
+   "path": "src/iperf_udp.c",
+   "line": 96,
+   "column": 15,
+   "end_line": 96,
+   "snippet": "pcount = be64toh(pcount);",
+   "message": "`be64toh` comes from glibc's <endian.h>/<byteswap.h>; QNX 8.0 has no <endian.h> and no bswap_NN, and declares the htole/le..toh family in <net/netbyte.h> instead.",
+   "symbol": "be64toh",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Include <net/netbyte.h> for htole16()/le32toh() and friends, or use the ENDIAN_LE32()/ENDIAN_BE32() family from <gulliver.h> (or <qh/endian.h>, as the openexr port maps htole16 to ENDIAN_HTOLE16), __builtin_bswapNN for byte swaps, and BYTE_ORDER from <sys/param.h> (libfyaml port).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS205",
+   "severity": "warning",
+   "path": "src/iperf_udp.c",
+   "line": 216,
+   "column": 11,
+   "end_line": 216,
+   "snippet": "pcount = htobe64(sp->packet_count);",
+   "message": "`htobe64` comes from glibc's <endian.h>/<byteswap.h>; QNX 8.0 has no <endian.h> and no bswap_NN, and declares the htole/le..toh family in <net/netbyte.h> instead.",
+   "symbol": "htobe64",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Include <net/netbyte.h> for htole16()/le32toh() and friends, or use the ENDIAN_LE32()/ENDIAN_BE32() family from <gulliver.h> (or <qh/endian.h>, as the openexr port maps htole16 to ENDIAN_HTOLE16), __builtin_bswapNN for byte swaps, and BYTE_ORDER from <sys/param.h> (libfyaml port).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/portable_endian.h",
+   "line": 57,
+   "column": 1,
+   "end_line": 163,
+   "snippet": "#elif defined(__sun) && defined(__SVR4)",
+   "message": "This #if enables code for __SVR4 || __sun but not QNX; QNX takes the other branch.",
+   "symbol": "__SVR4 || __sun",
+   "guard": [
+    "!defined(PORTABLE_ENDIAN_H__)",
+    "!(defined(__CYGWIN__))",
+    "!(defined(HAVE_ENDIAN_H))",
+    "!(defined(HAVE_SYS_ENDIAN_H))",
+    "!(defined(__APPLE__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS205",
+   "severity": "warning",
+   "path": "src/portable_endian.h",
+   "line": 137,
+   "column": 1,
+   "end_line": 138,
+   "snippet": "#\tinclude <endian.h>",
+   "message": "`endian.h` comes from glibc's <endian.h>/<byteswap.h>; QNX 8.0 has no <endian.h> and no bswap_NN, and declares the htole/le..toh family in <net/netbyte.h> instead.",
+   "symbol": "endian.h",
+   "guard": [
+    "!defined(PORTABLE_ENDIAN_H__)",
+    "!(defined(__CYGWIN__))",
+    "!(defined(HAVE_ENDIAN_H))",
+    "!(defined(HAVE_SYS_ENDIAN_H))",
+    "!(defined(__APPLE__))",
+    "!(defined(__sun) && defined(__SVR4))",
+    "!(defined(__WINDOWS__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Include <net/netbyte.h> for htole16()/le32toh() and friends, or use the ENDIAN_LE32()/ENDIAN_BE32() family from <gulliver.h> (or <qh/endian.h>, as the openexr port maps htole16 to ENDIAN_HTOLE16), __builtin_bswapNN for byte swaps, and BYTE_ORDER from <sys/param.h> (libfyaml port).",
+   "status": "confirmed",
+   "compiler": "endian.h: No such file or directory"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/tcp_info.c",
+   "line": 63,
+   "column": 1,
+   "end_line": 68,
+   "snippet": "#if (defined(linux) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)) \\",
+   "message": "This #if enables code for __FreeBSD__ || __NetBSD__ || __OpenBSD__ || linux but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __NetBSD__ || __OpenBSD__ || linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/tcp_info.c",
+   "line": 85,
+   "column": 1,
+   "end_line": 88,
+   "snippet": "#elif (defined(__NetBSD__) || defined(__OpenBSD__)) && defined(TCP_INFO)",
+   "message": "This #if enables code for __NetBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__NetBSD__ || __OpenBSD__",
+   "guard": [
+    "!(defined(linux) && defined(TCP_MD5SIG))",
+    "!(defined(__FreeBSD__) && __FreeBSD_version >= 600000)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/tcp_info.c",
+   "line": 97,
+   "column": 1,
+   "end_line": 110,
+   "snippet": "#if (defined(linux) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)) && \\",
+   "message": "This #if enables code for __FreeBSD__ || __NetBSD__ || __OpenBSD__ || linux but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __NetBSD__ || __OpenBSD__ || linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/tcp_info.c",
+   "line": 121,
+   "column": 1,
+   "end_line": 124,
+   "snippet": "#elif (defined(__NetBSD__) || defined(__OpenBSD__)) && defined(TCP_INFO)",
+   "message": "This #if enables code for __NetBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__NetBSD__ || __OpenBSD__",
+   "guard": [
+    "!(defined(linux) && defined(TCP_MD5SIG))",
+    "!(defined(__FreeBSD__) && __FreeBSD_version >= 600000)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/tcp_info.c",
+   "line": 181,
+   "column": 1,
+   "end_line": 184,
+   "snippet": "#elif (defined(__NetBSD__) || defined(__OpenBSD__)) && defined(TCP_INFO)",
+   "message": "This #if enables code for __NetBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__NetBSD__ || __OpenBSD__",
+   "guard": [
+    "!(defined(linux) && defined(TCP_MD5SIG))",
+    "!(defined(__FreeBSD__) && __FreeBSD_version >= 600000)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/tcp_info.c",
+   "line": 199,
+   "column": 1,
+   "end_line": 202,
+   "snippet": "#elif (defined(__NetBSD__) || defined(__OpenBSD__)) && defined(TCP_INFO)",
+   "message": "This #if enables code for __NetBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__NetBSD__ || __OpenBSD__",
+   "guard": [
+    "!(defined(linux) && defined(TCP_MD5SIG))",
+    "!(defined(__FreeBSD__) && __FreeBSD_version >= 600000)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/tcp_info.c",
+   "line": 230,
+   "column": 1,
+   "end_line": 233,
+   "snippet": "#if (defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)) && defined(TCP_INFO)",
+   "message": "This #if enables code for __FreeBSD__ || __NetBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __NetBSD__ || __OpenBSD__",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  }
+ ]
+}

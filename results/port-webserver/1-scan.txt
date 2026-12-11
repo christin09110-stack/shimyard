@@ -1,0 +1,79 @@
+shimyard 0.2.0: WebServer/WebServer
+47 files (42 C/C++, 5 build). 16 errors, 14 warnings, 0 notes, plus 6 likely optional (inside HAVE_/WITH_ tests or Linux backend files, listed last); 10 rules with work to do. Porting estimate: 38.8 points.
+Hint: this project chooses code with HAVE_/USE_ macros (or #error chains). For the branches a QNX build really compiles, run `shimyard scan --qnx-macros --config-header <its config.h>` (or -D the macros), or `shimyard verify`, which does it from the real build.
+
+ERROR   PS101 epoll is not part of QNX libc  [12 in 6 files, 16.0 pts, basis: corpus]
+    `sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.
+    `epoll_create1` is a Linux kernel interface; QNX 8.0 has no native epoll.
+    Epoll.cpp             line 8, 25, 44, 58, 73, 84 #include <sys/epoll.h>
+    Channel.h             line 4, 5               #include <sys/epoll.h>
+    Epoll.h               line 4                  #include <sys/epoll.h>
+    EventLoop.cpp         line 4                  #include <sys/epoll.h>
+    HttpData.h            line 4                  #include <sys/epoll.h>
+    tests/HTTPClient.cpp  line 7                  #include <sys/epoll.h>
+    fix: To keep the code as is, run `shimyard shims`: it writes sys/epoll.h and qnx_epoll.c, a level-triggered epoll on poll()/ppoll() that needs no extra library (create/create1, ctl, wait, pwait, EPOLLONESHOT, EPOLLET delivered level-triggered). The qnx-ports epoll library (github.com/qnx-ports/epoll) is the other route, but -lepoll is not in the SDP 8.0 SDK; build it from qnx-ports first. For a few descriptors poll() or select() is simpler; for a native design, arm descriptors with ionotify() and receive pulses on a channel.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+WARNING PS102 epoll features the qnx-ports library does not provide  [12 in 4 files, 6.0 pts, basis: corpus]
+    `EPOLLRDHUP` is not provided by the qnx-ports epoll library (it defines level-triggered IN/OUT/PRI/ERR/HUP only).
+    `EPOLLET` is not provided by the qnx-ports epoll library (it defines level-triggered IN/OUT/PRI/ERR/HUP only).
+    HttpData.cpp   line 18, 294, 298, 306, 313 const __uint32_t DEFAULT_EVENT = EPOLLIN | EPOLLET | EPOLLONESHOT;
+    EventLoop.cpp  line 39, 73             pwakeupChannel_->setEvents(EPOLLIN | EPOLLET);
+    Server.cpp     line 30, 76             acceptChannel_->setEvents(EPOLLIN | EPOLLET);
+    Channel.h      line 70                 if (revents_ & (EPOLLIN | EPOLLPRI | EPOLLRDHUP)) {
+    fix: The epoll that `shimyard shims` writes handles EPOLLONESHOT and epoll_pwait() (mask applied through ppoll()); EPOLLRDHUP is reported with a peer hang-up; EPOLLET is accepted and delivered level-triggered, which an edge-triggered loop that reads to EAGAIN handles unchanged. A mask with EPOLLOUT|EPOLLET but no EPOLLONESHOT spins, since a writable socket stays ready: add EPOLLONESHOT and re-arm with EPOLL_CTL_MOD, or register EPOLLOUT only while output is queued. EPOLLEXCLUSIVE needs a rewrite. With the qnx-ports library, replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.
+    docs: https://github.com/qnx-ports/epoll
+
+ERROR   PS103 eventfd has no QNX equivalent  [2 in 1 files, 5.5 pts, basis: doc]
+    `sys/eventfd.h` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd.
+    `eventfd` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd.
+    EventLoop.cpp  line 5, 15              #include <sys/eventfd.h>
+    fix: To keep the code as is, run `shimyard shims`: it writes sys/eventfd.h and qnx_eventfd.c, a counter on a pipe (EFD_SEMAPHORE, EFD_NONBLOCK, eventfd_read/write), linked with -Wl,--wrap=read,--wrap=write,--wrap=close. The other routes: the qnx-ports eventfd library (-leventfd, as the foot port does), QNX's shim example (gitlab.com/qnx/projects/shim-demo), or a pipe for wake-ups. Inside a QNX-native design, send a pulse instead.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html
+
+ERROR   PS111 Linux kernel headers (linux/*, asm/*) do not exist on QNX  [1 in 1 files, 3.5 pts, basis: corpus]
+    `<linux/unistd.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.
+    base/Thread.cpp  line 6                  #include <linux/unistd.h>
+    fix: Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+ERROR   PS113 syscall() and SYS_* numbers are Linux ABI  [2 in 2 files, 3.0 pts, basis: corpus]
+    `syscall` calls into the Linux system-call table, which QNX does not have.
+    `sys/syscall.h` calls into the Linux system-call table, which QNX does not have.
+    base/Thread.cpp  line 26                 pid_t gettid() { return static_cast<pid_t>(::syscall(SYS_gettid)); }
+    base/Thread.h    line 5                  #include <sys/syscall.h>
+    fix: Replace each syscall(SYS_x, ...) with the libc function (gettid() exists on QNX 8.0; getrandom can be read from /dev/urandom). Kernel calls on QNX have their own API (ThreadCtl, MsgSend, ...).
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+ERROR   PS107 prctl is Linux-only  [2 in 1 files, 2.5 pts, basis: knowledge]
+    `sys/prctl.h` is a Linux system call with no QNX counterpart.
+    `prctl` is a Linux system call with no QNX counterpart.
+    base/Thread.cpp  line 9, 55              #include <sys/prctl.h>
+    fix: Map each use: PR_SET_NAME becomes pthread_setname_np(); PR_SET_PDEATHSIG has no equivalent (watch the parent from the child, or supervise with HAM); dumpable/seccomp/no_new_privs options are usually dropped on QNX or replaced with procmgr_ability() and security policies.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+ERROR   PS236 bzero / bcopy / bcmp / index / rindex  [2 in 2 files, 0.8 pts, basis: sdk]
+    `bzero()` is a legacy BSD function that QNX 8.0 neither declares (<strings.h> has only ffs and the strcasecmp family) nor exports from libc: the call fails to compile, or to link.
+    Util.cpp              line 201                bzero((char *)&server_addr, sizeof(server_addr));
+    tests/HTTPClient.cpp  line 45                 bzero(&servaddr, sizeof(servaddr));
+    fix: bzero(p, n) -> memset(p, 0, n); bcopy(s, d, n) -> memmove(d, s, n) (note the swapped order); bcmp -> memcmp; index -> strchr; rindex -> strrchr. `shimyard shims` maps them in qnx_compat.h.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/memset.html
+
+ERROR   PS613 The build links librt, which QNX does not have  [1 in 1 files, 0.5 pts, basis: sdk]
+    `target_link_libraries(libserver_base pthread rt)`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.
+    base/CMakeLists.txt  line 12                 target_link_libraries(libserver_base pthread rt)
+    fix: Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_gettime.html
+
+WARNING PS227 Strict ISO C/C++ mode; QNX ignores _GNU_SOURCE  [1 in 1 files, 0.5 pts, basis: sdk]
+    `-std=c++11`: in strict ISO mode QNX's headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf's AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared.
+    Makefile  line 14                 CFLAGS  := -std=c++11 -g -Wall -O3 -D_PTHREADS
+    fix: For QNX add -D_QNX_SOURCE to the compile flags (or use the GNU dialect: CMAKE_C_EXTENSIONS ON, -std=gnu11, -std=gnu++11). -D_POSIX_C_SOURCE=200809L is not enough: with qcc -std=c99 it still leaves the BSD/XSI names undeclared (timeradd, IMAXBEL, IXANY, ONLRET, ONOCR, LOCK_EX, PATH_MAX), and -D_XOPEN_SOURCE=700 leaves timeradd, IMAXBEL, LOCK_EX and PATH_MAX.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/summary.html
+
+WARNING PS604 Socket code but no libsocket on the link line  [1 in 1 files, 0.5 pts, basis: corpus]
+    Sources call `inet_ntoa`, but no build file links libsocket; QNX keeps the sockets API out of libc.
+    Server.cpp  line 45                 LOG << "New connection from " << inet_ntoa(client_addr.sin_addr) << ":
+    fix: Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.
+    docs: https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md
+

@@ -1,0 +1,8 @@
+portscout verify: tinyproxy-1.11.2   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 32 from autotools configured for QNX 8.0 (x86_64); qcc compiled 0, host gcc 32
+precision 0.0% per rule+file (0 of 3 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 0.0% (0 of 3); likely-optional bucket: 0 of 1 confirmed
+recall n/a (0 of 0 QNX-only errors); root causes 0/0 = n/a (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall n/a and 0 confirmed findings (strict: 0)
+findings: 10  confirmed 0  not confirmed 4  not compiled 2  runtime (not checkable by compiling) 0  not checkable 4
+configured scan (qcc's own macros for 0 files): 10 -> 10 findings; not confirmed 4 -> 4

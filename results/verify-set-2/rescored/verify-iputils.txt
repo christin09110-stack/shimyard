@@ -1,0 +1,99 @@
+portscout verify: iputils 10b5078  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 9 from each file on its own (Meson configure failed for QNX and the host); qcc compiled 1, host gcc 5
+configure: the QNX Meson configure stopped at its first error; checks after it were never run
+WARNING: host gcc compiled only 5 of 9 units (56%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 247  confirmed 209  not confirmed 36  not compiled 0  runtime (not checkable by compiling) 0  not checkable 2
+  header: linux/filter.h  (27 errors)  [found by PS111,PS202]
+      ping/ping.h:33  linux/filter.h: No such file or directory
+      ping/ping.c:1841  array type has incomplete element type 'struct sock_filter'
+      ping/ping.c:1842  implicit declaration of function 'BPF_STMT'; did you mean 'PF_ATM'? [-Werror=implicit-function-decla
+      ... 24 more of this cause
+  header: linux/rtnetlink.h  (24 errors)  [found by PS111,PS112,PS202]
+      arping.c:20  linux/rtnetlink.h: No such file or directory
+      arping.c:468  implicit declaration of function 'NLMSG_DATA'; did you mean 'CMSG_DATA'? [-Werror=implicit-function-
+      arping.c:469  implicit declaration of function 'RTM_PAYLOAD' [-Werror=implicit-function-declaration]
+      ... 21 more of this cause
+  header: linux/errqueue.h  (12 errors)  [found by PS111]
+      ping/ping.h:56  linux/errqueue.h: No such file or directory
+      tracepath.c:34  linux/errqueue.h: No such file or directory
+      ping/ping.c:1473  invalid use of undefined type 'struct sock_extended_err'
+      ... 9 more of this cause
+  header: linux/in6.h  (12 errors)  [found by PS111]
+      ping/ping.h:57  linux/in6.h: No such file or directory
+      ping/ping.c:289  'IPV6_FLOWINFO_FLOWLABEL' undeclared (first use in this function); did you mean 'IPV6CTL_AUTO_FLOWLA
+      ping/ping.c:634  'IPV6_PMTUDISC_DONT' undeclared (first use in this function); did you mean 'IPV6_PMTUDISC_DO'?
+      ... 9 more of this cause
+  header: linux/icmp.h  (7 errors)  [found by PS111]
+      tracepath.c:35  linux/icmp.h: No such file or directory
+      tracepath.c:166  'MSG_ERRQUEUE' undeclared (first use in this function)
+      tracepath.c:208  'IPV6_RECVERR' undeclared (first use in this function); did you mean 'IPV6_RECVRTHDR'?
+      ... 4 more of this cause
+  header: linux/if_packet.h  (5 errors)  [found by PS111,PS112]
+      arping.c:19  linux/if_packet.h: No such file or directory
+      arping.c:113  invalid use of undefined type 'struct sockaddr_ll'
+      arping.c:356  'PACKET_HOST' undeclared (first use in this function)
+      ... 2 more of this cause
+  header: asm/byteorder.h  (4 errors)  [found by PS111]
+      iputils_ni.h:6  asm/byteorder.h: No such file or directory
+      ping/ping.h:26  asm/byteorder.h: No such file or directory
+      iputils_ni.h:29  implicit declaration of function '__constant_cpu_to_be16' [-Werror=implicit-function-declaration]
+      ... 1 more of this cause
+  header: linux/if_ether.h  (4 errors)  [found by PS111,PS112]
+      arping.c:18  linux/if_ether.h: No such file or directory
+      arping.c:270  'ETH_P_IP' undeclared (first use in this function)
+      arping.c:586  invalid application of 'sizeof' to incomplete type 'struct rtmsg'
+      ... 1 more of this cause
+  header: linux/types.h  (4 errors)  [found by PS111]
+      clockdiff.c:61  linux/types.h: No such file or directory
+      ping/ping.h:14  linux/types.h: No such file or directory
+      tracepath.c:37  linux/types.h: No such file or directory
+      ... 1 more of this cause
+  header: linux/icmpv6.h  (3 errors)  [found by PS111]
+      tracepath.c:36  linux/icmpv6.h: No such file or directory
+      tracepath.c:323  'ICMPV6_TIME_EXCEED' undeclared (first use in this function)
+      tracepath.c:324  'ICMPV6_EXC_HOPLIMIT' undeclared (first use in this function); did you mean 'IPV6_RECVHOPLIMIT'?
+  header: sys/timerfd.h  (3 errors)  [found by PS104,PS202]
+      arping.c:32  sys/timerfd.h: No such file or directory
+      arping.c:756  implicit declaration of function 'timerfd_create'; did you mean 'timer_create'? [-Werror=implicit-fu
+      arping.c:761  implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-
+  header: linux/sockios.h  (2 errors)  [found by PS111]
+      ping/ping.h:15  linux/sockios.h: No such file or directory
+      ping/ping_common.c:712  'SIOCGSTAMP' undeclared (first use in this function)
+  header: sys/signalfd.h  (2 errors)  [found by PS105,PS202]
+      arping.c:31  sys/signalfd.h: No such file or directory
+      arping.c:747  implicit declaration of function 'signalfd'; did you mean 'signal'? [-Werror=implicit-function-decla
+  error: arping.c:AF_PACKET  (1 error)  [found by PS112]
+      arping.c:645  'AF_PACKET' undeclared (first use in this function)
+  error: arping.c:ARPHRD_AX25  (1 error)  [MISSED]
+      arping.c:266  'ARPHRD_AX25' undeclared (first use in this function)
+  error: arping.c:ARPHRD_FDDI  (1 error)  [MISSED]
+      arping.c:259  'ARPHRD_FDDI' undeclared (first use in this function)
+  error: arping.c:ARPHRD_NETROM  (1 error)  [MISSED]
+      arping.c:267  'ARPHRD_NETROM' undeclared (first use in this function); did you mean 'ARPHRD_ETHER'?
+  error: arping.c:PF_PACKET  (1 error)  [found by PS112]
+      arping.c:939  'PF_PACKET' undeclared (first use in this function)
+  error: arping.c:SO_BINDTODEVICE  (1 error)  [found by PS115]
+      arping.c:997  'SO_BINDTODEVICE' undeclared (first use in this function)
+  error: arping.c:arp_pa  (1 error)  [MISSED]
+      arping.c:22  field 'arp_pa' has incomplete type
+  error: arping.c:ra  (1 error)  [MISSED]
+      arping.c:566  field 'ra' has incomplete type
+  error: arping.c:rm  (1 error)  [MISSED]
+      arping.c:565  field 'rm' has incomplete type
+  error: arping.c:sa  (1 error)  [found by PS112]
+      arping.c:499  variable 'sa' has initializer but incomplete type
+  error: arping.c:sigval  (1 error)  [found by PS105]
+      arping.c:716  storage size of 'sigval' isn't known
+  error: arping.c:unused  (1 error)  [found by PS112]
+      arping.c:112  storage size of 'unused' isn't known
+  error: clockdiff.c:ICMP_TIMESTAMP  (1 error)  [MISSED]
+      clockdiff.c:380  'ICMP_TIMESTAMP' undeclared (first use in this function); did you mean 'SCM_TIMESTAMP'?
+  error: clockdiff.c:ICMP_TIMESTAMPREPLY  (1 error)  [MISSED]
+      clockdiff.c:232  'ICMP_TIMESTAMPREPLY' undeclared (first use in this function); did you mean 'ICMP_TSTAMPREPLY'?
+  error: clockdiff.c:IPOPT_TIMESTAMP  (1 error)  [MISSED]
+      clockdiff.c:231  'IPOPT_TIMESTAMP' undeclared (first use in this function); did you mean 'SO_TIMESTAMP'?
+  error: clockdiff.c:MAX  (1 error)  [found by PS202,PS226]
+      clockdiff.c:213  implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]
+  error: clockdiff.c:icmphdr  (1 error)  [MISSED]
+      clockdiff.c:230  'struct icmphdr' has no member named 'type'
+  ... 64 more causes in the JSON/HTML report

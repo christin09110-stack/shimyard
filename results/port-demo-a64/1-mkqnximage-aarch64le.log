@@ -1,0 +1,61 @@
+# aarch64le QEMU target attempt, 2026-11-15 (VM dir $SHIMYARD_VM-a64)
+
+$ mkqnximage --type=qemu --arch=aarch64le --noprompt --ssh-ident=$SHIMYARD_KEY.pub --force
+Options changed
+Generating output/build/mount_fs.sh
+Generating output/build/expandfs.sh
+Generating output/build/post_startup.sh
+Generating output/build/start_net.sh
+Generating output/build/startup.sh
+Generating output/build/passwd
+Generating output/build/group
+Generating output/build/shadow
+Generating output/build/ifs.build
+Generating output/build/system.build
+Generating output/build/data.build
+Generating output/build/qemu_options
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+output/build/ifs.build:23 Host file 'startup-qemu-virt' not available
+Failed to create ifs boot image
+Target type: qemu
+Architecture: aarch64le
+Security: no
+Repositories:
+    
+    ~/qnx800/target/qnx
+
+Options with non-default values:
+
+
+For full list of options, run "mkqnximage --options"
+Failed
+
+$ ls $QNX_TARGET/aarch64le/boot/sys/
+binary.boot
+binary64k.boot
+elf.boot
+elf64k.boot
+kdumper
+libmod_contextid.a
+libmod_gicv2.a
+libmod_gicv3.a
+procnto-smp-instr
+raw.boot
+raw64k.boot
+srec.boot
+srec64k.boot
+uefi.boot
+
+$ find ~/qnx800 -name "startup-qemu*"  (no output: not in this SDP install)
+
+$ qnxsoftwarecenter_clt -listAccessible | grep virtio.startup
+com.qnx.qnx800.target.driver.virtio.startup=0.1.0.00021T202411230047L
+
+$ qnxsoftwarecenter_clt -downloadPackage com.qnx.qnx800.target.driver.virtio.startup -unmanaged -destination $SHIMYARD_VM-a64/pkgdl
+Info: Downloading com.qnx.qnx800.target.driver.virtio.startup/0.1.0.00021T202411230047L
+Error: Request requires authorization
+Error: Complete with errors
+(swcenter log: HTTP/1.1 401 Unauthorized on /swcenter/api/1/packages/com.qnx.qnx800.target.driver.virtio.startup/.../download; no myQNX login stored on this host)

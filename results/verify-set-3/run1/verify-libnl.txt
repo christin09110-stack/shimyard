@@ -1,0 +1,79 @@
+portscout verify: libnl-3.10.0   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 206 from autotools configured for the host (the QNX configure failed); qcc compiled 0, host gcc 202
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+recall per root cause 28.9% (26 of 90 causes)  <- headline: project-wide causes counted once
+  per error 26.0% (50 of 192); line level only 26.0% (50 of 192: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 202 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 23.6% per rule+file (62 of 263 groups, strict matching, likely-optional findings excluded)
+  per finding 23.8% (99 of 416); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 29.7% and 248 confirmed findings (strict: 99)
+findings: 503  confirmed 99  not confirmed 317  not compiled 79  runtime (not checkable by compiling) 0  not checkable 8
+configured scan (qcc's own macros for 417 files): 522 -> 503 findings; not confirmed 336 -> 317
+  header: asm/types.h  (98 errors)  [found by PS111]
+      include/linux-private/linux/types.h:5  asm/types.h: No such file or directory
+      include/linux-private/linux/atm.h:213  unknown type name '__u32'
+      include/linux-private/linux/can/netlink.h:32  unknown type name '__u32'
+      ... 95 more of this cause
+  header: asm/byteorder.h  (5 errors)  [found by PS111]
+      include/linux-private/linux/if_packet.h:5  asm/byteorder.h: No such file or directory
+      include/linux-private/linux/in.h:330  asm/byteorder.h: No such file or directory
+      include/linux-private/linux/ip.h:22  asm/byteorder.h: No such file or directory
+      ... 2 more of this cause
+  header: asm/posix_types.h  (2 errors)  [found by PS111]
+      include/linux-private/linux/posix_types.h:36  asm/posix_types.h: No such file or directory
+      include/linux-private/linux/xfrm.h:61  unknown type name '__kernel_uid32_t'
+  error: configure.ac:119  (1 error)  [MISSED]
+      configure.ac:119  libpthread is required
+  error: include/base/nl-base-utils.h:AF_INET  (1 error)  [MISSED]
+      include/base/nl-base-utils.h:668  'AF_INET' undeclared (first use in this function)
+  error: include/base/nl-base-utils.h:AF_INET6  (1 error)  [MISSED]
+      include/base/nl-base-utils.h:670  'AF_INET6' undeclared (first use in this function)
+  error: include/linux-private/linux/in.h:30  (1 error)  [MISSED]
+      include/linux-private/linux/in.h:30  expected identifier before numeric constant
+  error: include/linux-private/linux/in.h:group_req  (1 error)  [MISSED]
+      include/linux-private/linux/in.h:210  redefinition of 'struct group_req'
+  error: include/linux-private/linux/in.h:group_source_req  (1 error)  [MISSED]
+      include/linux-private/linux/in.h:215  redefinition of 'struct group_source_req'
+  error: include/linux-private/linux/in.h:in_addr  (1 error)  [MISSED]
+      include/linux-private/linux/in.h:92  redefinition of 'struct in_addr'
+  error: include/linux-private/linux/in.h:ip_mreq  (1 error)  [MISSED]
+      include/linux-private/linux/in.h:178  redefinition of 'struct ip_mreq'
+  error: include/linux-private/linux/in.h:ip_mreq_source  (1 error)  [MISSED]
+      include/linux-private/linux/in.h:189  redefinition of 'struct ip_mreq_source'
+  error: include/linux-private/linux/in.h:ip_mreqn  (1 error)  [MISSED]
+      include/linux-private/linux/in.h:183  redefinition of 'struct ip_mreqn'
+  error: include/linux-private/linux/in.h:sockaddr_in  (1 error)  [MISSED]
+      include/linux-private/linux/in.h:256  redefinition of 'struct sockaddr_in'
+  error: include/linux-private/linux/in6.h:in6_addr  (1 error)  [found by PS111]
+      include/linux-private/linux/in6.h:33  redefinition of 'struct in6_addr'
+  error: include/linux-private/linux/in6.h:ipv6_mreq  (1 error)  [MISSED]
+      include/linux-private/linux/in6.h:60  redefinition of 'struct ipv6_mreq'
+  error: include/linux-private/linux/in6.h:sockaddr_in6  (1 error)  [MISSED]
+      include/linux-private/linux/in6.h:50  redefinition of 'struct sockaddr_in6'
+  error: include/linux-private/linux/ip.h:95  (1 error)  [found by PS111]
+      include/linux-private/linux/ip.h:95  #error "Please fix <asm/byteorder.h>"
+  error: include/linux-private/linux/ipv6.h:126  (1 error)  [found by PS111]
+      include/linux-private/linux/ipv6.h:126  #error "Please fix <asm/byteorder.h>"
+  error: include/linux-private/linux/ipv6.h:in6_pktinfo  (1 error)  [MISSED]
+      include/linux-private/linux/ipv6.h:22  redefinition of 'struct in6_pktinfo'
+  error: include/linux-private/linux/ipv6.h:ip6_mtuinfo  (1 error)  [MISSED]
+      include/linux-private/linux/ipv6.h:29  redefinition of 'struct ip6_mtuinfo'
+  error: include/linux-private/linux/xfrm.h:)  (1 error)  [MISSED]
+      include/linux-private/linux/xfrm.h:64  expected ')' before numeric constant
+  error: include/netlink/hash.h:27  (1 error)  [found by PS205]
+      include/netlink/hash.h:27  #error Unknown endianness. Failure in endian.h
+  error: include/netlink/netlink-compat.h:sa_family_t  (1 error)  [MISSED]
+      include/netlink/netlink-compat.h:14  conflicting types for 'sa_family_t'; have 'short unsigned int'
+  error: include/nl-priv-dynamic-core/nl-core.h:nm_creds  (1 error)  [found by PS114]
+      include/nl-priv-dynamic-core/nl-core.h:61  field 'nm_creds' has incomplete type
+  error: lib/addr.c:1023  (1 error)  [MISSED]
+      lib/addr.c:1023  duplicate case value
+  error: lib/addr.c:684  (1 error)  [MISSED]
+      lib/addr.c:684  duplicate case value
+  error: lib/addr.c:AF_ASH  (1 error)  [MISSED]
+      lib/addr.c:1079  'AF_ASH' undeclared here (not in a function); did you mean 'AF_OSI'?
+  error: lib/addr.c:AF_ATMPVC  (1 error)  [MISSED]
+      lib/addr.c:1069  'AF_ATMPVC' undeclared here (not in a function); did you mean 'AF_ATM'?
+  error: lib/addr.c:AF_ATMSVC  (1 error)  [MISSED]
+      lib/addr.c:1081  'AF_ATMSVC' undeclared here (not in a function); did you mean 'AF_ATM'?
+  ... 60 more causes in the JSON/HTML report

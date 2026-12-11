@@ -1,0 +1,37 @@
+# final: all changes in CHANGES.md
+$ meson setup b3 --cross-file qnx-port.cross -Dsystemdsystemunitdir=no
+    systemdsystemunitdir: no
+
+Found ninja-1.13.2 at /usr/bin/ninja
+Generating targets:   0%|          | 0/8 eta ?                                              Writing build.ninja:   0%|          | 0/81 eta ?                                                $ ninja -C b3 -j4 src/mavlink-routerd
+ninja: Entering directory `b3'
+[1/19] Compiling C++ object src/common/libcommon-private.a.p/log.cpp.o
+[2/19] Generating git_version.h with a custom command
+[3/19] Compiling C++ object src/common/libcommon-private.a.p/xtermios.cpp.o
+../mavlink-router/src/common/xtermios.cpp: In function 'int reset_uart(int)':
+../mavlink-router/src/common/xtermios.cpp:28:16: warning: unused variable 'default_cc' [-Wunused-variable]
+   28 |     const cc_t default_cc[]
+      |                ^~~~~~~~~~
+[4/19] Compiling C++ object src/common/libcommon-private.a.p/util.cpp.o
+[5/19] Compiling C++ object src/common/libcommon-private.a.p/conf_file.cpp.o
+[6/19] Linking static target src/common/libcommon-private.a
+[7/19] Compiling C++ object src/mavlink-routerd.p/binlog.cpp.o
+[8/19] Compiling C++ object src/mavlink-routerd.p/git_version.cpp.o
+[9/19] Compiling C++ object src/mavlink-routerd.p/dedup.cpp.o
+[10/19] Compiling C++ object src/mavlink-routerd.p/autolog.cpp.o
+[11/19] Compiling C++ object src/mavlink-routerd.p/logendpoint.cpp.o
+[12/19] Compiling C++ object src/mavlink-routerd.p/pollable.cpp.o
+[13/19] Compiling C++ object src/mavlink-routerd.p/timeout.cpp.o
+[14/19] Compiling C++ object src/mavlink-routerd.p/main.cpp.o
+[15/19] Compiling C++ object src/mavlink-routerd.p/mainloop.cpp.o
+[16/19] Compiling C++ object src/mavlink-routerd.p/ulog.cpp.o
+[17/19] Compiling C++ object src/mavlink-routerd.p/tlog.cpp.o
+[18/19] Compiling C++ object src/mavlink-routerd.p/endpoint.cpp.o
+[19/19] Linking target src/mavlink-routerd
+exit 0
+b3/src/mavlink-routerd: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=cc89542becb4f3414513ec4125bde050, with debug_info, not stripped
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsocket.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]

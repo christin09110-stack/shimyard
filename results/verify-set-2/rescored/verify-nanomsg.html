@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>portscout verify: nanomsg</title>
+<style>:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--mute:#6b6355;--ok:#2d6a3e;--bad:#b3261e;--note:#3d5a80;
+--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#191712;--ink:#ece6d8;--rule:#3a352b;--mute:#a59d8c;--ok:#86c99a;--bad:#f0907a;--note:#9cb6d8}}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 16px 80px}
+h1{font:600 28px/1.2 var(--mono);margin:0 0 6px} h2{font-size:19px;margin:34px 0 8px}
+.sub{color:var(--mute);font:13px var(--mono);margin:0 0 22px}
+.stats{display:flex;flex-wrap:wrap;gap:30px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0}
+.stats b{display:block;font:600 32px/1 var(--mono)} .stats span{font-size:13px;color:var(--mute)}
+.warn{border-left:4px solid var(--bad);padding:8px 14px;margin:16px 0}
+.cap{font-size:13px;color:var(--mute);max-width:90ch}
+table{border-collapse:collapse;width:100%;font-size:13px} th{text-align:left;font:600 11px var(--mono);color:var(--mute);
+border-bottom:1px solid var(--rule);padding:3px 8px 3px 0} td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+td.w,td.k{font-family:var(--mono);white-space:nowrap} tr.casc td:first-child{padding-left:22px;color:var(--mute)}
+tr.cause td{font-weight:600;border-top:1px solid var(--rule);padding-top:8px}
+.f{color:var(--ok)} .m{color:var(--bad)} .wrap{overflow-x:auto} a{color:var(--note)}</style></head><body><main>
+<h1>nanomsg under qcc</h1>
+<p class=sub>~/src/qnx/_clones/verify-set-2/nanomsg @ fc3f684 · qcc 12.2.0,gcc_ntox86_64 · units from CMake configured for QNX 8.0 (x86_64) ·
+qcc compiled 98 of 98, host gcc 15.2.0 compiled 98</p>
+<div class=stats><div><b>n/a</b><span>recall per root cause (0 of 0), the headline</span></div><div><b>n/a</b><span>per error (0 of 0)</span></div><div><b>n/a</b><span>line level only (0 of 0)</span></div><div><b>0 of 1</b><span>rule+file groups confirmed by qcc</span></div></div><p class=cap>  per error n/a (0 of 0); line level only n/a (0 of 0: a finding at the symbol, line or #include)<br>  -D_QNX_SOURCE probe: 0 failing units recompiled, 0 errors cleared (only those count for PS227)<br>precision 0.0% per rule+file (0 of 1 groups, strict matching, likely-optional findings excluded)<br>  per finding 0.0% (0 of 1); likely-optional bucket: 0 of 0 confirmed</p>
+<h2>QNX-only compiler errors, by root cause</h2><div class=wrap><table><tr><th>where</th><th>kind</th><th>qcc says</th>
+<th>scan</th></tr></table></div>
+<h2>Scan findings (configured with qcc's macros)</h2><div class=wrap><table><tr><th>rule</th><th>where</th><th>symbol</th>
+<th>status</th><th>matching error</th></tr><tr><td class=k>PS601</td><td class=w>CMakeLists.txt:140</td><td>CMAKE_SYSTEM_NAME MATCHES &quot;Linux</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS504</td><td class=w>demo/pubsub_demo.c:103</td><td>sleep</td><td class=k>not checkable</td><td></td></tr><tr><td class=k>PS101</td><td class=w>src/aio/poller_epoll.h:25</td><td>sys/epoll.h</td><td class=k>not compiled</td><td></td></tr><tr><td class=k>PS604</td><td class=w>src/transports/ipc/bipc.c:305</td><td>connect</td><td class=k>not confirmed</td><td></td></tr></table></div></main></body></html>

@@ -1,0 +1,20 @@
+# qnx-ports/aports core/python3/APKBUILD, lines 25-40
+# source: https://github.com/qnx-ports/aports/blob/1e319b1f87b1df056516a4e5afa9274b2aba8e3d/core/python3/APKBUILD
+# saved 2026-12-11 from a clone at commit 1e319b1 (Thu Nov 5 15:25:59 2026 -0500)
+
+        echo "No additional arguments are required"
+    else
+        # Cross compiling
+        echo "This is can not be cross-compiled"
+        exit 1;
+    fi
+
+    # Searches for timerfd_gettime() which we don't support.
+    ./configure \
+        ac_cv_header_sys_timerfd_h=no \
+        --build=$CBUILD \
+        --host=$CHOST \
+        --prefix=/usr \
+        --enable-loadable-sqlite-extensions \
+        --without-ensurepip \
+        --with-system-expat \

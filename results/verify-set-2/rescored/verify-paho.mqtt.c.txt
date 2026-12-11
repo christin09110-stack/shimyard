@@ -1,0 +1,19 @@
+portscout verify: paho.mqtt.c 2150ba2  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 28 from CMake configured for QNX 8.0 (x86_64); qcc compiled 14, host gcc 28
+recall per root cause 25.0% (1 of 4 causes)  <- headline: project-wide causes counted once
+  per error 70.0% (7 of 10); line level only 0.0% (0 of 10: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 14 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 100.0% per rule+file (1 of 1 groups, strict matching, likely-optional findings excluded)
+  per finding 100.0% (1 of 1); likely-optional bucket: 0 of 0 confirmed
+findings: 66  confirmed 1  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 65
+  library: libsocket  (7 errors)  [found by PS604]
+      src/Socket.c:688  undefined reference to 'recv': on QNX 8.0 it is in libsocket.so, not libc
+      src/Socket.c:818  undefined reference to 'shutdown': on QNX 8.0 it is in libsocket.so, not libc
+      src/Socket.c:1191  undefined reference to 'getaddrinfo': on QNX 8.0 it is in libsocket.so, not libc
+      ... 4 more of this cause
+  error: src/MQTTPacket.h:31  (1 error)  [MISSED]
+      src/MQTTPacket.h:31  two or more data types in declaration specifiers
+  error: src/SHA1.c:be32toh  (1 error)  [MISSED]
+      src/SHA1.c:109  implicit declaration of function 'be32toh' [-Werror=implicit-function-declaration]
+  error: src/SHA1.c:htobe32  (1 error)  [MISSED]
+      src/SHA1.c:156  implicit declaration of function 'htobe32' [-Werror=implicit-function-declaration]

@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/verify-set/microcom-2023.09.0</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/verify-set/microcom-2023.09.0 · 15 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>7</b><span>errors</span></div><div><b>6</b><span>warnings</span></div>
+<div><b>3</b><span>notes</span></div><div><b>0</b><span>likely optional</span></div><div><b>11.0</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 24 inside a feature test for the same name.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS121"><span class="dot warning"></span>SocketCAN (CAN_RAW) needs the experimental io-sock module</a><span>5.0</span></li><li><a href="#PS111"><span class="dot error"></span>Linux kernel headers (linux/*, asm/*) do not exist on QNX</a><span>3.5</span></li><li><a href="#PS224"><span class="dot error"></span>CRTSCTS hardware flow control flag</a><span>0.8</span></li><li><a href="#PS228"><span class="dot error"></span>Baud-rate constants above B115200</a><span>0.5</span></li><li><a href="#PS604"><span class="dot warning"></span>Socket code but no libsocket on the link line</a><span>0.5</span></li><li><a href="#PS208"><span class="dot note"></span>Unguarded min/max macros collide with QNX headers</a><span>0.5</span></li><li><a href="#PS614"><span class="dot error"></span>AC_FUNC_MALLOC / AC_FUNC_REALLOC when cross-compiling for QNX</a><span>0.2</span></li><li><a href="#PS504"><span class="dot note"></span>Periodic loop paced with relative sleeps</a><span>0.0</span></li></ol></nav>
+<section class="issue warning" id="PS121">
+<header><span class=sev>warning</span><h2>SocketCAN (CAN_RAW) needs the experimental io-sock module</h2><span class=id>PS121</span>
+<span class=pts>5.0 pts</span></header>
+<p class=msg>`sockaddr_can` needs SocketCAN; on QNX that is an experimental io-sock module with CAN_RAW only.</p><p class=msg>`PF_CAN` needs SocketCAN; on QNX that is an experimental io-sock module with CAN_RAW only.</p><p class=fix>Load QNX&#x27;s experimental io-sock SocketCAN module (github.com/qnx/socketcan), which supports CAN_RAW sockets, or use a dev-can-* resource manager with its devctl() interface.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>can.c</td><td class=n>5</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/can.c">122</a> <a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/can.c">123</a> <a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/can.c">169</a> <a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/can.c">169</a> <a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/can.c">175</a></td><td class=snip>struct sockaddr_can addr = {</td></tr></tbody></table>
+<footer>5 findings in 1 files · Linux kernel interfaces · basis: doc
+ · docs <a href="https://github.com/qnx/socketcan">socketcan</a></footer></section><section class="issue error" id="PS111">
+<header><span class=sev>error</span><h2>Linux kernel headers (linux/*, asm/*) do not exist on QNX</h2><span class=id>PS111</span>
+<span class=pts>3.5 pts</span></header>
+<p class=msg>`&lt;linux/can.h&gt;` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.</p><p class=msg>`&lt;linux/can/raw.h&gt;` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.</p><p class=fix>Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.</p><p class='fix per'><code>linux/can.h</code> Use the experimental io-sock SocketCAN module (github.com/qnx/socketcan, CAN_RAW only) or a dev-can-* resource manager.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>can.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/can.c">32</a> <a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/can.c">33</a></td><td class=snip>#include &lt;linux/can.h&gt;</td></tr></tbody></table>
+<footer>2 findings in 1 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS224">
+<header><span class=sev>error</span><h2>CRTSCTS hardware flow control flag</h2><span class=id>PS224</span>
+<span class=pts>0.8 pts</span></header>
+<p class=msg>`CRTSCTS` is the Linux/BSD spelling; QNX 8.0&#x27;s &lt;termios.h&gt; has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.</p><p class=fix>On QNX use c_cflag |= IHFLOW | OHFLOW (and &amp;= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>serial.c</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/serial.c">185</a> <a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/serial.c">190</a> <a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/serial.c">195</a></td><td class=snip>pts.c_cflag &amp;= ~CRTSCTS;</td></tr></tbody></table>
+<footer>3 findings in 1 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html">termios.html</a></footer></section><section class="issue error" id="PS228">
+<header><span class=sev>error</span><h2>Baud-rate constants above B115200</h2><span class=id>PS228</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`B230400` is not defined on QNX 8.0: &lt;termios.h&gt; stops at B115200.</p><p class=fix>QNX&#x27;s speed_t is the baud rate itself (B115200 is 115200L), so pass the number: cfsetispeed(&amp;t, 230400); cfsetospeed(&amp;t, 230400). In a table of Bxxx constants, put the number itself for QNX, or guard each entry with #ifdef.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>serial.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/serial.c">105</a></td><td class=snip>{ 230400, B230400},</td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/cfsetospeed.html">cfsetospeed.html</a></footer></section><section class="issue warning" id="PS604">
+<header><span class=sev>warning</span><h2>Socket code but no libsocket on the link line</h2><span class=id>PS604</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>Sources call `bind`, but no build file links libsocket; QNX keeps the sockets API out of libc.</p><p class=fix>Link socket on QNX: target_link_libraries(&lt;t&gt; PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>can.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/can.c">188</a></td><td class=snip>if (bind(ios-&gt;fd, (struct sockaddr *)&amp;addr, sizeof(addr)) &lt; 0) {</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue note" id="PS208">
+<header><span class=sev>note</span><h2>Unguarded min/max macros collide with QNX headers</h2><span class=id>PS208</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`#define min(...)` without `#ifndef min`; QNX &lt;stdlib.h&gt; already defines min() (outside C++), so qcc warns &quot;min redefined&quot;; it is an error only under -Werror.</p><p class=msg>`#define max(...)` without `#ifndef max`; QNX &lt;stdlib.h&gt; already defines max() (outside C++), so qcc warns &quot;max redefined&quot;; it is an error only under -Werror.</p><p class=fix>Wrap the definition in #ifndef ... #endif, as the foot and valkey ports do, or rename it.</p><p class='fix per'><code>min</code> Wrap the definition in #ifndef min ... #endif, as the foot and valkey ports do, or rename it.</p><p class='fix per'><code>max</code> Wrap the definition in #ifndef max ... #endif, as the foot and valkey ports do, or rename it.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>microcom.h</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/microcom.h">104</a> <a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/microcom.h">110</a></td><td class=snip>#define min(x, y) ({                            \</td></tr></tbody></table>
+<footer>2 findings in 1 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS614">
+<header><span class=sev>error</span><h2>AC_FUNC_MALLOC / AC_FUNC_REALLOC when cross-compiling for QNX</h2><span class=id>PS614</span>
+<span class=pts>0.2 pts</span></header>
+<p class=msg>`AC_FUNC_MALLOC`: a cross configure cannot run the malloc(0) test, assumes the worst and renames malloc to rpl_malloc, which the project rarely provides; the QNX link then fails with undefined rpl_malloc. On QNX 8.0 malloc(0) and realloc(NULL, 0) return non-NULL (checked on the 8.0 x86_64 target).</p><p class=fix>Pass ac_cv_func_malloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes to ./configure for QNX (or set them in the port&#x27;s config.site).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>configure.ac</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/configure.ac">29</a></td><td class=snip>AC_FUNC_MALLOC</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: sdk
+ · docs <a href="https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node/Particular-Functions.html">Particular-Functions.html</a></footer></section><section class="issue note" id="PS504">
+<header><span class=sev>note</span><h2>Periodic loop paced with relative sleeps</h2><span class=id>PS504</span>
+<span class=pts>0.0 pts</span></header>
+<p class=msg>`usleep` inside a loop drifts by the loop&#x27;s own run time each cycle.</p><p class=fix>For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>commands_fsl_imx.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set/microcom-2023.09.0/commands_fsl_imx.c">71</a></td><td class=snip>usleep(100000);</td></tr></tbody></table>
+<footer>1 findings in 1 files · Real-time readiness · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_nanosleep.html">clock_nanosleep.html</a></footer></section>
+</main></html>

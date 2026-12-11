@@ -1,0 +1,22 @@
+portscout verify: tio 6fb3a64  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 18 from each file on its own (Meson configure failed for QNX and the host); qcc compiled 1, host gcc 1
+configure: src/meson.build:41 Problem encountered: Lua could not be found!  [fails on the host too: not a QNX error]
+configure: the QNX Meson configure stopped at its first error; checks after it were never run; the host configure failed too, so units are guessed per file
+WARNING: host gcc compiled only 1 of 18 units (6%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 26  confirmed 6  not confirmed 6  not compiled 1  runtime (not checkable by compiling) 0  not checkable 13
+configured scan (qcc's own macros for 37 files): 39 -> 26 findings; not confirmed 19 -> 6
+  src/error.c:42  unknown type name 'va_list'  [MISSED]
+  src/fs.c:60  'PATH_MAX' undeclared (first use in this function)  [found by PS225]
+  src/log.c:183  implicit declaration of function 'va_list' [-Werror=implicit-function-declaration]  [MISSED]
+  src/log.c:183  'args' undeclared (first use in this function)  [MISSED]
+  src/misc.c:32  conflicting types for 'delay'; have 'void(long int)'  [found by PS223]
+  src/misc.h:29  conflicting types for 'delay'; have 'void(long int)'  [found by PS223]
+  src/print.c:81  unknown type name 'va_list'  [MISSED]
+  src/tty.c:1322  'CRTSCTS' undeclared (first use in this function)  [found by PS224]
+  src/tty.c:2129  implicit declaration of function 'g_new0' [-Werror=implicit-function-declaration]  [MISSED]
+  src/tty.c:2129  expected expression before 'device_t'  [MISSED]
+  src/tty.c:2136  implicit declaration of function 'g_strdup'; did you mean '_strdup'? [-Werror=implicit-function-decl  [MISSED]
+  src/tty.c:2143  implicit declaration of function 'g_list_append' [-Werror=implicit-function-declaration]  [MISSED]
+  src/tty.c:2159  implicit declaration of function 'g_list_sort' [-Werror=implicit-function-declaration]  [MISSED]
+  src/tty.c:2159  'compare_uptime' undeclared (first use in this function)  [MISSED]
+  src/tty.c:2335  implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]  [MISSED]

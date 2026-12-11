@@ -1,0 +1,2 @@
+97 compile units (each file on its own (autotools configure failed for QNX and the host))
+qcc compiled 48/97; host gcc 58/97

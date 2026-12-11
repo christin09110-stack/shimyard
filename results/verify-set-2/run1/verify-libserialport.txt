@@ -1,0 +1,32 @@
+portscout verify: libserialport-0.1.2   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 2 from autotools configured for QNX 8.0 (x86_64); qcc compiled 0, host gcc 2
+precision 100.0% per rule+file (2 of 2 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 100.0% (6 of 6); likely-optional bucket: 0 of 0 confirmed
+recall 45.8% (11 of 24 QNX-only errors); root causes 11/24 = 45.8% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 45.8% and 6 confirmed findings (strict: 6)
+findings: 31  confirmed 6  not confirmed 0  not compiled 9  runtime (not checkable by compiling) 0  not checkable 16
+configured scan (qcc's own macros for 4 files): 31 -> 31 findings; not confirmed 0 -> 0
+  libserialport_internal.h:205  'B230400' undeclared here (not in a function); did you mean 'B2400'?  [MISSED]
+  libserialport_internal.h:205  'B460800' undeclared here (not in a function); did you mean 'B76800'?  [MISSED]
+  serialport.c:82  'PATH_MAX' undeclared (first use in this function)  [MISSED]
+  serialport.c:83  implicit declaration of function 'realpath' [-Werror=implicit-function-declaration]  [found by PS227]
+  serialport.c:568  implicit declaration of function 'open'; did you mean 'fopen'? [-Werror=implicit-function-declaratio  [found by PS227]
+  serialport.c:589  implicit declaration of function 'flock'; did you mean 'clock'? [-Werror=implicit-function-declarati  [found by PS227]
+  serialport.c:589  'LOCK_EX' undeclared (first use in this function)  [MISSED]
+  serialport.c:589  'LOCK_NB' undeclared (first use in this function)  [MISSED]
+  serialport.c:630  'IMAXBEL' undeclared (first use in this function)  [MISSED]
+  serialport.c:634  'ONLCR' undeclared (first use in this function); did you mean 'INLCR'?  [MISSED]
+  serialport.c:634  'OCRNL' undeclared (first use in this function); did you mean 'ICRNL'?  [MISSED]
+  serialport.c:634  'ONOCR' undeclared (first use in this function)  [MISSED]
+  serialport.c:634  'ONLRET' undeclared (first use in this function)  [MISSED]
+  serialport.c:717  implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declarat  [found by PS227]
+  serialport.c:942  implicit declaration of function 'write'; did you mean 'fwrite'? [-Werror=implicit-function-declarat  [found by PS227]
+  serialport.c:1152  implicit declaration of function 'read'; did you mean 'fread'? [-Werror=implicit-function-declaratio  [found by PS227]
+  serialport.c:1861  'CRTSCTS' undeclared (first use in this function)  [found by PS224]
+  serialport.c:2250  'IXANY' undeclared (first use in this function)  [MISSED]
+  timing.c:30  implicit declaration of function 'clock_gettime' [-Werror=implicit-function-declaration]  [found by PS227]
+  timing.c:30  'CLOCK_MONOTONIC' undeclared (first use in this function)  [MISSED]
+  timing.c:64  implicit declaration of function 'timeradd'; did you mean 'time_add'? [-Werror=implicit-function-dec  [found by PS227]
+  timing.c:74  implicit declaration of function 'timersub'; did you mean 'time_sub'? [-Werror=implicit-function-dec  [found by PS227]
+  timing.c:83  implicit declaration of function 'timercmp'; did you mean 'memcmp'? [-Werror=implicit-function-decla  [found by PS227]
+  timing.c:83  expected expression before '>' token  [MISSED]

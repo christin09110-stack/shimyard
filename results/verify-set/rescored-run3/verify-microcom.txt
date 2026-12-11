@@ -1,0 +1,17 @@
+portscout verify: microcom-2023.09.0   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 7 from autotools configured for QNX 8.0 (x86_64); qcc compiled 6, host gcc 6
+recall per root cause 33.3% (1 of 3 causes)  <- headline: project-wide causes counted once
+  per error 12.5% (1 of 8); line level only 12.5% (1 of 8: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 1 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 20.0% per rule+file (1 of 5 groups, strict matching, likely-optional findings excluded)
+  per finding 42.9% (3 of 7); likely-optional bucket: 0 of 0 confirmed
+findings: 17  confirmed 3  not confirmed 4  not compiled 2  runtime (not checkable by compiling) 5  not checkable 3
+  library: libsocket  (6 errors)  [MISSED]
+      telnet.c:580  undefined reference to 'getaddrinfo': on QNX 8.0 it is in libsocket.so, not libc
+      telnet.c:582  undefined reference to 'gai_strerror': on QNX 8.0 it is in libsocket.so, not libc
+      telnet.c:587  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc
+      ... 3 more of this cause
+  error: serial.c:B230400  (1 error)  [MISSED]
+      serial.c:105  'B230400' undeclared here (not in a function); did you mean 'B2400'?
+  error: serial.c:CRTSCTS  (1 error)  [found by PS224]
+      serial.c:185  'CRTSCTS' undeclared (first use in this function)

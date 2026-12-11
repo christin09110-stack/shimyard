@@ -1,0 +1,8 @@
+portscout verify: nanomsg fc3f684  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 98 from CMake configured for QNX 8.0 (x86_64); qcc compiled 98, host gcc 98
+recall per root cause n/a (0 of 0 causes)  <- headline: project-wide causes counted once
+  per error n/a (0 of 0); line level only n/a (0 of 0: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 0 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 0.0% per rule+file (0 of 1 groups, strict matching, likely-optional findings excluded)
+  per finding 0.0% (0 of 1); likely-optional bucket: 0 of 0 confirmed
+findings: 4  confirmed 0  not confirmed 1  not compiled 1  runtime (not checkable by compiling) 0  not checkable 2

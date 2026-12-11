@@ -1,0 +1,6 @@
+i2c-tools-4.4: causes 4/28 -> 4/7 (21 knock-on errors folded)
+iperf-3.17.1: causes 1/1 -> 1/1 (0 knock-on errors folded)
+libmnl-1.0.5: causes 1/2 -> 1/2 (0 knock-on errors folded)
+libnl-3.10.0: causes 26/90 -> 26/90 (0 knock-on errors folded)
+libubox: causes 3/5 -> 3/5 (0 knock-on errors folded)
+mbusd: causes 2/2 -> 2/2 (0 knock-on errors folded)

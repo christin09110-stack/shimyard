@@ -1,0 +1,20 @@
+run 1 (sourced env, 18:54:01) rc-line: 104 rules: 85 confirmed, 0 contradicted, 19 not checkable by headers/libraries (640 claims, 0 contradicted) -> <scratch>/run1.json
+run 2 (unset env, 18:54:28) rc-line: 104 rules: 85 confirmed, 0 contradicted, 19 not checkable by headers/libraries (640 claims, 0 contradicted) -> <scratch>/run2.json
+run 3 (sourced env, 18:54:49) rc-line: 104 rules: 85 confirmed, 0 contradicted, 19 not checkable by headers/libraries (640 claims, 0 contradicted) -> <scratch>/run3.json
+run 4 (unset env, 18:55:10) rc-line: 104 rules: 85 confirmed, 0 contradicted, 19 not checkable by headers/libraries (640 claims, 0 contradicted) -> <scratch>/run4.json
+run 5 (sourced env, 18:55:35) rc-line: 104 rules: 85 confirmed, 0 contradicted, 19 not checkable by headers/libraries (640 claims, 0 contradicted) -> <scratch>/run5.json
+run 1 {'confirmed': 85, 'contradicted': 0, 'not checkable': 19, 'claims': 640, 'contradicted_claims': 0, 'probe_retries': 0} f6e22cd15a76
+run 2 {'confirmed': 85, 'contradicted': 0, 'not checkable': 19, 'claims': 640, 'contradicted_claims': 0, 'probe_retries': 0} f6e22cd15a76
+run 3 {'confirmed': 85, 'contradicted': 0, 'not checkable': 19, 'claims': 640, 'contradicted_claims': 0, 'probe_retries': 0} f6e22cd15a76
+run 4 {'confirmed': 85, 'contradicted': 0, 'not checkable': 19, 'claims': 640, 'contradicted_claims': 0, 'probe_retries': 0} f6e22cd15a76
+run 5 {'confirmed': 85, 'contradicted': 0, 'not checkable': 19, 'claims': 640, 'contradicted_claims': 0, 'probe_retries': 0} f6e22cd15a76
+
+Fault injection (old probe, HEAD before this change): one silent qcc failure (rc!=0, empty
+output) on the <unistd.h> header probe, cached by lru_cache, gives 4 false "contradicted"
+claims (dup2, getcwd, faccessat, linkat), the same shape as an earlier flaky run
+(declared_in None for declared names). The new probe retries such a failure once and then
+stops with exit 3 and writes nothing (tests/test_probe_errors.py).
+
+Re-check at c6c1698, 2026-11-15 20:28 UTC (env sourced, host load ~3.5): 3 runs, rc 0 each, each
+"104 rules: 85 confirmed, 0 contradicted, 19 not checkable (640 claims, 0 contradicted)", probe_retries 0;
+the three JSON outputs are byte-identical (cmp).

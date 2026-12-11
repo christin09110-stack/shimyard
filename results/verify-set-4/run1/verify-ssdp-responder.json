@@ -1,0 +1,875 @@
+{
+ "tool": "portscout verify",
+ "project": "ssdp-responder-2.0",
+ "root": "~/src/qnx/_clones/verify-set-4/ssdp-responder-2.0",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set-4/ssdp-responder-2.0/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  " Optional features:",
+  "  test mode..........: no",
+  "  systemd............: no",
+  "",
+  "------------- Compiler version --------------",
+  "x86_64-pc-nto-qnx8.0.0-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0",
+  "Copyright (C) 2022 Free Software Foundation, Inc.",
+  "This is free software; see the source for copying conditions.  There is NO",
+  "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "---------------------------------------------",
+  "",
+  "Check the above options and compile with:",
+  " make",
+  "",
+  "configure: WARNING: using cross tools not prefixed with host triplet",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set-4/ssdp-responder-2.0/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "  device model.......: Generic",
+  "",
+  " Optional features:",
+  "  test mode..........: no",
+  "  systemd............: no",
+  "",
+  "------------- Compiler version --------------",
+  "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "Copyright (C) 2025 Free Software Foundation, Inc.",
+  "This is free software; see the source for copying conditions.  There is NO",
+  "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "---------------------------------------------",
+  "",
+  "Check the above options and compile with:",
+  " make",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "src/ssdp-scan.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 7
+  },
+  {
+   "source": "src/ssdp.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 3
+  },
+  {
+   "source": "src/uget.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "lib/pidfile.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 5
+  },
+  {
+   "source": "src/ssdpd.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 14
+  },
+  {
+   "source": "src/netlink.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/web.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 3
+  }
+ ],
+ "summary": {
+  "units": 7,
+  "qcc_ok": 1,
+  "host_ok": 7,
+  "findings": 3,
+  "confirmed": 2,
+  "not confirmed": 0,
+  "not compiled": 1,
+  "not checkable": 0,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 2,
+  "groups_judged": 2,
+  "precision": 1.0,
+  "judged": 2,
+  "confirmed_main": 2,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 3,
+  "causes_found": 2,
+  "cause_recall": 0.667,
+  "qnx_only_errors": 33,
+  "found": 32,
+  "missed": 1,
+  "recall": 0.97,
+  "line_found": 1,
+  "line_recall": 0.03,
+  "root_errors": 33,
+  "root_found": 32,
+  "root_recall": 0.97,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.97,
+   "confirmed": 2
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 10,
+   "findings_unconfigured": 3,
+   "findings_configured": 3,
+   "unconfigured_not_confirmed": 0,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "knock_on_folded": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 6,
+   "errors_cleared": 31
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "src/ssdp-scan.c",
+   "line": 57,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdp-scan.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdp-scan.c",
+   "line": 120,
+   "kind": "compile",
+   "symbol": "strcasestr",
+   "message": "implicit declaration of function 'strcasestr'; did you mean 'strcat'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdp-scan.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdp-scan.c",
+   "line": 299,
+   "kind": "compile",
+   "symbol": "getopt",
+   "message": "implicit declaration of function 'getopt' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdp-scan.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdp-scan.c",
+   "line": 305,
+   "kind": "compile",
+   "symbol": "optarg",
+   "message": "'optarg' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/ssdp-scan.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdp-scan.c",
+   "line": 319,
+   "kind": "compile",
+   "symbol": "isatty",
+   "message": "implicit declaration of function 'isatty' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdp-scan.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdp-scan.c",
+   "line": 327,
+   "kind": "compile",
+   "symbol": "alarm",
+   "message": "implicit declaration of function 'alarm' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdp-scan.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdp-scan.c",
+   "line": 330,
+   "kind": "compile",
+   "symbol": "optind",
+   "message": "'optind' undeclared (first use in this function); did you mean 'option'?",
+   "libs": [],
+   "unit": "src/ssdp-scan.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdp.c",
+   "line": 51,
+   "kind": "compile",
+   "symbol": "MIN",
+   "message": "implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdp.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS226": "line"
+   },
+   "cause": "error: src/ssdp.c:MIN",
+   "folded_into": "",
+   "found_by": [
+    "PS226"
+   ]
+  },
+  {
+   "path": "src/ssdp.c",
+   "line": 53,
+   "kind": "compile",
+   "symbol": "strncasecmp",
+   "message": "implicit declaration of function 'strncasecmp'; did you mean 'strncmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdp.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdp.c",
+   "line": 108,
+   "kind": "compile",
+   "symbol": "close",
+   "message": "implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdp.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/uget.c",
+   "line": 112,
+   "kind": "compile",
+   "symbol": "close",
+   "message": "implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/uget.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "lib/pidfile.c",
+   "line": 71,
+   "kind": "compile",
+   "symbol": "getpid",
+   "message": "implicit declaration of function 'getpid' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "lib/pidfile.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "lib/pidfile.c",
+   "line": 75,
+   "kind": "compile",
+   "symbol": "access",
+   "message": "implicit declaration of function 'access' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "lib/pidfile.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "lib/pidfile.c",
+   "line": 76,
+   "kind": "compile",
+   "symbol": "utimensat",
+   "message": "implicit declaration of function 'utimensat'; did you mean 'utimes'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "lib/pidfile.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "lib/pidfile.c",
+   "line": 86,
+   "kind": "compile",
+   "symbol": "asprintf",
+   "message": "implicit declaration of function 'asprintf'; did you mean 'vsprintf'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "lib/pidfile.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "lib/pidfile.c",
+   "line": 104,
+   "kind": "compile",
+   "symbol": "unlink",
+   "message": "implicit declaration of function 'unlink' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "lib/pidfile.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 163,
+   "kind": "compile",
+   "symbol": "gethostname",
+   "message": "implicit declaration of function 'gethostname'; did you mean 'gethostbyname'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 224,
+   "kind": "compile",
+   "symbol": "strcasestr",
+   "message": "implicit declaration of function 'strcasestr'; did you mean 'strcat'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 305,
+   "kind": "compile",
+   "symbol": "chdir",
+   "message": "implicit declaration of function 'chdir' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 308,
+   "kind": "compile",
+   "symbol": "getuid",
+   "message": "implicit declaration of function 'getuid' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 311,
+   "kind": "compile",
+   "symbol": "getpwnam",
+   "message": "implicit declaration of function 'getpwnam'; did you mean 'getpeername'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 321,
+   "kind": "compile",
+   "symbol": "setgid",
+   "message": "implicit declaration of function 'setgid'; did you mean 'setfib'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 323,
+   "kind": "compile",
+   "symbol": "setuid",
+   "message": "implicit declaration of function 'setuid'; did you mean 'setfib'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 365,
+   "kind": "compile",
+   "symbol": "strdup",
+   "message": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 469,
+   "kind": "compile",
+   "symbol": "_PATH_VARDB",
+   "message": "'_PATH_VARDB' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: src/ssdpd.c:_PATH_VARDB",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 600,
+   "kind": "compile",
+   "symbol": "getopt",
+   "message": "implicit declaration of function 'getopt' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 603,
+   "kind": "compile",
+   "symbol": "optarg",
+   "message": "'optarg' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 686,
+   "kind": "compile",
+   "symbol": "daemon",
+   "message": "implicit declaration of function 'daemon' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 706,
+   "kind": "compile",
+   "symbol": "optind",
+   "message": "'optind' undeclared (first use in this function); did you mean 'option'?",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/ssdpd.c",
+   "line": 723,
+   "kind": "compile",
+   "symbol": "alarm",
+   "message": "implicit declaration of function 'alarm' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/ssdpd.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/web.c",
+   "line": 119,
+   "kind": "compile",
+   "symbol": "write",
+   "message": "implicit declaration of function 'write'; did you mean 'fwrite'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/web.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/web.c",
+   "line": 186,
+   "kind": "compile",
+   "symbol": "gethostname",
+   "message": "implicit declaration of function 'gethostname'; did you mean 'gethostbyname'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/web.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  },
+  {
+   "path": "src/web.c",
+   "line": 227,
+   "kind": "compile",
+   "symbol": "close",
+   "message": "implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/web.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": true,
+   "credit": {
+    "PS227": "setting"
+   },
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)",
+   "folded_into": "",
+   "found_by": [
+    "PS227"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS227",
+   "severity": "warning",
+   "path": "src/Makefile.am",
+   "line": 2,
+   "column": 49,
+   "end_line": 2,
+   "snippet": "AM_CFLAGS        = -W -Wall -Wextra -Wno-unused -std=c11",
+   "message": "`-std=c11`: in strict ISO mode QNX's headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf's AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared.",
+   "symbol": "-std=c11",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For QNX add -D_QNX_SOURCE to the compile flags (or use the gnu99/gnu11 dialect: CMAKE_C_EXTENSIONS ON, -std=gnu11). -D_POSIX_C_SOURCE=200809L is not enough: with qcc -std=c99 it still leaves the BSD/XSI names undeclared (timeradd, IMAXBEL, IXANY, ONLRET, ONOCR, LOCK_EX, PATH_MAX), and -D_XOPEN_SOURCE=700 leaves timeradd, IMAXBEL, LOCK_EX and PATH_MAX.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "src/ssdp-scan.c",
+   "line": 110,
+   "column": 1,
+   "end_line": 110,
+   "snippet": "num = sendto(ifs->sd, buf, len, 0, (struct sockaddr *)&sin, sizeof(sin));",
+   "message": "Sources call `sendto`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "sendto",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS226",
+   "severity": "warning",
+   "path": "src/ssdp.c",
+   "line": 51,
+   "column": 15,
+   "end_line": 51,
+   "snippet": "size_t len = MIN(strlen(prioritynames[i].c_name), strlen(level));",
+   "message": "`MIN()` comes from glibc's <sys/param.h>; QNX 8.0's <sys/param.h> has no MIN or MAX, and the project does not define it.",
+   "symbol": "MIN",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Define it in a project header: #ifndef MAX / #define MAX(a, b) ((a) > (b) ? (a) : (b)) / #endif; `portscout shims` puts both in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]"
+  }
+ ]
+}

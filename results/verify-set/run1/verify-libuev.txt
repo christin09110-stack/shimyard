@@ -1,0 +1,50 @@
+portscout verify: libuev-2.4.1   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 18 from each file on its own (autotools configure failed for QNX and the host); qcc compiled 0, host gcc 17
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+precision 91.7% per rule+file (11 of 12 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 89.3% (25 of 28); likely-optional bucket: 0 of 0 confirmed
+recall 62.7% (32 of 51 QNX-only errors); root causes 10/12 = 83.3% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 68.6% and 25 confirmed findings (strict: 25)
+findings: 41  confirmed 25  not confirmed 3  not compiled 1  runtime (not checkable by compiling) 0  not checkable 12
+configured scan (qcc's own macros for 21 files): 41 -> 41 findings; not confirmed 3 -> 3
+  src/cron.c:27  sys/timerfd.h: No such file or directory  [found by PS104]
+      src/private.h:104  unknown type name 'time_t'  [MISSED]
+      src/uev.h:117  unknown type name 'time_t'  [MISSED]
+      src/cron.c:66  unknown type name 'time_t'  [MISSED]
+  src/event.c:26  sys/eventfd.h: No such file or directory  [found by PS103]
+      src/event.c:56  implicit declaration of function 'eventfd' [-Werror=implicit-function-declaration]  [found by PS103]
+      src/event.c:56  'EFD_NONBLOCK' undeclared (first use in this function); did you mean 'UEV_NONBLOCK'?  [found by PS103]
+      src/event.c:56  'EFD_CLOEXEC' undeclared (first use in this function)  [found by PS103]
+      src/event.c:72  unknown type name 'uint64_t'  [MISSED]
+  src/private.h:29  sys/epoll.h: No such file or directory  [found by PS101]
+      src/private.h:83  unknown type name 'uint32_t'  [MISSED]
+      src/uev.h:45  'EPOLLERR' undeclared (first use in this function)  [MISSED]
+  src/private.h:30  sys/signalfd.h: No such file or directory  [found by PS105]
+  src/signal.c:27  sys/signalfd.h: No such file or directory  [found by PS105]
+      src/signal.c:64  implicit declaration of function 'signalfd'; did you mean 'signal'? [-Werror=implicit-function-decla  [found by PS105]
+      src/signal.c:64  'SFD_NONBLOCK' undeclared (first use in this function); did you mean 'UEV_NONBLOCK'?  [found by PS105]
+      src/signal.c:64  'SFD_CLOEXEC' undeclared (first use in this function)  [found by PS105]
+  src/timer.c:26  sys/timerfd.h: No such file or directory  [found by PS104]
+      src/timer.c:40  invalid use of undefined type 'struct timespec'  [MISSED]
+      src/timer.c:86  implicit declaration of function 'timerfd_create' [-Werror=implicit-function-declaration]  [found by PS104]
+      src/timer.c:86  'CLOCK_MONOTONIC' undeclared (first use in this function)  [found by PS104]
+      src/timer.c:86  'TFD_NONBLOCK' undeclared (first use in this function); did you mean 'UEV_NONBLOCK'?  [found by PS104]
+      src/timer.c:86  'TFD_CLOEXEC' undeclared (first use in this function)  [found by PS104]
+      src/timer.c:143  storage size of 'time' isn't known  [MISSED]
+      src/timer.c:147  implicit declaration of function 'timerfd_settime' [-Werror=implicit-function-declaration]  [found by PS104]
+  src/uev.c:33  sys/epoll.h: No such file or directory  [found by PS101]
+      src/uev.c:46  implicit declaration of function 'epoll_create1' [-Werror=implicit-function-declaration]  [found by PS101]
+      src/uev.c:46  'EPOLL_CLOEXEC' undeclared (first use in this function); did you mean 'O_CLOEXEC'?  [found by PS101]
+      src/uev.c:106  'EPOLLRDHUP' undeclared (first use in this function)  [found by PS102]
+      src/uev.c:108  implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]  [found by PS101]
+      src/uev.c:108  'EPOLL_CTL_ADD' undeclared (first use in this function)  [found by PS101]
+      src/uev.c:149  'EPOLL_CTL_DEL' undeclared (first use in this function)  [found by PS101]
+      src/uev.c:176  'EPOLL_CTL_MOD' undeclared (first use in this function)  [found by PS101]
+      src/uev.c:324  array type has incomplete element type 'struct epoll_event'  [MISSED]
+      src/uev.c:351  implicit declaration of function 'epoll_wait' [-Werror=implicit-function-declaration]  [found by PS101]
+      src/uev.c:367  unknown type name 'uint32_t'  [MISSED]
+      src/uev.c:368  unknown type name 'uint64_t'  [MISSED]
+      src/uev.c:375  'EPOLLHUP' undeclared (first use in this function)  [MISSED]
+      src/uev.c:375  'EPOLLERR' undeclared (first use in this function)  [MISSED]
+      src/uev.h:47  'EPOLLOUT' undeclared (first use in this function)  [MISSED]
+  ... 11 more in the JSON/HTML report

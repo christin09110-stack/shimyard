@@ -1,0 +1,381 @@
+{
+ "tool": "portscout verify",
+ "project": "mbusd",
+ "root": "~/src/qnx/_clones/verify-set-3/mbusd",
+ "commit": "c91a1ed",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "CMake configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ cmake -S ~/src/qnx/_clones/verify-set-3/mbusd -B /tmp/portscout-verify-eoydgrkv/build-qnx -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_TOOLCHAIN_FILE=/tmp/portscout-verify-eoydgrkv/qnx-x86_64.toolchain.cmake",
+  "-- Looking for time - found",
+  "-- Looking for localtime",
+  "-- Looking for localtime - found",
+  "-- Passing HRDATE to compiler space",
+  "-- Looking for tty_get_name in util",
+  "-- Looking for tty_get_name in util - not found",
+  "-- Looking for uu_lock in util",
+  "-- Looking for uu_lock in util - not found",
+  "-- Install prefix      /usr/local",
+  "-- Install bindir:     /usr/local/bin",
+  "-- Install sysconfdir: /usr/local/etc",
+  "-- Install datadir:    /usr/local/share",
+  "-- Configuring done (0.5s)",
+  "-- Generating done (0.0s)",
+  "-- Build files have been written to: /tmp/portscout-verify-eoydgrkv/build-qnx",
+  "$ cmake -S ~/src/qnx/_clones/verify-set-3/mbusd -B /tmp/portscout-verify-eoydgrkv/build-host -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+  "-- Looking for time - found",
+  "-- Looking for localtime",
+  "-- Looking for localtime - found",
+  "-- Passing HRDATE to compiler space",
+  "-- Looking for tty_get_name in util",
+  "-- Looking for tty_get_name in util - not found",
+  "-- Looking for uu_lock in util",
+  "-- Looking for uu_lock in util - not found",
+  "-- Install prefix      /usr/local",
+  "-- Install bindir:     /usr/local/bin",
+  "-- Install sysconfdir: /usr/local/etc",
+  "-- Install datadir:    /usr/local/share",
+  "-- Configuring done (0.7s)",
+  "-- Generating done (0.0s)",
+  "-- Build files have been written to: /tmp/portscout-verify-eoydgrkv/build-host"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "src/main.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/tty.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/log.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/cfg.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/conn.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/queue.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/modbus.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/state.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sig.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sock.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/util.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "summary": {
+  "units": 11,
+  "qcc_ok": 10,
+  "host_ok": 11,
+  "findings": 4,
+  "confirmed": 2,
+  "not confirmed": 0,
+  "not compiled": 0,
+  "not checkable": 2,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 2,
+  "groups_judged": 2,
+  "precision": 1.0,
+  "judged": 2,
+  "confirmed_main": 2,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 2,
+  "causes_found": 2,
+  "cause_recall": 1.0,
+  "qnx_only_errors": 6,
+  "found": 6,
+  "missed": 0,
+  "recall": 1.0,
+  "line_found": 1,
+  "line_recall": 0.167,
+  "root_errors": 6,
+  "root_found": 6,
+  "root_recall": 1.0,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 1.0,
+   "confirmed": 2
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 22,
+   "findings_unconfigured": 10,
+   "findings_configured": 4,
+   "unconfigured_not_confirmed": 6,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 1,
+   "errors_cleared": 0
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "src/tty.c",
+   "line": 151,
+   "kind": "compile",
+   "symbol": "CRTSCTS",
+   "message": "'CRTSCTS' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/tty.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS224": "line"
+   },
+   "cause": "error: src/tty.c:CRTSCTS",
+   "found_by": [
+    "PS224"
+   ]
+  },
+  {
+   "path": "src/sock.c",
+   "line": 221,
+   "kind": "link-needs-lib",
+   "symbol": "accept",
+   "message": "undefined reference to 'accept': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/sock.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS604": "library"
+   },
+   "cause": "library: libsocket",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/sock.c",
+   "line": 184,
+   "kind": "link-needs-lib",
+   "symbol": "bind",
+   "message": "undefined reference to 'bind': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/sock.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS604": "library"
+   },
+   "cause": "library: libsocket",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/sock.c",
+   "line": 196,
+   "kind": "link-needs-lib",
+   "symbol": "listen",
+   "message": "undefined reference to 'listen': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/sock.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS604": "library"
+   },
+   "cause": "library: libsocket",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/sock.c",
+   "line": 155,
+   "kind": "link-needs-lib",
+   "symbol": "setsockopt",
+   "message": "undefined reference to 'setsockopt': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/sock.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS604": "library"
+   },
+   "cause": "library: libsocket",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/sock.c",
+   "line": 65,
+   "kind": "link-needs-lib",
+   "symbol": "socket",
+   "message": "undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/sock.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS604": "library"
+   },
+   "cause": "library: libsocket",
+   "found_by": [
+    "PS604"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/conn.c",
+   "line": 80,
+   "column": 5,
+   "end_line": 80,
+   "snippet": "usleep(delay);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "src/conn.c",
+   "line": 145,
+   "column": 1,
+   "end_line": 145,
+   "snippet": "inet_ntop(rmt_addr.ss_family, sock_addr((struct sockaddr *)&rmt_addr),",
+   "message": "Sources call `inet_ntop`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "inet_ntop",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "confirmed",
+   "compiler": "undefined reference to 'accept': on QNX 8.0 it is in libsocket.so, not libc"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "src/tty.c",
+   "line": 151,
+   "column": 61,
+   "end_line": 151,
+   "snippet": "mod->tios.c_cflag &= ~(CSIZE | CSTOPB | PARENB | PARODD | CRTSCTS);",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/tty.h",
+   "line": 57,
+   "column": 1,
+   "end_line": 61,
+   "snippet": "#elif defined (__linux__)",
+   "message": "This #if enables code for __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__linux__",
+   "guard": [
+    "!defined(_TTY_H)",
+    "!(defined (__CYGWIN__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  }
+ ]
+}

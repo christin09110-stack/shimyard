@@ -1,0 +1,24 @@
+	12.2.0,gcc_ntox86_64	(default)
+make: Entering directory '$SHIMYARD_VM-edge/repro/WebServer/WebServer'
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o Channel.o Channel.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o Epoll.o Epoll.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o EventLoop.o EventLoop.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o EventLoopThread.o EventLoopThread.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o EventLoopThreadPool.o EventLoopThreadPool.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o HttpData.o HttpData.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o Server.o Server.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o ThreadPool.o ThreadPool.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o Timer.o Timer.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o Util.o Util.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o base/AsyncLogging.o base/AsyncLogging.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o base/CountDownLatch.o base/CountDownLatch.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o base/FileUtil.o base/FileUtil.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o base/LogFile.o base/LogFile.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o base/Logging.o base/Logging.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o base/LogStream.o base/LogStream.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o base/Thread.o base/Thread.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h   -c -o Main.o Main.cpp
+q++ -Vgcc_ntox86_64_cxx -std=c++11 -O2 -D_PTHREADS -D_QNX_SOURCE -I$SHIMYARD_VM-edge/repro/gen/qnx_include -include $SHIMYARD_VM-edge/repro/gen/qnx_compat.h -o WebServer Channel.o Epoll.o EventLoop.o EventLoopThread.o EventLoopThreadPool.o HttpData.o Server.o ThreadPool.o Timer.o Util.o base/AsyncLogging.o base/CountDownLatch.o base/FileUtil.o base/LogFile.o base/Logging.o base/LogStream.o base/Thread.o Main.o  $SHIMYARD_VM-edge/repro/gen/qnx_epoll.o $SHIMYARD_VM-edge/repro/gen/qnx_eventfd.o -lsocket -Wl,--wrap=read,--wrap=write,--wrap=close
+make: Leaving directory '$SHIMYARD_VM-edge/repro/WebServer/WebServer'
+WebServer/WebServer/WebServer: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=70a5e3ccbe0775649f30bc0034865759, with debug_info, not stripped
+webbench-qnx:                  ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=115f559d5a04988d28428bde57234dec, with debug_info, not stripped

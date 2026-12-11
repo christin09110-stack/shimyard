@@ -1,0 +1,20 @@
+# aarch64le cross build of mavlink-router (same clone 5e38c7a + manual.patch as port-demo-3, generated epoll/timerfd shims), 2026-11-15
+# build tree: $SHIMYARD_VM-a64/build (not in repo). Cross file: qnx-port-gen-a64.cross (port-demo-3's with ntoaarch64- tools; meson needs absolute paths, ~ written here for readability)
+$ qcc -Vgcc_ntoaarch64le -O2 -c qnx_epoll.c / qnx_timerfd.c
+$ meson setup ba mavlink-router --cross-file qnx-port-gen-a64.cross -Dsystemdsystemunitdir=no && ninja -C ba src/mavlink-routerd
+user	0m24.390s
+sys	0m2.051s
+ba/src/mavlink-routerd: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=f582f0494c94ef173e6087cc5cd83b3d, with debug_info, not stripped
+mavtest:                ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=08152c574b5d87c1cd789131fe7fba0a, with debug_info, not stripped
+epoll_test:             ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=9d6289f4c1b706a581328598502b4a4d, with debug_info, not stripped
+e7a7316c4c2daa10997346d603a64f64b383802226a550610d9ecad69d7289f0  ba/src/mavlink-routerd
+09ab0e19826547bcf2ed144328c6ffae6626a9f993b2f8bd7295364ca8b3db6d  mavtest
+7073260c2be690159909cd42331c0850fab237b510b416829b5d3597de666f35  epoll_test
+$ ntoaarch64-nm ba/src/mavlink-routerd | grep -w -e epoll_pwait -e timerfd_create
+0000000000028ea0 T epoll_pwait
+00000000000285c0 T timerfd_create
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsocket.so.4]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+# NOT RUN: no aarch64 QNX target could be booted (see 1-mkqnximage-aarch64le.log).

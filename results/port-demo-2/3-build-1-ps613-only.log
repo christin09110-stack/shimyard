@@ -1,0 +1,493 @@
+# only change: PS613 (meson.build:27)
+$ meson setup b1 --cross-file qnx-x86_64.cross
+The Meson build system
+Version: 1.10.1
+Source dir: ~/src/qnx/_clones/port-demo-2/mavlink-router
+Build dir: ~/src/qnx/_clones/port-demo-2/b1
+Build type: cross build
+Project name: mavlink-router
+Project version: 3
+C compiler for the host machine: ~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-gcc (gcc 12.2.0 "ntox86_64-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0")
+C linker for the host machine: ~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-gcc ld.bfd 2.43.0
+C++ compiler for the host machine: ~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ (gcc 12.2.0 "ntox86_64-g++ (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0")
+C++ linker for the host machine: ~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ ld.bfd 2.43.0
+C compiler for the build machine: /usr/bin/ccache cc (gcc 15.2.0 "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+C linker for the build machine: cc ld.bfd 2.46
+C++ compiler for the build machine: /usr/bin/ccache c++ (gcc 15.2.0 "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0")
+C++ linker for the build machine: c++ ld.bfd 2.46
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Target machine cpu family: x86_64
+Target machine cpu: x86_64
+Library m found: YES
+Library rt found: NO
+Run-time dependency threads found: YES
+Found pkg-config: NO
+Run-time dependency GTest found: YES (building self)
+Compiler for C supports arguments -Wno-inline: YES 
+Compiler for C supports arguments -Wundef: YES 
+Compiler for C supports arguments -Wformat=2: YES 
+Compiler for C supports arguments -Wlogical-op: YES 
+Compiler for C supports arguments -Wsign-compare: YES 
+Compiler for C supports arguments -Wformat-security: YES 
+Compiler for C supports arguments -Wmissing-include-dirs: YES 
+Compiler for C supports arguments -Wformat-nonliteral: YES 
+Compiler for C supports arguments -Wold-style-definition: YES 
+Compiler for C supports arguments -Wpointer-arith: YES 
+Compiler for C supports arguments -Winit-self: YES 
+Compiler for C supports arguments -Wdeclaration-after-statement: YES 
+Compiler for C supports arguments -Wfloat-equal: YES 
+Compiler for C supports arguments -Wmissing-prototypes: YES 
+Compiler for C supports arguments -Wstrict-prototypes: YES 
+Compiler for C supports arguments -Wredundant-decls: YES 
+Compiler for C supports arguments -Wmissing-declarations: YES 
+Compiler for C supports arguments -Wmissing-noreturn: YES 
+Compiler for C supports arguments -Wshadow: YES 
+Compiler for C supports arguments -Wendif-labels: YES 
+Compiler for C supports arguments -Wstrict-aliasing=3: YES 
+Compiler for C supports arguments -Wwrite-strings: YES 
+Compiler for C supports arguments -Wno-long-long: YES 
+Compiler for C supports arguments -Wno-overlength-strings: YES 
+Compiler for C supports arguments -Wno-unused-parameter: YES 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C supports arguments -Wno-unused-result: YES 
+Compiler for C supports arguments -Wnested-externs: YES 
+Compiler for C supports arguments -Wchar-subscripts: YES 
+Compiler for C supports arguments -Wtype-limits: YES 
+Compiler for C supports arguments -Wuninitialized: YES 
+Compiler for C supports arguments -Waddress-of-packed-member: YES 
+Compiler for C supports arguments -Wno-inline: YES (cached)
+Compiler for C supports arguments -Wundef: YES (cached)
+Compiler for C supports arguments -Wformat=2: YES (cached)
+Compiler for C supports arguments -Wlogical-op: YES (cached)
+Compiler for C supports arguments -Wsign-compare: YES (cached)
+Compiler for C supports arguments -Wformat-security: YES (cached)
+Compiler for C supports arguments -Wmissing-include-dirs: YES (cached)
+Compiler for C supports arguments -Wformat-nonliteral: YES (cached)
+Compiler for C supports arguments -Wpointer-arith: YES (cached)
+Compiler for C supports arguments -Winit-self: YES (cached)
+Compiler for C supports arguments -Wfloat-equal: YES (cached)
+Compiler for C supports arguments -Wredundant-decls: YES (cached)
+Compiler for C supports arguments -Wmissing-declarations: YES (cached)
+Compiler for C supports arguments -Wmissing-noreturn: YES (cached)
+Compiler for C supports arguments -Wshadow: YES (cached)
+Compiler for C supports arguments -Wendif-labels: YES (cached)
+Compiler for C supports arguments -Wstrict-aliasing=3: YES (cached)
+Compiler for C supports arguments -Wwrite-strings: YES (cached)
+Compiler for C supports arguments -Wno-long-long: YES (cached)
+Compiler for C supports arguments -Wno-overlength-strings: YES (cached)
+Compiler for C supports arguments -Wno-unused-parameter: YES (cached)
+Compiler for C supports arguments -Wno-missing-field-initializers: YES (cached)
+Compiler for C supports arguments -Wno-unused-result: YES (cached)
+Compiler for C supports arguments -Wchar-subscripts: YES (cached)
+Compiler for C supports arguments -Wtype-limits: YES (cached)
+Compiler for C supports arguments -Wuninitialized: YES (cached)
+Compiler for C++ supports arguments -Waddress-of-packed-member: YES 
+Header "aio.h" has symbol "aio_init" : NO 
+Configuring config.h using configuration
+Configuring mavlink-router.service using configuration
+Program run-clang-tidy found: NO
+Build targets in project: 8
+
+mavlink-router 3
+
+  User defined options
+    Cross files         : qnx-x86_64.cross
+    systemdsystemunitdir: no
+
+Found ninja-1.13.2 at /usr/bin/ninja
+Generating targets:   0%|          | 0/8 eta ?                                              Writing build.ninja:   0%|          | 0/81 eta ?                                                $ ninja -C b1 -j4 -k 0
+ninja: Entering directory `b1'
+[1/53] Compiling C++ object src/common/libcommon-private.a.p/util.cpp.o
+FAILED: [code=1] src/common/libcommon-private.a.p/util.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/common/libcommon-private.a.p -Isrc/common -I../mavlink-router/src/common -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -fPIC -MD -MQ src/common/libcommon-private.a.p/util.cpp.o -MF src/common/libcommon-private.a.p/util.cpp.o.d -o src/common/libcommon-private.a.p/util.cpp.o -c ../mavlink-router/src/common/util.cpp
+In file included from ../mavlink-router/src/common/util.cpp:18:
+../mavlink-router/src/common/util.h:69:14: fatal error: asm/ioctls.h: No such file or directory
+   69 | #    include <asm/ioctls.h>
+      |              ^~~~~~~~~~~~~~
+compilation terminated.
+[2/53] Compiling C++ object src/common/libcommon-private.a.p/log.cpp.o
+[3/53] Compiling C++ object src/common/libcommon-private.a.p/conf_file.cpp.o
+FAILED: [code=1] src/common/libcommon-private.a.p/conf_file.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/common/libcommon-private.a.p -Isrc/common -I../mavlink-router/src/common -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -fPIC -MD -MQ src/common/libcommon-private.a.p/conf_file.cpp.o -MF src/common/libcommon-private.a.p/conf_file.cpp.o.d -o src/common/libcommon-private.a.p/conf_file.cpp.o -c ../mavlink-router/src/common/conf_file.cpp
+In file included from ../mavlink-router/src/common/conf_file.cpp:33:
+../mavlink-router/src/common/util.h:69:14: fatal error: asm/ioctls.h: No such file or directory
+   69 | #    include <asm/ioctls.h>
+      |              ^~~~~~~~~~~~~~
+compilation terminated.
+[4/53] Generating git_version.h with a custom command
+[5/53] Compiling C++ object src/common/libcommon-private.a.p/xtermios.cpp.o
+FAILED: [code=1] src/common/libcommon-private.a.p/xtermios.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/common/libcommon-private.a.p -Isrc/common -I../mavlink-router/src/common -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -fPIC -MD -MQ src/common/libcommon-private.a.p/xtermios.cpp.o -MF src/common/libcommon-private.a.p/xtermios.cpp.o.d -o src/common/libcommon-private.a.p/xtermios.cpp.o -c ../mavlink-router/src/common/xtermios.cpp
+../mavlink-router/src/common/xtermios.cpp: In function 'int reset_uart(int)':
+../mavlink-router/src/common/xtermios.cpp:32:38: error: static assertion failed: Unknown termios struct with different size
+   32 |     static_assert(sizeof(default_cc) == sizeof(tc.c_cc),
+      |                   ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+../mavlink-router/src/common/xtermios.cpp:32:38: note: the comparison reduces to '(32 == 40)'
+../mavlink-router/src/common/xtermios.cpp:49:56: error: 'ECHOPRT' was not declared in this scope
+   49 |     tc.c_lflag &= ~(ECHONL | NOFLSH | XCASE | TOSTOP | ECHOPRT);
+      |                                                        ^~~~~~~
+[6/53] Compiling C++ object src/mavlink-routerd.p/autolog.cpp.o
+FAILED: [code=1] src/mavlink-routerd.p/autolog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mavlink-routerd.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -MD -MQ src/mavlink-routerd.p/autolog.cpp.o -MF src/mavlink-routerd.p/autolog.cpp.o.d -o src/mavlink-routerd.p/autolog.cpp.o -c ../mavlink-router/src/autolog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/autolog.h:22,
+                 from ../mavlink-router/src/autolog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[7/53] Compiling C++ object src/mavlink-routerd.p/binlog.cpp.o
+FAILED: [code=1] src/mavlink-routerd.p/binlog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mavlink-routerd.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -MD -MQ src/mavlink-routerd.p/binlog.cpp.o -MF src/mavlink-routerd.p/binlog.cpp.o.d -o src/mavlink-routerd.p/binlog.cpp.o -c ../mavlink-router/src/binlog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/binlog.h:20,
+                 from ../mavlink-router/src/binlog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[8/53] Compiling C++ object src/mavlink-routerd.p/endpoint.cpp.o
+FAILED: [code=1] src/mavlink-routerd.p/endpoint.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mavlink-routerd.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -MD -MQ src/mavlink-routerd.p/endpoint.cpp.o -MF src/mavlink-routerd.p/endpoint.cpp.o.d -o src/mavlink-routerd.p/endpoint.cpp.o -c ../mavlink-router/src/endpoint.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/endpoint.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[9/53] Compiling C++ object src/mavlink-routerd.p/git_version.cpp.o
+[10/53] Compiling C++ object src/mavlink-routerd.p/logendpoint.cpp.o
+FAILED: [code=1] src/mavlink-routerd.p/logendpoint.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mavlink-routerd.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -MD -MQ src/mavlink-routerd.p/logendpoint.cpp.o -MF src/mavlink-routerd.p/logendpoint.cpp.o.d -o src/mavlink-routerd.p/logendpoint.cpp.o -c ../mavlink-router/src/logendpoint.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/logendpoint.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[11/53] Compiling C++ object examples/arm-authorizer.p/arm-authorizer.cpp.o
+[12/53] Compiling C++ object examples/heartbeat-print.p/heartbeat-print.cpp.o
+FAILED: [code=1] examples/heartbeat-print.p/heartbeat-print.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Iexamples/heartbeat-print.p -Iexamples -I../mavlink-router/examples -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -Isrc -I../mavlink-router/src -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -MD -MQ examples/heartbeat-print.p/heartbeat-print.cpp.o -MF examples/heartbeat-print.p/heartbeat-print.cpp.o.d -o examples/heartbeat-print.p/heartbeat-print.cpp.o -c ../mavlink-router/examples/heartbeat-print.cpp
+../mavlink-router/examples/heartbeat-print.cpp: In function 'int main(int, char**)':
+../mavlink-router/examples/heartbeat-print.cpp:82:21: error: 'strchrnul' was not declared in this scope; did you mean 'strchr'?
+   82 |     char *portstr = strchrnul(ip, ':');
+      |                     ^~~~~~~~~
+      |                     strchr
+../mavlink-router/examples/heartbeat-print.cpp:89:5: error: 'bzero' was not declared in this scope
+   89 |     bzero(&sockaddr, addrlen);
+      |     ^~~~~
+[13/53] Compiling C++ object src/mavlink-routerd.p/pollable.cpp.o
+[14/53] Compiling C++ object src/mavlink-routerd.p/main.cpp.o
+FAILED: [code=1] src/mavlink-routerd.p/main.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mavlink-routerd.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -MD -MQ src/mavlink-routerd.p/main.cpp.o -MF src/mavlink-routerd.p/main.cpp.o.d -o src/mavlink-routerd.p/main.cpp.o -c ../mavlink-router/src/main.cpp
+In file included from ../mavlink-router/src/main.cpp:32:
+../mavlink-router/src/common/util.h:69:14: fatal error: asm/ioctls.h: No such file or directory
+   69 | #    include <asm/ioctls.h>
+      |              ^~~~~~~~~~~~~~
+compilation terminated.
+[15/53] Compiling C++ object src/mavlink-routerd.p/mainloop.cpp.o
+FAILED: [code=1] src/mavlink-routerd.p/mainloop.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mavlink-routerd.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -MD -MQ src/mavlink-routerd.p/mainloop.cpp.o -MF src/mavlink-routerd.p/mainloop.cpp.o.d -o src/mavlink-routerd.p/mainloop.cpp.o -c ../mavlink-router/src/mainloop.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/binlog.h:20,
+                 from ../mavlink-router/src/mainloop.h:26,
+                 from ../mavlink-router/src/mainloop.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[16/53] Compiling C++ object src/mavlink-routerd.p/ulog.cpp.o
+FAILED: [code=1] src/mavlink-routerd.p/ulog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mavlink-routerd.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -MD -MQ src/mavlink-routerd.p/ulog.cpp.o -MF src/mavlink-routerd.p/ulog.cpp.o.d -o src/mavlink-routerd.p/ulog.cpp.o -c ../mavlink-router/src/ulog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/ulog.h:20,
+                 from ../mavlink-router/src/ulog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[17/53] Compiling C++ object src/mavlink-routerd.p/tlog.cpp.o
+FAILED: [code=1] src/mavlink-routerd.p/tlog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mavlink-routerd.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -MD -MQ src/mavlink-routerd.p/tlog.cpp.o -MF src/mavlink-routerd.p/tlog.cpp.o.d -o src/mavlink-routerd.p/tlog.cpp.o -c ../mavlink-router/src/tlog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/tlog.h:20,
+                 from ../mavlink-router/src/tlog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[18/53] Compiling C++ object src/mainloop_test.p/binlog.cpp.o
+FAILED: [code=1] src/mainloop_test.p/binlog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/binlog.cpp.o -MF src/mainloop_test.p/binlog.cpp.o.d -o src/mainloop_test.p/binlog.cpp.o -c ../mavlink-router/src/binlog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/binlog.h:20,
+                 from ../mavlink-router/src/binlog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[19/53] Compiling C++ object src/mavlink-routerd.p/dedup.cpp.o
+[20/53] Compiling C++ object src/mainloop_test.p/autolog.cpp.o
+FAILED: [code=1] src/mainloop_test.p/autolog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/autolog.cpp.o -MF src/mainloop_test.p/autolog.cpp.o.d -o src/mainloop_test.p/autolog.cpp.o -c ../mavlink-router/src/autolog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/autolog.h:22,
+                 from ../mavlink-router/src/autolog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[21/53] Compiling C++ object src/mainloop_test.p/endpoint.cpp.o
+FAILED: [code=1] src/mainloop_test.p/endpoint.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/endpoint.cpp.o -MF src/mainloop_test.p/endpoint.cpp.o.d -o src/mainloop_test.p/endpoint.cpp.o -c ../mavlink-router/src/endpoint.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/endpoint.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[22/53] Compiling C++ object src/mainloop_test.p/logendpoint.cpp.o
+FAILED: [code=1] src/mainloop_test.p/logendpoint.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/logendpoint.cpp.o -MF src/mainloop_test.p/logendpoint.cpp.o.d -o src/mainloop_test.p/logendpoint.cpp.o -c ../mavlink-router/src/logendpoint.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/logendpoint.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[23/53] Compiling C++ object src/mavlink-routerd.p/timeout.cpp.o
+[24/53] Compiling C++ object src/mainloop_test.p/pollable.cpp.o
+[25/53] Compiling C++ object src/mainloop_test.p/mainloop_test.cpp.o
+FAILED: [code=1] src/mainloop_test.p/mainloop_test.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/mainloop_test.cpp.o -MF src/mainloop_test.p/mainloop_test.cpp.o.d -o src/mainloop_test.p/mainloop_test.cpp.o -c ../mavlink-router/src/mainloop_test.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/binlog.h:20,
+                 from ../mavlink-router/src/mainloop.h:26,
+                 from ../mavlink-router/src/mainloop_test.cpp:1:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[26/53] Compiling C++ object src/mainloop_test.p/mainloop.cpp.o
+FAILED: [code=1] src/mainloop_test.p/mainloop.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/mainloop.cpp.o -MF src/mainloop_test.p/mainloop.cpp.o.d -o src/mainloop_test.p/mainloop.cpp.o -c ../mavlink-router/src/mainloop.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/binlog.h:20,
+                 from ../mavlink-router/src/mainloop.h:26,
+                 from ../mavlink-router/src/mainloop.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[27/53] Compiling C++ object src/mainloop_test.p/ulog.cpp.o
+FAILED: [code=1] src/mainloop_test.p/ulog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/ulog.cpp.o -MF src/mainloop_test.p/ulog.cpp.o.d -o src/mainloop_test.p/ulog.cpp.o -c ../mavlink-router/src/ulog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/ulog.h:20,
+                 from ../mavlink-router/src/ulog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[28/53] Compiling C++ object src/mainloop_test.p/tlog.cpp.o
+FAILED: [code=1] src/mainloop_test.p/tlog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/tlog.cpp.o -MF src/mainloop_test.p/tlog.cpp.o.d -o src/mainloop_test.p/tlog.cpp.o -c ../mavlink-router/src/tlog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/tlog.h:20,
+                 from ../mavlink-router/src/tlog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[29/53] Compiling C++ object src/mainloop_test.p/timeout.cpp.o
+[30/53] Compiling C++ object src/endpoints_test.p/autolog.cpp.o
+FAILED: [code=1] src/endpoints_test.p/autolog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/autolog.cpp.o -MF src/endpoints_test.p/autolog.cpp.o.d -o src/endpoints_test.p/autolog.cpp.o -c ../mavlink-router/src/autolog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/autolog.h:22,
+                 from ../mavlink-router/src/autolog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[31/53] Compiling C++ object src/endpoints_test.p/binlog.cpp.o
+FAILED: [code=1] src/endpoints_test.p/binlog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/binlog.cpp.o -MF src/endpoints_test.p/binlog.cpp.o.d -o src/endpoints_test.p/binlog.cpp.o -c ../mavlink-router/src/binlog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/binlog.h:20,
+                 from ../mavlink-router/src/binlog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[32/53] Compiling C++ object src/mainloop_test.p/dedup.cpp.o
+[33/53] Compiling C++ object src/endpoints_test.p/endpoint.cpp.o
+FAILED: [code=1] src/endpoints_test.p/endpoint.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/endpoint.cpp.o -MF src/endpoints_test.p/endpoint.cpp.o.d -o src/endpoints_test.p/endpoint.cpp.o -c ../mavlink-router/src/endpoint.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/endpoint.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[34/53] Compiling C++ object src/mainloop_test.p/_usr_src_gtest_src_gtest_main.cc.o
+FAILED: [code=1] src/mainloop_test.p/_usr_src_gtest_src_gtest_main.cc.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/_usr_src_gtest_src_gtest_main.cc.o -MF src/mainloop_test.p/_usr_src_gtest_src_gtest_main.cc.o.d -o src/mainloop_test.p/_usr_src_gtest_src_gtest_main.cc.o -c /usr/src/gtest/src/gtest_main.cc
+In file included from /usr/src/gtest/include/gtest/gtest-message.h:57,
+                 from /usr/src/gtest/include/gtest/gtest-assertion-result.h:46,
+                 from /usr/src/gtest/include/gtest/gtest.h:63,
+                 from /usr/src/gtest/src/gtest_main.cc:32:
+/usr/src/gtest/include/gtest/internal/gtest-port.h:273:2: error: #error C++ versions less than C++17 are not supported.
+  273 | #error C++ versions less than C++17 are not supported.
+      |  ^~~~~
+In file included from /usr/src/gtest/include/gtest/gtest.h:67:
+/usr/src/gtest/include/gtest/gtest-param-test.h:483:56: error: missing template arguments before '(' token
+  483 |           typename StdFunction = decltype(std::function(std::declval<Func>()))>
+      |                                                        ^
+/usr/src/gtest/include/gtest/gtest-param-test.h:493:56: error: missing template arguments before '(' token
+  493 |           typename StdFunction = decltype(std::function(std::declval<Func>()))>
+      |                                                        ^
+[35/53] Compiling C++ object src/endpoints_test.p/endpoints_test.cpp.o
+FAILED: [code=1] src/endpoints_test.p/endpoints_test.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/endpoints_test.cpp.o -MF src/endpoints_test.p/endpoints_test.cpp.o.d -o src/endpoints_test.p/endpoints_test.cpp.o -c ../mavlink-router/src/endpoints_test.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/autolog.h:22,
+                 from ../mavlink-router/src/endpoints_test.cpp:19:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[36/53] Compiling C++ object src/endpoints_test.p/logendpoint.cpp.o
+FAILED: [code=1] src/endpoints_test.p/logendpoint.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/logendpoint.cpp.o -MF src/endpoints_test.p/logendpoint.cpp.o.d -o src/endpoints_test.p/logendpoint.cpp.o -c ../mavlink-router/src/logendpoint.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/logendpoint.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[37/53] Compiling C++ object src/endpoints_test.p/pollable.cpp.o
+[38/53] Compiling C++ object src/endpoints_test.p/mainloop.cpp.o
+FAILED: [code=1] src/endpoints_test.p/mainloop.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/mainloop.cpp.o -MF src/endpoints_test.p/mainloop.cpp.o.d -o src/endpoints_test.p/mainloop.cpp.o -c ../mavlink-router/src/mainloop.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/binlog.h:20,
+                 from ../mavlink-router/src/mainloop.h:26,
+                 from ../mavlink-router/src/mainloop.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[39/53] Compiling C++ object src/endpoints_test.p/ulog.cpp.o
+FAILED: [code=1] src/endpoints_test.p/ulog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/ulog.cpp.o -MF src/endpoints_test.p/ulog.cpp.o.d -o src/endpoints_test.p/ulog.cpp.o -c ../mavlink-router/src/ulog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/ulog.h:20,
+                 from ../mavlink-router/src/ulog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[40/53] Compiling C++ object src/endpoints_test.p/tlog.cpp.o
+FAILED: [code=1] src/endpoints_test.p/tlog.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/tlog.cpp.o -MF src/endpoints_test.p/tlog.cpp.o.d -o src/endpoints_test.p/tlog.cpp.o -c ../mavlink-router/src/tlog.cpp
+In file included from ../mavlink-router/src/endpoint.h:28,
+                 from ../mavlink-router/src/logendpoint.h:27,
+                 from ../mavlink-router/src/tlog.h:20,
+                 from ../mavlink-router/src/tlog.cpp:18:
+../mavlink-router/src/comm.h:21:10: fatal error: asm/termbits.h: No such file or directory
+   21 | #include <asm/termbits.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.
+[41/53] Compiling C++ object src/endpoints_test.p/dedup.cpp.o
+[42/53] Compiling C++ object src/endpoints_test.p/timeout.cpp.o
+[43/53] Compiling C++ object examples/px4-offboard-mode.p/px4-offboard-mode.cpp.o
+FAILED: [code=1] examples/px4-offboard-mode.p/px4-offboard-mode.cpp.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Iexamples/px4-offboard-mode.p -Iexamples -I../mavlink-router/examples -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -Isrc -I../mavlink-router/src -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -MD -MQ examples/px4-offboard-mode.p/px4-offboard-mode.cpp.o -MF examples/px4-offboard-mode.p/px4-offboard-mode.cpp.o.d -o examples/px4-offboard-mode.p/px4-offboard-mode.cpp.o -c ../mavlink-router/examples/px4-offboard-mode.cpp
+../mavlink-router/examples/px4-offboard-mode.cpp:47:10: fatal error: sys/timerfd.h: No such file or directory
+   47 | #include <sys/timerfd.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+[44/53] Linking target examples/arm-authorizer
+FAILED: [code=1] examples/arm-authorizer 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++  -o examples/arm-authorizer examples/arm-authorizer.p/arm-authorizer.cpp.o -Wl,--as-needed -Wl,--no-undefined -lgcc_s
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: examples/arm-authorizer.p/arm-authorizer.cpp.o: in function `msg_send(__mavlink_message*) [clone .isra.0]':
+~/src/qnx/_clones/port-demo-2/b1/../mavlink-router/examples/arm-authorizer.cpp:84:(.text+0x461): undefined reference to `sendto'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: examples/arm-authorizer.p/arm-authorizer.cpp.o: in function `loop()':
+~/src/qnx/_clones/port-demo-2/b1/../mavlink-router/examples/arm-authorizer.cpp:287:(.text+0x160a): undefined reference to `recvfrom'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: examples/arm-authorizer.p/arm-authorizer.cpp.o: in function `main':
+~/src/qnx/_clones/port-demo-2/b1/../mavlink-router/examples/arm-authorizer.cpp:353:(.text.startup+0x2b): undefined reference to `socket'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: ~/src/qnx/_clones/port-demo-2/b1/../mavlink-router/examples/arm-authorizer.cpp:361:(.text.startup+0x58): undefined reference to `__inet_addr'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: ~/src/qnx/_clones/port-demo-2/b1/../mavlink-router/examples/arm-authorizer.cpp:364:(.text.startup+0x81): undefined reference to `connect'
+collect2: error: ld returned 1 exit status
+[45/53] Compiling C++ object src/mainloop_test.p/_usr_src_gtest_src_gtest-all.cc.o
+FAILED: [code=1] src/mainloop_test.p/_usr_src_gtest_src_gtest-all.cc.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/mainloop_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/mainloop_test.p/_usr_src_gtest_src_gtest-all.cc.o -MF src/mainloop_test.p/_usr_src_gtest_src_gtest-all.cc.o.d -o src/mainloop_test.p/_usr_src_gtest_src_gtest-all.cc.o -c /usr/src/gtest/src/gtest-all.cc
+In file included from /usr/src/gtest/include/gtest/gtest-message.h:57,
+                 from /usr/src/gtest/include/gtest/gtest-assertion-result.h:46,
+                 from /usr/src/gtest/include/gtest/gtest.h:63,
+                 from /usr/src/gtest/src/gtest-all.cc:38:
+/usr/src/gtest/include/gtest/internal/gtest-port.h:273:2: error: #error C++ versions less than C++17 are not supported.
+  273 | #error C++ versions less than C++17 are not supported.
+      |  ^~~~~
+In file included from /usr/src/gtest/include/gtest/gtest.h:67:
+/usr/src/gtest/include/gtest/gtest-param-test.h:483:56: error: missing template arguments before '(' token
+  483 |           typename StdFunction = decltype(std::function(std::declval<Func>()))>
+      |                                                        ^
+/usr/src/gtest/include/gtest/gtest-param-test.h:493:56: error: missing template arguments before '(' token
+  493 |           typename StdFunction = decltype(std::function(std::declval<Func>()))>
+      |                                                        ^
+[46/53] Compiling C++ object src/endpoints_test.p/_usr_src_gtest_src_gtest_main.cc.o
+FAILED: [code=1] src/endpoints_test.p/_usr_src_gtest_src_gtest_main.cc.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/_usr_src_gtest_src_gtest_main.cc.o -MF src/endpoints_test.p/_usr_src_gtest_src_gtest_main.cc.o.d -o src/endpoints_test.p/_usr_src_gtest_src_gtest_main.cc.o -c /usr/src/gtest/src/gtest_main.cc
+In file included from /usr/src/gtest/include/gtest/gtest-message.h:57,
+                 from /usr/src/gtest/include/gtest/gtest-assertion-result.h:46,
+                 from /usr/src/gtest/include/gtest/gtest.h:63,
+                 from /usr/src/gtest/src/gtest_main.cc:32:
+/usr/src/gtest/include/gtest/internal/gtest-port.h:273:2: error: #error C++ versions less than C++17 are not supported.
+  273 | #error C++ versions less than C++17 are not supported.
+      |  ^~~~~
+In file included from /usr/src/gtest/include/gtest/gtest.h:67:
+/usr/src/gtest/include/gtest/gtest-param-test.h:483:56: error: missing template arguments before '(' token
+  483 |           typename StdFunction = decltype(std::function(std::declval<Func>()))>
+      |                                                        ^
+/usr/src/gtest/include/gtest/gtest-param-test.h:493:56: error: missing template arguments before '(' token
+  493 |           typename StdFunction = decltype(std::function(std::declval<Func>()))>
+      |                                                        ^
+[47/53] Compiling C++ object src/endpoints_test.p/_usr_src_gtest_src_gtest-all.cc.o
+FAILED: [code=1] src/endpoints_test.p/_usr_src_gtest_src_gtest-all.cc.o 
+~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-g++ -Isrc/endpoints_test.p -Isrc -I../mavlink-router/src -I../mavlink-router/modules/mavlink_c_library_v2/ardupilotmega -I. -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wextra -std=gnu++14 -O2 -g -Waddress-of-packed-member -Wno-inline -Wundef -Wformat=2 -Wlogical-op -Wsign-compare -Wformat-security -Wmissing-include-dirs -Wformat-nonliteral -Wpointer-arith -Winit-self -Wfloat-equal -Wredundant-decls -Wmissing-declarations -Wmissing-noreturn -Wshadow -Wendif-labels -Wstrict-aliasing=3 -Wwrite-strings -Wno-long-long -Wno-overlength-strings -Wno-unused-parameter -Wno-missing-field-initializers -Wno-unused-result -Wchar-subscripts -Wtype-limits -Wuninitialized -include config.h -pthread -isystem/usr/src/gtest -isystem/usr/src/gtest/include -MD -MQ src/endpoints_test.p/_usr_src_gtest_src_gtest-all.cc.o -MF src/endpoints_test.p/_usr_src_gtest_src_gtest-all.cc.o.d -o src/endpoints_test.p/_usr_src_gtest_src_gtest-all.cc.o -c /usr/src/gtest/src/gtest-all.cc
+In file included from /usr/src/gtest/include/gtest/gtest-message.h:57,
+                 from /usr/src/gtest/include/gtest/gtest-assertion-result.h:46,
+                 from /usr/src/gtest/include/gtest/gtest.h:63,
+                 from /usr/src/gtest/src/gtest-all.cc:38:
+/usr/src/gtest/include/gtest/internal/gtest-port.h:273:2: error: #error C++ versions less than C++17 are not supported.
+  273 | #error C++ versions less than C++17 are not supported.
+      |  ^~~~~
+In file included from /usr/src/gtest/include/gtest/gtest.h:67:
+/usr/src/gtest/include/gtest/gtest-param-test.h:483:56: error: missing template arguments before '(' token
+  483 |           typename StdFunction = decltype(std::function(std::declval<Func>()))>
+      |                                                        ^
+/usr/src/gtest/include/gtest/gtest-param-test.h:493:56: error: missing template arguments before '(' token
+  493 |           typename StdFunction = decltype(std::function(std::declval<Func>()))>
+      |                                                        ^
+ninja: build stopped: cannot make progress due to previous errors.

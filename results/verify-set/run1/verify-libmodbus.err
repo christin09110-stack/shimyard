@@ -1,0 +1,2 @@
+12 compile units (each file on its own (autotools configure failed for QNX and the host))
+qcc compiled 8/12; host gcc 8/12

@@ -1,0 +1,12 @@
+portscout verify: pv-1.8.5   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 17 from autotools configured for QNX 8.0 (x86_64); qcc compiled 16, host gcc 17
+recall per root cause 0.0% (0 of 1 causes)  <- headline: project-wide causes counted once
+  per error 0.0% (0 of 1); line level only 0.0% (0 of 1: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 1 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision n/a per rule+file (0 of 0 groups, strict matching, likely-optional findings excluded)
+  per finding n/a (0 of 0); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 0.0% and 0 confirmed findings (strict: 0)
+findings: 7  confirmed 0  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 7
+configured scan (qcc's own macros for 21 files): 14 -> 7 findings; not confirmed 7 -> 0
+  error: src/main/help.c:wcswidth  (1 error)  [MISSED]
+      src/main/help.c:79  implicit declaration of function 'wcswidth'; did you mean 'wcwidth'? [-Werror=implicit-function-decl

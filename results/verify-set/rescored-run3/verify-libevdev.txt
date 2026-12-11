@@ -1,0 +1,70 @@
+portscout verify: libevdev-1.13.3   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 8 from Meson configured for the host (the QNX configure failed); qcc compiled 0, host gcc 8
+configure: the QNX Meson configure stopped at its first error; checks after it were never run
+recall per root cause 1.5% (2 of 137 causes)  <- headline: project-wide causes counted once
+  per error 1.5% (2 of 137); line level only 1.5% (2 of 137: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 8 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 22.2% per rule+file (2 of 9 groups, strict matching, likely-optional findings excluded)
+  per finding 22.2% (2 of 9); likely-optional bucket: 0 of 0 confirmed
+findings: 31  confirmed 2  not confirmed 7  not compiled 5  runtime (not checkable by compiling) 0  not checkable 17
+  error: libevdev/libevdev-int.h:ABS_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:67  'ABS_CNT' undeclared here (not in a function); did you mean 'ABS_MT_CNT'?
+  error: libevdev/libevdev-int.h:EV_ABS  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_ABS' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:EV_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:63  'EV_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:EV_FF  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_FF' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:EV_KEY  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_KEY' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:EV_LED  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_LED' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:EV_MSC  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_MSC' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:EV_REL  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_REL' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:EV_REP  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_REP' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:EV_SND  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_SND' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:EV_SW  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:281  'EV_SW' undeclared (first use in this function)
+  error: libevdev/libevdev-int.h:FF_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:72  'FF_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:INPUT_PROP_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:64  'INPUT_PROP_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:KEY_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:65  'KEY_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:LED_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:68  'LED_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:MSC_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:69  'MSC_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:REL_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:66  'REL_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:REP_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:71  'REP_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:SND_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:73  'SND_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:SW_CNT  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:70  'SW_CNT' undeclared here (not in a function)
+  error: libevdev/libevdev-int.h:ids  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:61  field 'ids' has incomplete type
+  error: libevdev/libevdev-int.h:input_event  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:118  invalid use of undefined type 'struct input_event'
+  error: libevdev/libevdev-int.h:last_event_time  (1 error)  [found by PS211]
+      libevdev/libevdev-int.h:91  field 'last_event_time' has incomplete type
+  error: libevdev/libevdev-int.h:sizeof  (1 error)  [MISSED]
+      libevdev/libevdev-int.h:196  invalid application of 'sizeof' to incomplete type 'struct input_event'
+  error: libevdev/libevdev-uinput.c:EV_ABS  (1 error)  [MISSED]
+      libevdev/libevdev-uinput.c:89  'EV_ABS' undeclared (first use in this function)
+  error: libevdev/libevdev-uinput.c:EV_FF  (1 error)  [MISSED]
+      libevdev/libevdev-uinput.c:93  'EV_FF' undeclared (first use in this function)
+  error: libevdev/libevdev-uinput.c:EV_KEY  (1 error)  [MISSED]
+      libevdev/libevdev-uinput.c:87  'EV_KEY' undeclared (first use in this function)
+  error: libevdev/libevdev-uinput.c:EV_LED  (1 error)  [MISSED]
+      libevdev/libevdev-uinput.c:91  'EV_LED' undeclared (first use in this function)
+  error: libevdev/libevdev-uinput.c:EV_MAX  (1 error)  [MISSED]
+      libevdev/libevdev-uinput.c:481  'EV_MAX' undeclared (first use in this function)
+  error: libevdev/libevdev-uinput.c:EV_MSC  (1 error)  [MISSED]
+      libevdev/libevdev-uinput.c:90  'EV_MSC' undeclared (first use in this function)
+  ... 107 more causes in the JSON/HTML report

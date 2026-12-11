@@ -1,0 +1,8 @@
+portscout verify: libmodbus-3.1.11   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 12 from each file on its own (autotools configure failed for QNX and the host); qcc compiled 8, host gcc 8
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+WARNING: host gcc compiled only 8 of 12 units (67%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 28  confirmed 0  not confirmed 7  not compiled 0  runtime (not checkable by compiling) 0  not checkable 21
+configured scan (qcc's own macros for 20 files): 36 -> 28 findings; not confirmed 15 -> 7
+  tests/bandwidth-server-many-up.c:106  undefined reference to 'accept': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  tests/unit-test-server.c:197  undefined reference to 'send': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]

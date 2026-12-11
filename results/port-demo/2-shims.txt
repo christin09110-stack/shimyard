@@ -1,0 +1,13 @@
+wrote ../_clones/port-demo/microcom-2023.09.0/qnx_compat.h
+wrote ../_clones/port-demo/microcom-2023.09.0/qnx_serial.h
+# Libraries QNX keeps outside libc for the APIs this project uses: socket
+# (epoll, timerfd and eventfd are the qnx-ports shim libraries, e.g. github.com/qnx-ports/epoll; socket, regex and fsnotify ship with QNX 8.0)
+# CMake:
+if(QNX)
+  target_link_libraries(<target> PRIVATE socket)
+endif()
+# Meson:
+#   link_args : host_machine.system() == 'qnx' ? ['-lsocket'] : []
+# Make / autotools:
+#   LIBS += -lsocket
+

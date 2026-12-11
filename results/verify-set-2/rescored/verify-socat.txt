@@ -1,0 +1,17 @@
+portscout verify: socat-1.8.0.3   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 75 from autotools configured for QNX 8.0 (x86_64); qcc compiled 72, host gcc 74
+recall per root cause 25.0% (1 of 4 causes)  <- headline: project-wide causes counted once
+  per error 40.0% (2 of 5); line level only 20.0% (1 of 5: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 3 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 14.3% per rule+file (1 of 7 groups, strict matching, likely-optional findings excluded)
+  per finding 14.3% (1 of 7); likely-optional bucket: 0 of 16 confirmed
+findings: 31  confirmed 1  not confirmed 22  not compiled 0  runtime (not checkable by compiling) 0  not checkable 8
+  library: libregex  (2 errors)  [found by PS605]
+      sysutils.c:513  undefined reference to 'regcomp': on QNX 8.0 it is in libregex.so, not libc
+      sysutils.c:517  undefined reference to 'regexec': on QNX 8.0 it is in libregex.so, not libc
+  error: socat.c:act  (1 error)  [MISSED]
+      socat.c:396  'act' undeclared (first use in this function)
+  error: xio-termios.c:FLUSHO  (1 error)  [MISSED]
+      xio-termios.c:233  'FLUSHO' undeclared here (not in a function); did you mean 'OPT_FLUSHO'?
+  error: xioopts.c:Strtol  (1 error)  [MISSED]
+      xioopts.c:2313  implicit declaration of function 'Strtol'; did you mean 'strtol'? [-Werror=implicit-function-declara

@@ -1,0 +1,1187 @@
+{
+ "tool": "portscout verify",
+ "project": "nng",
+ "root": "~/src/qnx/_clones/nng",
+ "commit": "caf6f9f0",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "CMake configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ cmake -S ~/src/qnx/_clones/nng -B /tmp/portscout-verify-efqsk_hd/build-qnx -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_TOOLCHAIN_FILE=/tmp/portscout-verify-efqsk_hd/qnx-x86_64.toolchain.cmake",
+  "-- Looking for socketpair",
+  "-- Looking for socketpair - not found",
+  "-- Looking for AF_INET6",
+  "-- Looking for AF_INET6 - not found",
+  "-- Looking for AF_INET6",
+  "-- Looking for AF_INET6 - not found",
+  "-- Looking for timespec_get",
+  "-- Looking for timespec_get - not found",
+  "-- Looking for getentropy",
+  "-- Looking for getentropy - not found",
+  "-- Using poll for multiplexing I/O.",
+  "-- Test http_client_interop_test disabled (unconfigured)",
+  "-- Configuring done (2.1s)",
+  "-- Generating done (0.0s)",
+  "-- Build files have been written to: /tmp/portscout-verify-efqsk_hd/build-qnx"
+ ],
+ "build_links": [
+  "atomic",
+  "nng",
+  "nng_testing",
+  "socket"
+ ],
+ "units": [
+  {
+   "source": "src/nng.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/nng_legacy.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/aio.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/alloc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/device.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/dialer.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/sockfd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/file.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/idhash.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/init.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/list.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/listener.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/lmq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/log.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/message.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/msgqueue.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/options.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/pollable.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/panic.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/pipe.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/reap.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/refcnt.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/sockaddr.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/socket.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/stats.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/stream.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/strs.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/taskq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/tcp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/thread.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/url.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_alloc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_atomic.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_clock.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_debug.c",
+   "qcc_ok": true,
+   "host_ok": false,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_file.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_ipcconn.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_ipcdial.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_ipclisten.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_peerid.c",
+   "qcc_ok": true,
+   "host_ok": false,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_pipe.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_resolv_gai.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_sockaddr.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_socketpair.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_sockfd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_tcpconn.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_tcpdial.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_tcplisten.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_thread.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_udp.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/platform/posix/posix_pollq_poll.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/platform/posix/posix_rand_urandom.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/bus0/bus.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/pair0/pair.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/pair1/pair.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/pair1/pair1_poly.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/pipeline0/push.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/pipeline0/pull.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/pubsub0/pub.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/pubsub0/sub.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/pubsub0/xsub.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/reqrep0/req.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/reqrep0/xreq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/reqrep0/rep.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/reqrep0/xrep.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/survey0/survey.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/survey0/xsurvey.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/survey0/respond.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol/survey0/xrespond.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/transport/socket/sockfd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/transport/inproc/inproc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/transport/ipc/ipc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/transport/tcp/tcp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/transport/udp/udp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/transport/ws/websocket.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/protocol.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sp/transport.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/http/http_public.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/http/http_client.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/http/http_chunk.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/http/http_conn.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/http/http_msg.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/http/http_schemes.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/http/http_server.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/tls/tls_stubs.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/websocket/base64.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/websocket/sha1.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/supplemental/websocket/websocket.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/testing/certs.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/testing/marry.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/testing/streams.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/testing/util.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  }
+ ],
+ "summary": {
+  "units": 92,
+  "qcc_ok": 91,
+  "host_ok": 90,
+  "findings": 30,
+  "confirmed": 1,
+  "not confirmed": 0,
+  "not compiled": 16,
+  "not checkable": 13,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 1,
+  "groups_judged": 1,
+  "precision": 1.0,
+  "judged": 1,
+  "confirmed_main": 1,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 1,
+  "found": 1,
+  "missed": 0,
+  "recall": 1.0,
+  "root_errors": 1,
+  "root_found": 1,
+  "root_recall": 1.0,
+  "host_baseline": 0.978,
+  "scored": true,
+  "with_proximity": {
+   "recall": 1.0,
+   "confirmed": 1
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 144,
+   "findings_unconfigured": 40,
+   "findings_configured": 30,
+   "unconfigured_not_confirmed": 9,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "compiler_errors": [
+  {
+   "path": "src/platform/posix/posix_udp.c",
+   "line": 14,
+   "kind": "header",
+   "symbol": "sys/errno.h",
+   "message": "sys/errno.h: No such file or directory",
+   "libs": [],
+   "unit": "src/platform/posix/posix_udp.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS222"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "CMakeLists.txt",
+   "line": 283,
+   "column": 5,
+   "end_line": 283,
+   "snippet": "if (CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+   "message": "`CMAKE_SYSTEM_NAME MATCHES \"Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME MATCHES \"Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "demo/stream/CMakeLists.txt",
+   "line": 19,
+   "column": 5,
+   "end_line": 19,
+   "snippet": "if (CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+   "message": "`CMAKE_SYSTEM_NAME MATCHES \"Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME MATCHES \"Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/platform/posix/posix_clock.c",
+   "line": 82,
+   "column": 7,
+   "end_line": 82,
+   "snippet": "if (nanosleep(&ts, &ts) == 0) {",
+   "message": "`nanosleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "nanosleep",
+   "guard": [
+    "defined(NNG_PLATFORM_POSIX)",
+    "defined(NNG_HAVE_CLOCK_GETTIME) && !defined(NNG_USE_GETTIMEOFDAY)"
+   ],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 19,
+   "column": 1,
+   "end_line": 20,
+   "snippet": "#include <sys/epoll.h>",
+   "message": "`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "sys/epoll.h",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS103",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 20,
+   "column": 1,
+   "end_line": 21,
+   "snippet": "#include <sys/eventfd.h>",
+   "message": "`sys/eventfd.h` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd.",
+   "symbol": "sys/eventfd.h",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Link the eventfd shim library (-leventfd, as the foot port does) or QNX's shim example (gitlab.com/qnx/projects/shim-demo), or replace it with a pipe for wake-ups. Inside a QNX-native design, send a pulse instead.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS102",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 90,
+   "column": 25,
+   "end_line": 90,
+   "snippet": "ev.events   = events | EPOLLONESHOT;",
+   "message": "`EPOLLONESHOT` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only).",
+   "symbol": "EPOLLONESHOT",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 96,
+   "column": 8,
+   "end_line": 96,
+   "snippet": "rv = epoll_ctl(pq->epfd, EPOLL_CTL_ADD, pfd->fd, &ev);",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 101,
+   "column": 8,
+   "end_line": 101,
+   "snippet": "rv = epoll_ctl(pq->epfd, EPOLL_CTL_MOD, pfd->fd, &ev);",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 129,
+   "column": 9,
+   "end_line": 129,
+   "snippet": "(void) epoll_ctl(pq->epfd, EPOLL_CTL_DEL, pfd->fd, &ev);",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 206,
+   "column": 7,
+   "end_line": 206,
+   "snippet": "n = epoll_wait(pq->epfd, events, NNI_MAX_EPOLL_EVENTS, -1);",
+   "message": "`epoll_wait` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_wait",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS103",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 284,
+   "column": 12,
+   "end_line": 284,
+   "snippet": "if ((fd = eventfd(0, EFD_NONBLOCK)) < 0) {",
+   "message": "`eventfd` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd.",
+   "symbol": "eventfd",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Link the eventfd shim library (-leventfd, as the foot port does) or QNX's shim example (gitlab.com/qnx/projects/shim-demo), or replace it with a pipe for wake-ups. Inside a QNX-native design, send a pulse instead.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 294,
+   "column": 6,
+   "end_line": 294,
+   "snippet": "if (epoll_ctl(pq->epfd, EPOLL_CTL_ADD, fd, &ev) != 0) {",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 314,
+   "column": 18,
+   "end_line": 314,
+   "snippet": "if ((pq->epfd = epoll_create1(EPOLL_CLOEXEC)) < 0) {",
+   "message": "`epoll_create1` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_create1",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)",
+    "NNG_HAVE_EPOLL_CREATE1"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS101",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_pollq_epoll.c",
+   "line": 320,
+   "column": 18,
+   "end_line": 320,
+   "snippet": "if ((pq->epfd = epoll_create(16)) < 0) {",
+   "message": "`epoll_create` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_create",
+   "guard": [
+    "defined(NNG_HAVE_EPOLL)",
+    "!(NNG_HAVE_EPOLL_CREATE1)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS118",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_rand_getentropy.c",
+   "line": 22,
+   "column": 1,
+   "end_line": 23,
+   "snippet": "#include <sys/random.h>",
+   "message": "`sys/random.h` is not in the QNX 8.0 C library.",
+   "symbol": "sys/random.h",
+   "guard": [
+    "defined(NNG_HAVE_SYS_RANDOM)"
+   ],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Read from /dev/urandom (served by the QNX random service), or use the TLS library's RNG.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS118",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_rand_getentropy.c",
+   "line": 33,
+   "column": 6,
+   "end_line": 33,
+   "snippet": "if (getentropy(&val, sizeof(val)) != 0) {",
+   "message": "`getentropy` is not in the QNX 8.0 C library.",
+   "symbol": "getentropy",
+   "guard": [
+    "defined(NNG_HAVE_GETENTROPY)"
+   ],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Read from /dev/urandom (served by the QNX random service), or use the TLS library's RNG.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS118",
+   "severity": "error",
+   "path": "src/platform/posix/posix_rand_getrandom.c",
+   "line": 19,
+   "column": 1,
+   "end_line": 20,
+   "snippet": "#include <sys/random.h>",
+   "message": "`sys/random.h` is not in the QNX 8.0 C library.",
+   "symbol": "sys/random.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Read from /dev/urandom (served by the QNX random service), or use the TLS library's RNG.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS118",
+   "severity": "warning",
+   "path": "src/platform/posix/posix_rand_getrandom.c",
+   "line": 35,
+   "column": 6,
+   "end_line": 35,
+   "snippet": "if (getrandom(&val, sizeof(val), 0) != sizeof(val)) {",
+   "message": "`getrandom` is not in the QNX 8.0 C library.",
+   "symbol": "getrandom",
+   "guard": [
+    "defined(NNG_HAVE_GETRANDOM)"
+   ],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Read from /dev/urandom (served by the QNX random service), or use the TLS library's RNG.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS222",
+   "severity": "error",
+   "path": "src/platform/posix/posix_udp.c",
+   "line": 14,
+   "column": 1,
+   "end_line": 15,
+   "snippet": "#include <sys/errno.h>",
+   "message": "`<sys/errno.h>` is a glibc/BSD alias for <errno.h>; QNX 8.0 ships only <errno.h> (checked in the SDP 8.0 include tree).",
+   "symbol": "sys/errno.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Include <errno.h> instead; it is the portable spelling everywhere. `portscout shims` also writes a sys/errno.h forwarder for builds you cannot edit.",
+   "status": "confirmed",
+   "compiler": "sys/errno.h: No such file or directory"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/sp/transport/ipc/ipc_test.c",
+   "line": 832,
+   "column": 1,
+   "end_line": 835,
+   "snippet": "#if defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)",
+   "message": "This #if enables code for NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX but not QNX; QNX takes the other branch.",
+   "symbol": "NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX",
+   "guard": [
+    "defined(NNG_PLATFORM_POSIX)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/sp/transport/ipc/ipc_test.c",
+   "line": 836,
+   "column": 1,
+   "end_line": 839,
+   "snippet": "#if defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)",
+   "message": "This #if enables code for NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX but not QNX; QNX takes the other branch.",
+   "symbol": "NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX",
+   "guard": [
+    "defined(NNG_PLATFORM_POSIX)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/sp/transport/ipc/ipc_test.c",
+   "line": 840,
+   "column": 1,
+   "end_line": 843,
+   "snippet": "#if defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)",
+   "message": "This #if enables code for NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX but not QNX; QNX takes the other branch.",
+   "symbol": "NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX",
+   "guard": [
+    "defined(NNG_PLATFORM_POSIX)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/sp/transport/socket/sockfd_test.c",
+   "line": 480,
+   "column": 1,
+   "end_line": 483,
+   "snippet": "#if defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)",
+   "message": "This #if enables code for NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX but not QNX; QNX takes the other branch.",
+   "symbol": "NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX",
+   "guard": [
+    "defined(NNG_HAVE_SOCKETPAIR)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/sp/transport/socket/sockfd_test.c",
+   "line": 484,
+   "column": 1,
+   "end_line": 487,
+   "snippet": "#if defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)",
+   "message": "This #if enables code for NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX but not QNX; QNX takes the other branch.",
+   "symbol": "NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX",
+   "guard": [
+    "defined(NNG_HAVE_SOCKETPAIR)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/sp/transport/socket/sockfd_test.c",
+   "line": 488,
+   "column": 1,
+   "end_line": 491,
+   "snippet": "#if defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)",
+   "message": "This #if enables code for NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX but not QNX; QNX takes the other branch.",
+   "symbol": "NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX",
+   "guard": [
+    "defined(NNG_HAVE_SOCKETPAIR)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/supplemental/http/http_server_test.c",
+   "line": 165,
+   "column": 1,
+   "end_line": 179,
+   "snippet": "#elif defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)",
+   "message": "This #if enables code for NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX but not QNX; QNX takes the other branch.",
+   "symbol": "NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX",
+   "guard": [
+    "defined(NNG_PLATFORM_POSIX) || defined(NNG_HAVE_UNIX_SOCKETS)",
+    "!(defined(NNG_PLATFORM_WINDOWS))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "src/supplemental/tls/openssl/openssl.c",
+   "line": 332,
+   "column": 9,
+   "end_line": 332,
+   "snippet": "struct timeval tv;",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 1 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/testing/util.c",
+   "line": 159,
+   "column": 7,
+   "end_line": 159,
+   "snippet": "if (nanosleep(&ts, &ts) == 0) {",
+   "message": "`nanosleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "nanosleep",
+   "guard": [
+    "!(defined(_WIN32))",
+    "defined(CLOCK_MONOTONIC)"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "src/tools/nngcat/CMakeLists.txt",
+   "line": 20,
+   "column": 23,
+   "end_line": 20,
+   "snippet": "if (NNG_TESTS AND CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+   "message": "`CMAKE_SYSTEM_NAME MATCHES \"Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME MATCHES \"Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "src/tools/nngcat/CMakeLists.txt",
+   "line": 25,
+   "column": 32,
+   "end_line": 25,
+   "snippet": "if (NNG_TESTS AND BASH AND CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+   "message": "`CMAKE_SYSTEM_NAME MATCHES \"Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME MATCHES \"Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  }
+ ]
+}

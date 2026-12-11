@@ -1,0 +1,1066 @@
+{
+ "tool": "portscout verify",
+ "project": "smcroute-2.5.7",
+ "root": "~/src/qnx/_clones/verify-set-4/smcroute-2.5.7",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set-4/smcroute-2.5.7/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "------------- Compiler version --------------",
+  "x86_64-pc-nto-qnx8.0.0-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0",
+  "Copyright (C) 2022 Free Software Foundation, Inc.",
+  "This is free software; see the source for copying conditions.  There is NO",
+  "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "---------------------------------------------",
+  "",
+  "Check the above options and compile with:",
+  " make",
+  "",
+  "configure: WARNING: result yes guessed because of cross compilation",
+  "configure: WARNING: using cross tools not prefixed with host triplet",
+  "configure: WARNING: As a safety measure, SMCRoute use libcap to drop root privs",
+  "\t\t    after startup.  Install libcap and headers from libcap-dev,",
+  "\t\t    or similar, to enable this feature.",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set-4/smcroute-2.5.7/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "  Unit tests.....: no",
+  "",
+  "------------- Compiler version --------------",
+  "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "Copyright (C) 2025 Free Software Foundation, Inc.",
+  "This is free software; see the source for copying conditions.  There is NO",
+  "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "---------------------------------------------",
+  "",
+  "Check the above options and compile with:",
+  " make",
+  "",
+  "configure: WARNING: As a safety measure, SMCRoute use libcap to drop root privs",
+  "\t\t    after startup.  Install libcap and headers from libcap-dev,",
+  "\t\t    or similar, to enable this feature.",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4"
+ ],
+ "build_links": [
+  "rt"
+ ],
+ "units": [
+  {
+   "source": "src/smcrouted.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 8
+  },
+  {
+   "source": "src/conf.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 5
+  },
+  {
+   "source": "src/mroute.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 3
+  },
+  {
+   "source": "src/iface.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 3
+  },
+  {
+   "source": "src/inet.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/ipc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/kern.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/log.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/mcgroup.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/msg.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/notify.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/pidfile.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/script.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 4
+  },
+  {
+   "source": "src/socket.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  },
+  {
+   "source": "src/timer.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  },
+  {
+   "source": "lib/malloc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/tempfile.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/smcroutectl.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 3
+  }
+ ],
+ "summary": {
+  "units": 18,
+  "qcc_ok": 3,
+  "host_ok": 18,
+  "findings": 18,
+  "confirmed": 9,
+  "not confirmed": 1,
+  "not compiled": 3,
+  "not checkable": 5,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.9,
+  "groups_confirmed": 9,
+  "groups_judged": 10,
+  "precision": 0.9,
+  "judged": 10,
+  "confirmed_main": 9,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 3,
+  "causes_found": 2,
+  "cause_recall": 0.667,
+  "qnx_only_errors": 26,
+  "found": 9,
+  "missed": 17,
+  "recall": 0.346,
+  "line_found": 8,
+  "line_recall": 0.308,
+  "root_errors": 10,
+  "root_found": 9,
+  "root_recall": 0.9,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.346,
+   "confirmed": 9
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 35,
+   "findings_unconfigured": 18,
+   "findings_configured": 18,
+   "unconfigured_not_confirmed": 1,
+   "configured_not_confirmed": 1
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "knock_on_folded": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 15,
+   "errors_cleared": 0
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "src/smcrouted.c",
+   "line": 27,
+   "kind": "header",
+   "symbol": "sysexits.h",
+   "message": "sysexits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/smcrouted.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS209": "line"
+   },
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS209"
+   ]
+  },
+  {
+   "path": "src/mroute.h",
+   "line": 38,
+   "kind": "compile",
+   "symbol": "v_spin",
+   "message": "field 'v_spin' has incomplete type",
+   "libs": [],
+   "unit": "src/smcrouted.c",
+   "via": [
+    [
+     "src/iface.h",
+     11
+    ],
+    [
+     "src/smcrouted.c",
+     38
+    ],
+    [
+     "src/conf.c",
+     30
+    ],
+    [
+     "src/mroute.c",
+     35
+    ],
+    [
+     "src/iface.c",
+     40
+    ],
+    [
+     "src/util.h",
+     8
+    ],
+    [
+     "src/ipc.c",
+     37
+    ],
+    [
+     "src/kern.c",
+     28
+    ],
+    [
+     "src/log.c",
+     28
+    ],
+    [
+     "src/mcgroup.c",
+     40
+    ],
+    [
+     "src/msg.c",
+     32
+    ],
+    [
+     "src/notify.c",
+     25
+    ],
+    [
+     "src/pidfile.c",
+     45
+    ],
+    [
+     "src/script.c",
+     30
+    ],
+    [
+     "src/smcroutectl.c",
+     39
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: src/mroute.h:v_spin",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/smcrouted.c",
+   "line": 165,
+   "kind": "compile",
+   "symbol": "EX_NOPERM",
+   "message": "'EX_NOPERM' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/smcrouted.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/smcrouted.c",
+   "line": 171,
+   "kind": "compile",
+   "symbol": "EX_OSERR",
+   "message": "'EX_OSERR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/smcrouted.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/smcrouted.c",
+   "line": 209,
+   "kind": "compile",
+   "symbol": "EX_UNAVAILABLE",
+   "message": "'EX_UNAVAILABLE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/smcrouted.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/smcrouted.c",
+   "line": 213,
+   "kind": "compile",
+   "symbol": "EX_PROTOCOL",
+   "message": "'EX_PROTOCOL' undeclared (first use in this function); did you mean 'SO_PROTOCOL'?",
+   "libs": [],
+   "unit": "src/smcrouted.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/smcrouted.c",
+   "line": 395,
+   "kind": "compile",
+   "symbol": "EX_OK",
+   "message": "'EX_OK' undeclared (first use in this function); did you mean 'X_OK'?",
+   "libs": [],
+   "unit": "src/smcrouted.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/smcrouted.c",
+   "line": 462,
+   "kind": "compile",
+   "symbol": "EX_USAGE",
+   "message": "'EX_USAGE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/smcrouted.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/conf.c",
+   "line": 23,
+   "kind": "header",
+   "symbol": "sysexits.h",
+   "message": "sysexits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/conf.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS209": "line"
+   },
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS209"
+   ]
+  },
+  {
+   "path": "src/conf.c",
+   "line": 334,
+   "kind": "compile",
+   "symbol": "EX_OSERR",
+   "message": "'EX_OSERR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/conf.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/conf.c",
+   "line": 487,
+   "kind": "compile",
+   "symbol": "EX_CONFIG",
+   "message": "'EX_CONFIG' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/conf.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/conf.c",
+   "line": 491,
+   "kind": "compile",
+   "symbol": "EX_OK",
+   "message": "'EX_OK' undeclared (first use in this function); did you mean 'X_OK'?",
+   "libs": [],
+   "unit": "src/conf.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mroute.c",
+   "line": 30,
+   "kind": "header",
+   "symbol": "sysexits.h",
+   "message": "sysexits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/mroute.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS209": "line"
+   },
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS209"
+   ]
+  },
+  {
+   "path": "src/mroute.c",
+   "line": 1128,
+   "kind": "compile",
+   "symbol": "EX_SOFTWARE",
+   "message": "'EX_SOFTWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/mroute.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/iface.c",
+   "line": 30,
+   "kind": "header",
+   "symbol": "sysexits.h",
+   "message": "sysexits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/iface.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS209": "line"
+   },
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS209"
+   ]
+  },
+  {
+   "path": "src/iface.c",
+   "line": 57,
+   "kind": "compile",
+   "symbol": "EX_OSERR",
+   "message": "'EX_OSERR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/iface.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/script.c",
+   "line": 22,
+   "kind": "header",
+   "symbol": "sysexits.h",
+   "message": "sysexits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/script.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS209": "line"
+   },
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS209"
+   ]
+  },
+  {
+   "path": "src/script.c",
+   "line": 113,
+   "kind": "compile",
+   "symbol": "EX_OSERR",
+   "message": "'EX_OSERR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/script.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/script.c",
+   "line": 117,
+   "kind": "compile",
+   "symbol": "EX_OK",
+   "message": "'EX_OK' undeclared (first use in this function); did you mean 'X_OK'?",
+   "libs": [],
+   "unit": "src/script.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/socket.c",
+   "line": 30,
+   "kind": "header",
+   "symbol": "sysexits.h",
+   "message": "sysexits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/socket.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS209": "line"
+   },
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS209"
+   ]
+  },
+  {
+   "path": "src/socket.c",
+   "line": 67,
+   "kind": "compile",
+   "symbol": "EX_OSERR",
+   "message": "'EX_OSERR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/socket.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/timer.c",
+   "line": 26,
+   "kind": "header",
+   "symbol": "sysexits.h",
+   "message": "sysexits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS209": "line"
+   },
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS209"
+   ]
+  },
+  {
+   "path": "src/timer.c",
+   "line": 181,
+   "kind": "compile",
+   "symbol": "EX_OSERR",
+   "message": "'EX_OSERR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/timer.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/smcroutectl.c",
+   "line": 28,
+   "kind": "header",
+   "symbol": "sysexits.h",
+   "message": "sysexits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/smcroutectl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS209": "line"
+   },
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS209"
+   ]
+  },
+  {
+   "path": "src/smcroutectl.c",
+   "line": 308,
+   "kind": "compile",
+   "symbol": "EX_OSERR",
+   "message": "'EX_OSERR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "src/smcroutectl.c",
+   "via": [],
+   "cascade_of": "sysexits.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sysexits.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/inet.c",
+   "line": 0,
+   "kind": "link-needs-lib",
+   "symbol": "in6addr_any",
+   "message": "undefined reference to 'in6addr_any': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/inet.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS604": "library"
+   },
+   "cause": "library: libsocket",
+   "folded_into": "",
+   "found_by": [
+    "PS604"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS614",
+   "severity": "error",
+   "path": "configure.ac",
+   "line": 42,
+   "column": 1,
+   "end_line": 42,
+   "snippet": "AC_FUNC_MALLOC",
+   "message": "`AC_FUNC_MALLOC`: a cross configure cannot run the malloc(0) test, assumes the worst and renames malloc to rpl_malloc, which the project rarely provides; the QNX link then fails with undefined rpl_malloc. On QNX 8.0 malloc(0) and realloc(NULL, 0) return non-NULL (checked on the 8.0 x86_64 target).",
+   "symbol": "AC_FUNC_MALLOC",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Pass ac_cv_func_malloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes to ./configure for QNX (or set them in the port's config.site).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS610",
+   "severity": "note",
+   "path": "src/Makefile.am",
+   "line": 17,
+   "column": 23,
+   "end_line": 17,
+   "snippet": "smcrouted_LDADD\t    += -lcap",
+   "message": "`-lcap`: systemd, udev, libcap, libnuma, libaio and glibc's libanl are Linux libraries with no QNX build.",
+   "symbol": "-lcap",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Wrap the library and the code that needs it in if(NOT QNX), or make the feature optional at configure time.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS610",
+   "severity": "note",
+   "path": "src/Makefile.in",
+   "line": 93,
+   "column": 32,
+   "end_line": 93,
+   "snippet": "@USE_LIBCAP_TRUE@am__append_2 = -lcap",
+   "message": "`-lcap`: systemd, udev, libcap, libnuma, libaio and glibc's libanl are Linux libraries with no QNX build.",
+   "symbol": "-lcap",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Wrap the library and the code that needs it in if(NOT QNX), or make the feature optional at configure time.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS120",
+   "severity": "error",
+   "path": "src/cap.c",
+   "line": 31,
+   "column": 1,
+   "end_line": 32,
+   "snippet": "#include <sys/capability.h>",
+   "message": "`sys/capability.h` is Linux-specific privilege or namespace control.",
+   "symbol": "sys/capability.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Port I/O (ioperm/iopl): ThreadCtl(_NTO_TCTL_IO_LEVEL, (void *)_NTO_IO_LEVEL_1) then in8()/out8(); the process needs the PROCMGR_AID_IO ability. QNX 8.0 no longer recommends _NTO_TCTL_IO / _NTO_TCTL_IO_PRIV. <sys/io.h> exists on QNX but is the block-I/O request header, not Linux's inb()/outb(); in8()/out8() come from <hw/inout.h>. Capabilities: QNX procmgr abilities (procmgr_ability()) and security policies. Namespaces and clone() have no counterpart; use posix_spawn() and separate processes.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS209",
+   "severity": "error",
+   "path": "src/conf.c",
+   "line": 23,
+   "column": 1,
+   "end_line": 24,
+   "snippet": "#include <sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "confirmed",
+   "compiler": "sysexits.h: No such file or directory"
+  },
+  {
+   "rule": "PS209",
+   "severity": "error",
+   "path": "src/iface.c",
+   "line": 30,
+   "column": 1,
+   "end_line": 31,
+   "snippet": "#include <sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "confirmed",
+   "compiler": "sysexits.h: No such file or directory"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "src/iface.c",
+   "line": 105,
+   "column": 1,
+   "end_line": 105,
+   "snippet": "iface->ifindex = if_nametoindex(iface->ifname);",
+   "message": "Sources call `if_nametoindex`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "if_nametoindex",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "confirmed",
+   "compiler": "undefined reference to 'in6addr_any': on QNX 8.0 it is in libsocket.so, not libc"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/inet.h",
+   "line": 42,
+   "column": 1,
+   "end_line": 46,
+   "snippet": "# elif defined(__linux__)",
+   "message": "This #if enables code for __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__linux__",
+   "guard": [
+    "!defined(SMCROUTE_INET_H_)",
+    "!defined(s6_addr32)",
+    "!(defined(__FreeBSD__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/kern.c",
+   "line": 311,
+   "column": 1,
+   "end_line": 315,
+   "snippet": "#ifdef __linux__",
+   "message": "This #if enables code for __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__linux__",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS302",
+   "severity": "error",
+   "path": "src/mrdisc.c",
+   "line": 28,
+   "column": 1,
+   "end_line": 29,
+   "snippet": "#error Currently only works on Linux, patches for FreeBSD are most welcome.",
+   "message": "This `#error` fires on QNX: the surrounding platform chain (#error) has no QNX branch.",
+   "symbol": "#error",
+   "guard": [
+    "!defined(__linux__)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add a QNX branch to the chain. Usually it can share the BSD or generic POSIX branch.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS115",
+   "severity": "error",
+   "path": "src/mrdisc.c",
+   "line": 182,
+   "column": 33,
+   "end_line": 182,
+   "snippet": "if (setsockopt(sd, SOL_SOCKET, SO_BINDTODEVICE, (void *)&ifr, sizeof(ifr)) < 0) {",
+   "message": "`SO_BINDTODEVICE` is not defined on QNX 8.0.",
+   "symbol": "SO_BINDTODEVICE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS209",
+   "severity": "error",
+   "path": "src/mroute.c",
+   "line": 30,
+   "column": 1,
+   "end_line": 31,
+   "snippet": "#include <sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "confirmed",
+   "compiler": "sysexits.h: No such file or directory"
+  },
+  {
+   "rule": "PS209",
+   "severity": "error",
+   "path": "src/script.c",
+   "line": 22,
+   "column": 1,
+   "end_line": 23,
+   "snippet": "#include <sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "confirmed",
+   "compiler": "sysexits.h: No such file or directory"
+  },
+  {
+   "rule": "PS209",
+   "severity": "error",
+   "path": "src/smcroutectl.c",
+   "line": 28,
+   "column": 1,
+   "end_line": 29,
+   "snippet": "#include <sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "confirmed",
+   "compiler": "sysexits.h: No such file or directory"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/smcroutectl.c",
+   "line": 272,
+   "column": 5,
+   "end_line": 272,
+   "snippet": "usleep(100000);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS209",
+   "severity": "error",
+   "path": "src/smcrouted.c",
+   "line": 27,
+   "column": 1,
+   "end_line": 28,
+   "snippet": "#include <sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "confirmed",
+   "compiler": "sysexits.h: No such file or directory"
+  },
+  {
+   "rule": "PS209",
+   "severity": "error",
+   "path": "src/socket.c",
+   "line": 30,
+   "column": 1,
+   "end_line": 31,
+   "snippet": "#include <sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "confirmed",
+   "compiler": "sysexits.h: No such file or directory"
+  },
+  {
+   "rule": "PS209",
+   "severity": "error",
+   "path": "src/timer.c",
+   "line": 26,
+   "column": 1,
+   "end_line": 27,
+   "snippet": "#include <sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "confirmed",
+   "compiler": "sysexits.h: No such file or directory"
+  }
+ ]
+}

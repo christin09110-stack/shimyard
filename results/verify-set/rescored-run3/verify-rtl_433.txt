@@ -1,0 +1,18 @@
+portscout verify: rtl_433 5cae16f  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 283 from CMake configured for QNX 8.0 (x86_64); qcc compiled 265, host gcc 283
+recall per root cause 50.0% (1 of 2 causes)  <- headline: project-wide causes counted once
+  per error 22.4% (13 of 58); line level only 0.0% (0 of 58: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 18 failing units recompiled, 45 errors cleared (only those count for PS227)
+precision 9.1% per rule+file (1 of 11 groups, strict matching, likely-optional findings excluded)
+  per finding 9.1% (1 of 11); likely-optional bucket: 0 of 0 confirmed
+findings: 12  confirmed 1  not confirmed 10  not compiled 0  runtime (not checkable by compiling) 0  not checkable 1
+  setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)  (45 errors)  [MISSED]
+      include/mongoose.h:3943  field 'sin6' has incomplete type
+      src/baseband.c:216  'M_PI_2' undeclared (first use in this function)
+      src/confparse.c:40  implicit declaration of function 'stat'; did you mean 'strcat'? [-Werror=implicit-function-declarati
+      ... 42 more of this cause
+  library: libsocket  (13 errors)  [found by PS604]
+      src/mongoose.c:2803  undefined reference to 'bind': on QNX 8.0 it is in libsocket.so, not libc
+      src/mongoose.c:3201  undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc
+      src/mongoose.c:3889  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc
+      ... 10 more of this cause

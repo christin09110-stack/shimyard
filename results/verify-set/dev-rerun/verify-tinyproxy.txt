@@ -1,0 +1,49 @@
+portscout verify: tinyproxy-1.11.2   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 32 from autotools configured for QNX 8.0 (x86_64); qcc compiled 2, host gcc 32
+precision 100.0% per rule+file (3 of 3 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 100.0% (6 of 6); likely-optional bucket: 0 of 0 confirmed
+recall 77.6% (45 of 58 QNX-only errors); root causes 45/58 = 77.6% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 77.6% and 6 confirmed findings (strict: 6)
+findings: 7  confirmed 6  not confirmed 0  not compiled 1  runtime (not checkable by compiling) 0  not checkable 0
+configured scan (qcc's own macros for 65 files): 8 -> 7 findings; not confirmed 1 -> 0
+  src/buffer.c:231  implicit declaration of function 'read'; did you mean 'readv'? [-Werror=implicit-function-declaratio  [found by PS227]
+  src/child.c:114  implicit declaration of function 'usleep' [-Werror=implicit-function-declaration]  [found by PS227,PS504]
+  src/child.c:187  implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declarat  [found by PS227]
+  src/child.c:238  implicit declaration of function 'pthread_kill'; did you mean 'pthread_self'? [-Werror=implicit-func  [found by PS227]
+  src/common.h:41  expected ';' before 'int'  [found by PS603]
+  src/conf-tokens.c:6  expected ';' before 'int'  [found by PS603]
+  src/conf.c:517  implicit declaration of function 'geteuid' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/conns.c:85  implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declarat  [found by PS227]
+  src/daemon.c:35  implicit declaration of function 'fork' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/daemon.c:38  implicit declaration of function 'setsid'; did you mean 'setfib'? [-Werror=implicit-function-declara  [found by PS227]
+  src/daemon.c:44  implicit declaration of function 'chdir' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/daemon.c:56  implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declarat  [found by PS227]
+  src/daemon.c:71  implicit declaration of function 'sigemptyset' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/daemon.c:83  implicit declaration of function 'sigaction'; did you mean 'sa_sigaction'? [-Werror=implicit-functio  [found by PS227]
+  src/filter.c:68  'EX_DATAERR' undeclared (first use in this function)  [MISSED]
+  src/heap.h:51  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  src/hostspec.c:94  invalid application of 'sizeof' to incomplete type 'struct in6_addr'  [found by PS227]
+  src/hsearch.c:26  expected ';' before 'int'  [found by PS603]
+  src/log.c:93  implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declarat  [found by PS227]
+  src/log.c:178  implicit declaration of function 'clock_gettime' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/log.c:186  implicit declaration of function 'getpid'; did you mean 'getgrgid'? [-Werror=implicit-function-decla  [found by PS227]
+  src/log.c:202  implicit declaration of function 'write'; did you mean 'writev'? [-Werror=implicit-function-declarat  [found by PS227]
+  src/log.c:216  implicit declaration of function 'fsync'; did you mean 'msync'? [-Werror=implicit-function-declarati  [found by PS227]
+  src/main.c:196  'EX_NOUSER' undeclared (first use in this function)  [MISSED]
+  src/main.c:202  implicit declaration of function 'setgid'; did you mean 'get_id'? [-Werror=implicit-function-declara  [found by PS227]
+  src/main.c:206  'EX_NOPERM' undeclared (first use in this function)  [MISSED]
+  src/main.c:211  implicit declaration of function 'setgroups' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/main.c:227  implicit declaration of function 'getpwnam'; did you mean 'getgrnam'? [-Werror=implicit-function-dec  [found by PS227]
+  src/main.c:239  implicit declaration of function 'setuid'; did you mean 'get_id'? [-Werror=implicit-function-declara  [found by PS227]
+  src/main.c:286  'EX_OSERR' undeclared (first use in this function)  [MISSED]
+  src/main.c:306  'EX_SOFTWARE' undeclared (first use in this function)  [MISSED]
+  src/main.c:311  implicit declaration of function 'getopt' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/main.c:315  'EX_OK' undeclared (first use in this function); did you mean 'X_OK'?  [MISSED]
+  src/main.c:322  'optarg' undeclared (first use in this function)  [MISSED]
+  src/main.c:331  'EX_USAGE' undeclared (first use in this function)  [MISSED]
+  src/main.c:382  implicit declaration of function 'geteuid'; did you mean 'get_id'? [-Werror=implicit-function-declar  [found by PS227]
+  src/main.c:418  implicit declaration of function 'unlink' [-Werror=implicit-function-declaration]  [found by PS227]
+  src/network.c:76  implicit declaration of function 'read'; did you mean 'readv'? [-Werror=implicit-function-declaratio  [found by PS227]
+  src/network.c:276  invalid use of undefined type 'struct sockaddr_in6'  [MISSED]
+  src/orderedmap.c:57  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [found by PS227]
+  ... 18 more in the JSON/HTML report

@@ -1,0 +1,900 @@
+{
+ "tool": "portscout verify",
+ "project": "nanomsg",
+ "root": "~/src/qnx/_clones/verify-set-2/nanomsg",
+ "commit": "fc3f684",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "CMake configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ cmake -S ~/src/qnx/_clones/verify-set-2/nanomsg -B /tmp/portscout-verify-zzitrt9k/build-qnx -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DNN_TESTS=OFF -DNN_ENABLE_DOC=OFF -DCMAKE_TOOLCHAIN_FILE=/tmp/portscout-verify-zzitrt9k/qnx-x86_64.toolchain.cmake",
+  "-- Looking for backtrace_symbols_fd - not found",
+  "-- Performing Test NN_HAVE_MSG_CONTROL",
+  "-- Performing Test NN_HAVE_MSG_CONTROL - Success",
+  "-- Performing Test NN_HAVE_GCC_ATOMIC_BUILTINS",
+  "-- Performing Test NN_HAVE_GCC_ATOMIC_BUILTINS - Success",
+  "-- Configuring done (1.1s)",
+  "-- Generating done (0.0s)",
+  "-- Build files have been written to: /tmp/portscout-verify-zzitrt9k/build-qnx",
+  "CMake Deprecation Warning at CMakeLists.txt:27 (cmake_minimum_required):",
+  "  Compatibility with CMake < 3.10 will be removed from a future version of",
+  "  CMake.",
+  "",
+  "  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax",
+  "  to tell CMake that the project requires at least <min> but has been updated",
+  "  to work with policies introduced by <max> or earlier.",
+  "$ cmake -S ~/src/qnx/_clones/verify-set-2/nanomsg -B /tmp/portscout-verify-zzitrt9k/build-host -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DNN_TESTS=OFF -DNN_ENABLE_DOC=OFF",
+  "-- Looking for backtrace_symbols_fd - found",
+  "-- Performing Test NN_HAVE_MSG_CONTROL",
+  "-- Performing Test NN_HAVE_MSG_CONTROL - Success",
+  "-- Performing Test NN_HAVE_GCC_ATOMIC_BUILTINS",
+  "-- Performing Test NN_HAVE_GCC_ATOMIC_BUILTINS - Success",
+  "-- Configuring done (1.3s)",
+  "-- Generating done (0.0s)",
+  "-- Build files have been written to: /tmp/portscout-verify-zzitrt9k/build-host",
+  "CMake Deprecation Warning at CMakeLists.txt:27 (cmake_minimum_required):",
+  "  Compatibility with CMake < 3.10 will be removed from a future version of",
+  "  CMake.",
+  "",
+  "  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax",
+  "  to tell CMake that the project requires at least <min> but has been updated",
+  "  to work with policies introduced by <max> or earlier."
+ ],
+ "build_links": [
+  "nanomsg",
+  "socket"
+ ],
+ "units": [
+  {
+   "source": "tools/nanocat.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "tools/options.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/ep.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/global.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/pipe.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/poll.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/sock.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/sockbase.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/core/symbol.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/aio/ctx.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/aio/fsm.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/aio/pool.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/aio/timer.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/aio/timerset.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/aio/usock.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/aio/worker.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/alloc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/atomic.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/chunk.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/chunkref.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/clock.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/closefd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/efd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/err.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/hash.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/list.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/msg.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/condvar.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/mutex.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/once.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/queue.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/random.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/sem.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/sleep.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/strcasecmp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/strcasestr.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/strncasecmp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/thread.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils/wire.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/devices/device.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/utils/dist.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/utils/excl.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/utils/fq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/utils/lb.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/utils/priolist.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/bus/bus.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/bus/xbus.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pipeline/push.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pipeline/pull.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pipeline/xpull.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pipeline/xpush.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pair/pair.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pair/xpair.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pubsub/pub.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pubsub/sub.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pubsub/trie.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pubsub/xpub.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/pubsub/xsub.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/reqrep/req.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/reqrep/rep.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/reqrep/task.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/reqrep/xrep.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/reqrep/xreq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/survey/respondent.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/survey/surveyor.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/survey/xrespondent.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/protocols/survey/xsurveyor.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/utils/backoff.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/utils/dns.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/utils/iface.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/utils/literal.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/utils/port.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/utils/streamhdr.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/utils/base64.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/inproc/binproc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/inproc/cinproc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/inproc/inproc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/inproc/ins.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/inproc/msgqueue.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/inproc/sinproc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ipc/aipc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ipc/bipc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ipc/cipc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ipc/ipc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ipc/sipc.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/tcp/atcp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/tcp/btcp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/tcp/ctcp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/tcp/stcp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/tcp/tcp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ws/aws.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ws/bws.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ws/cws.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ws/sws.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ws/ws.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ws/ws_handshake.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transports/ws/sha1.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/aio/poller.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "missing_dependencies": [],
+ "rescored": "revised scorer on the frozen findings and errors; scan not re-run",
+ "frozen_summary": {
+  "units": 98,
+  "qcc_ok": 98,
+  "host_ok": 98,
+  "findings": 4,
+  "confirmed": 0,
+  "not confirmed": 1,
+  "not compiled": 1,
+  "not checkable": 2,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.0,
+  "groups_confirmed": 0,
+  "groups_judged": 1,
+  "precision": 0.0,
+  "judged": 1,
+  "confirmed_main": 0,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 0,
+  "found": 0,
+  "missed": 0,
+  "recall": null,
+  "root_errors": 0,
+  "root_found": 0,
+  "root_recall": null,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": null,
+   "confirmed": 0
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 208,
+   "findings_unconfigured": 9,
+   "findings_configured": 4,
+   "unconfigured_not_confirmed": 6,
+   "configured_not_confirmed": 1
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "summary": {
+  "units": 98,
+  "qcc_ok": 98,
+  "host_ok": 98,
+  "findings": 4,
+  "confirmed": 0,
+  "not confirmed": 1,
+  "not compiled": 1,
+  "not checkable": 2,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.0,
+  "groups_confirmed": 0,
+  "groups_judged": 1,
+  "precision": 0.0,
+  "judged": 1,
+  "confirmed_main": 0,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 0,
+  "causes_found": 0,
+  "cause_recall": null,
+  "qnx_only_errors": 0,
+  "found": 0,
+  "missed": 0,
+  "recall": null,
+  "line_found": 0,
+  "line_recall": null,
+  "root_errors": 0,
+  "root_found": 0,
+  "root_recall": null,
+  "host_baseline": 1.0,
+  "scored": true,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 0,
+   "errors_cleared": 0,
+   "frozen_errors_reproduced": null
+  }
+ },
+ "compiler_errors": [],
+ "findings": [
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "CMakeLists.txt",
+   "line": 140,
+   "column": 5,
+   "end_line": 140,
+   "snippet": "if (CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+   "message": "`CMAKE_SYSTEM_NAME MATCHES \"Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME MATCHES \"Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "demo/pubsub_demo.c",
+   "line": 103,
+   "column": 9,
+   "end_line": 103,
+   "snippet": "sleep(10);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/aio/poller_epoll.h",
+   "line": 25,
+   "column": 1,
+   "end_line": 26,
+   "snippet": "#include <sys/epoll.h>",
+   "message": "`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "sys/epoll.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "src/transports/ipc/bipc.c",
+   "line": 305,
+   "column": 1,
+   "end_line": 305,
+   "snippet": "rc = connect (fd, (struct sockaddr*) &ss,",
+   "message": "Sources call `connect`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "connect",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "not confirmed"
+  }
+ ]
+}

@@ -1,0 +1,1149 @@
+{
+ "tool": "portscout verify",
+ "project": "libserialport-0.1.2",
+ "root": "~/src/qnx/_clones/verify-set-2/libserialport-0.1.2",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "",
+  " - Package version................. 0.1.2",
+  " - Library ABI version............. 1:1:1",
+  " - Prefix.......................... /usr/local",
+  " - Building on..................... x86_64-pc-linux-gnu",
+  " - Building for.................... x86_64-pc-nto-qnx",
+  " - Building shared / static........ yes / yes",
+  "",
+  "Compile configuration:",
+  " - C compiler...................... ~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc",
+  " - C compiler version.............. x86_64-pc-nto-qnx8.0.0-gcc (QNX8.0.0-ra7e8d3cd2255b7b0fd7ed75b5fd7082edd813c9d-1008) 12.2.0",
+  " - C compiler flags................ -g -O2",
+  " - Linker flags.................... ",
+  "",
+  "configure: WARNING: using cross tools not prefixed with host triplet",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "",
+  "libserialport configuration summary:",
+  "",
+  " - Package version................. 0.1.2",
+  " - Library ABI version............. 1:1:1",
+  " - Prefix.......................... /usr/local",
+  " - Building on..................... x86_64-pc-linux-gnu",
+  " - Building for.................... x86_64-pc-linux-gnu",
+  " - Building shared / static........ yes / yes",
+  "",
+  "Compile configuration:",
+  " - C compiler...................... /usr/bin/gcc",
+  " - C compiler version.............. gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  " - C compiler flags................ -g -O2",
+  " - Linker flags....................",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "serialport.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 18
+  },
+  {
+   "source": "timing.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 6
+  }
+ ],
+ "missing_dependencies": [],
+ "rescored": "revised scorer on the frozen findings and errors; scan not re-run",
+ "frozen_summary": {
+  "units": 2,
+  "qcc_ok": 0,
+  "host_ok": 2,
+  "findings": 31,
+  "confirmed": 6,
+  "not confirmed": 0,
+  "not compiled": 9,
+  "not checkable": 16,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 2,
+  "groups_judged": 2,
+  "precision": 1.0,
+  "judged": 6,
+  "confirmed_main": 6,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 24,
+  "found": 11,
+  "missed": 13,
+  "recall": 0.458,
+  "root_errors": 24,
+  "root_found": 11,
+  "root_recall": 0.458,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.458,
+   "confirmed": 6
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 4,
+   "findings_unconfigured": 31,
+   "findings_configured": 31,
+   "unconfigured_not_confirmed": 0,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "summary": {
+  "units": 2,
+  "qcc_ok": 0,
+  "host_ok": 2,
+  "findings": 31,
+  "confirmed": 6,
+  "not confirmed": 0,
+  "not compiled": 9,
+  "not checkable": 16,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 2,
+  "groups_judged": 2,
+  "precision": 1.0,
+  "judged": 6,
+  "confirmed_main": 6,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 4,
+  "causes_found": 2,
+  "cause_recall": 0.5,
+  "qnx_only_errors": 24,
+  "found": 22,
+  "missed": 2,
+  "recall": 0.917,
+  "line_found": 1,
+  "line_recall": 0.042,
+  "root_errors": 24,
+  "root_found": 22,
+  "root_recall": 0.917,
+  "host_baseline": 1.0,
+  "scored": true,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 2,
+   "errors_cleared": 21,
+   "frozen_errors_reproduced": [
+    24,
+    24
+   ]
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "libserialport_internal.h",
+   "line": 205,
+   "kind": "compile",
+   "symbol": "B230400",
+   "message": "'B230400' undeclared here (not in a function); did you mean 'B2400'?",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [],
+   "credit": {},
+   "cleared_by_qnx_source": false,
+   "cause": "error: libserialport_internal.h:B230400"
+  },
+  {
+   "path": "libserialport_internal.h",
+   "line": 205,
+   "kind": "compile",
+   "symbol": "B460800",
+   "message": "'B460800' undeclared here (not in a function); did you mean 'B76800'?",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [],
+   "credit": {},
+   "cleared_by_qnx_source": false,
+   "cause": "error: libserialport_internal.h:B460800"
+  },
+  {
+   "path": "serialport.c",
+   "line": 82,
+   "kind": "compile",
+   "symbol": "PATH_MAX",
+   "message": "'PATH_MAX' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 83,
+   "kind": "compile",
+   "symbol": "realpath",
+   "message": "implicit declaration of function 'realpath' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 568,
+   "kind": "compile",
+   "symbol": "open",
+   "message": "implicit declaration of function 'open'; did you mean 'fopen'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 589,
+   "kind": "compile",
+   "symbol": "flock",
+   "message": "implicit declaration of function 'flock'; did you mean 'clock'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 589,
+   "kind": "compile",
+   "symbol": "LOCK_EX",
+   "message": "'LOCK_EX' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 589,
+   "kind": "compile",
+   "symbol": "LOCK_NB",
+   "message": "'LOCK_NB' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 630,
+   "kind": "compile",
+   "symbol": "IMAXBEL",
+   "message": "'IMAXBEL' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 634,
+   "kind": "compile",
+   "symbol": "ONLCR",
+   "message": "'ONLCR' undeclared (first use in this function); did you mean 'INLCR'?",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 634,
+   "kind": "compile",
+   "symbol": "OCRNL",
+   "message": "'OCRNL' undeclared (first use in this function); did you mean 'ICRNL'?",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 634,
+   "kind": "compile",
+   "symbol": "ONOCR",
+   "message": "'ONOCR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 634,
+   "kind": "compile",
+   "symbol": "ONLRET",
+   "message": "'ONLRET' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 717,
+   "kind": "compile",
+   "symbol": "close",
+   "message": "implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 942,
+   "kind": "compile",
+   "symbol": "write",
+   "message": "implicit declaration of function 'write'; did you mean 'fwrite'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 1152,
+   "kind": "compile",
+   "symbol": "read",
+   "message": "implicit declaration of function 'read'; did you mean 'fread'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "serialport.c",
+   "line": 1861,
+   "kind": "compile",
+   "symbol": "CRTSCTS",
+   "message": "'CRTSCTS' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS224"
+   ],
+   "credit": {
+    "PS224": "line"
+   },
+   "cleared_by_qnx_source": false,
+   "cause": "error: serialport.c:CRTSCTS"
+  },
+  {
+   "path": "serialport.c",
+   "line": 2250,
+   "kind": "compile",
+   "symbol": "IXANY",
+   "message": "'IXANY' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serialport.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "timing.c",
+   "line": 30,
+   "kind": "compile",
+   "symbol": "clock_gettime",
+   "message": "implicit declaration of function 'clock_gettime' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "timing.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "timing.c",
+   "line": 30,
+   "kind": "compile",
+   "symbol": "CLOCK_MONOTONIC",
+   "message": "'CLOCK_MONOTONIC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "timing.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "timing.c",
+   "line": 64,
+   "kind": "compile",
+   "symbol": "timeradd",
+   "message": "implicit declaration of function 'timeradd'; did you mean 'time_add'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "timing.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "timing.c",
+   "line": 74,
+   "kind": "compile",
+   "symbol": "timersub",
+   "message": "implicit declaration of function 'timersub'; did you mean 'time_sub'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "timing.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "timing.c",
+   "line": 83,
+   "kind": "compile",
+   "symbol": "timercmp",
+   "message": "implicit declaration of function 'timercmp'; did you mean 'memcmp'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "timing.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  },
+  {
+   "path": "timing.c",
+   "line": 83,
+   "kind": "compile",
+   "symbol": ">",
+   "message": "expected expression before '>' token",
+   "libs": [],
+   "unit": "timing.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS227"
+   ],
+   "credit": {
+    "PS227": "setting"
+   },
+   "cleared_by_qnx_source": true,
+   "cause": "setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)"
+  }
+ ],
+ "findings": [
+  {
+   "rule": "PS227",
+   "severity": "warning",
+   "path": "Makefile.am",
+   "line": 26,
+   "column": 13,
+   "end_line": 26,
+   "snippet": "AM_CFLAGS = -std=c99 -Wall -Wextra -pedantic -Wmissing-prototypes -Wshadow",
+   "message": "`-std=c99`: in strict ISO mode QNX's headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf's AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared.",
+   "symbol": "-std=c99",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For QNX add -D_QNX_SOURCE (or -D_POSIX_C_SOURCE=200809L) to the compile flags, or use the gnu99/gnu11 dialect (CMAKE_C_EXTENSIONS ON).",
+   "status": "confirmed",
+   "compiler": "'PATH_MAX' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "autostuff/libtool.m4",
+   "line": 2873,
+   "column": 1,
+   "end_line": 2873,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "autostuff/libtool.m4",
+   "line": 3578,
+   "column": 1,
+   "end_line": 3578,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "autostuff/libtool.m4",
+   "line": 4396,
+   "column": 1,
+   "end_line": 4396,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "autostuff/libtool.m4",
+   "line": 4720,
+   "column": 1,
+   "end_line": 4720,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "autostuff/libtool.m4",
+   "line": 6966,
+   "column": 1,
+   "end_line": 6966,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 6411,
+   "column": 1,
+   "end_line": 6411,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 9634,
+   "column": 1,
+   "end_line": 9634,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 12124,
+   "column": 1,
+   "end_line": 12124,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 13317,
+   "column": 1,
+   "end_line": 13317,
+   "snippet": "linux*|darwin*|mingw*|freebsd*) :",
+   "message": "`linux*|darwin*|mingw*|freebsd*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux*|darwin*|mingw*|freebsd*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "libserialport_internal.h",
+   "line": 31,
+   "column": 1,
+   "end_line": 37,
+   "snippet": "#if defined(__linux__) || defined(__CYGWIN__)",
+   "message": "This #if enables code for __CYGWIN__ || __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__CYGWIN__ || __linux__",
+   "guard": [
+    "!defined(LIBSERIALPORT_LIBSERIALPORT_INTERNAL_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS402",
+   "severity": "warning",
+   "path": "linux.c",
+   "line": 48,
+   "column": 26,
+   "end_line": 48,
+   "snippet": "const char dir_name[] = \"/sys/class/tty/%s/device/%s%s\";",
+   "message": "`/sys/class/tty/%s/device/%s%s` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/tty/%s/device/%s%s",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS402",
+   "severity": "warning",
+   "path": "linux.c",
+   "line": 58,
+   "column": 41,
+   "end_line": 58,
+   "snippet": "snprintf(link_name, sizeof(link_name), \"/sys/class/tty/%s\", dev);",
+   "message": "`/sys/class/tty/%s` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/tty/%s",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS402",
+   "severity": "warning",
+   "path": "linux.c",
+   "line": 62,
+   "column": 42,
+   "end_line": 62,
+   "snippet": "snprintf(link_name, sizeof(link_name), \"/sys/class/tty/%s/device\", dev);",
+   "message": "`/sys/class/tty/%s/device` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/tty/%s/device",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS124",
+   "severity": "warning",
+   "path": "linux.c",
+   "line": 195,
+   "column": 9,
+   "end_line": 195,
+   "snippet": "struct serial_struct serial_info;",
+   "message": "`serial_struct` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "serial_struct",
+   "guard": [
+    "defined(HAVE_STRUCT_SERIAL_STRUCT)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS402",
+   "severity": "warning",
+   "path": "linux.c",
+   "line": 205,
+   "column": 22,
+   "end_line": 205,
+   "snippet": "if (!(dir = opendir(\"/sys/class/tty\")))",
+   "message": "`/sys/class/tty` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/tty",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS402",
+   "severity": "warning",
+   "path": "linux.c",
+   "line": 210,
+   "column": 30,
+   "end_line": 210,
+   "snippet": "snprintf(buf, sizeof(buf), \"/sys/class/tty/%s\", entry->d_name);",
+   "message": "`/sys/class/tty/%s` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/tty/%s",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS402",
+   "severity": "warning",
+   "path": "linux.c",
+   "line": 214,
+   "column": 31,
+   "end_line": 214,
+   "snippet": "snprintf(buf, sizeof(buf), \"/sys/class/tty/%s/device\", entry->d_name);",
+   "message": "`/sys/class/tty/%s/device` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/tty/%s/device",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS124",
+   "severity": "warning",
+   "path": "linux.c",
+   "line": 235,
+   "column": 29,
+   "end_line": 235,
+   "snippet": "ioctl_result = ioctl(fd, TIOCGSERIAL, &serial_info);",
+   "message": "`TIOCGSERIAL` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TIOCGSERIAL",
+   "guard": [
+    "defined(HAVE_STRUCT_SERIAL_STRUCT)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS111",
+   "severity": "warning",
+   "path": "linux_termios.c",
+   "line": 38,
+   "column": 1,
+   "end_line": 39,
+   "snippet": "#include <linux/termios.h>",
+   "message": "`<linux/termios.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/termios.h",
+   "guard": [],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS124",
+   "severity": "warning",
+   "path": "linux_termios.c",
+   "line": 44,
+   "column": 9,
+   "end_line": 44,
+   "snippet": "return TCGETS2;",
+   "message": "`TCGETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TCGETS2",
+   "guard": [
+    "defined(HAVE_STRUCT_TERMIOS2)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS124",
+   "severity": "warning",
+   "path": "linux_termios.c",
+   "line": 53,
+   "column": 9,
+   "end_line": 53,
+   "snippet": "return TCSETS2;",
+   "message": "`TCSETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TCSETS2",
+   "guard": [
+    "defined(HAVE_STRUCT_TERMIOS2)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS124",
+   "severity": "warning",
+   "path": "linux_termios.c",
+   "line": 62,
+   "column": 23,
+   "end_line": 62,
+   "snippet": "return sizeof(struct termios2);",
+   "message": "`termios2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "termios2",
+   "guard": [
+    "defined(HAVE_STRUCT_TERMIOS2)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS124",
+   "severity": "warning",
+   "path": "linux_termios.c",
+   "line": 72,
+   "column": 34,
+   "end_line": 72,
+   "snippet": "struct termios2 *term = (struct termios2 *) data;",
+   "message": "`termios2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "termios2",
+   "guard": [
+    "(defined(HAVE_TERMIOS_SPEED) || defined(HAVE_TERMIOS2_SPEED)) && HAVE_DECL_BOTHER",
+    "defined(HAVE_STRUCT_TERMIOS2)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS124",
+   "severity": "warning",
+   "path": "linux_termios.c",
+   "line": 85,
+   "column": 34,
+   "end_line": 85,
+   "snippet": "struct termios2 *term = (struct termios2 *) data;",
+   "message": "`termios2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "termios2",
+   "guard": [
+    "(defined(HAVE_TERMIOS_SPEED) || defined(HAVE_TERMIOS2_SPEED)) && HAVE_DECL_BOTHER",
+    "defined(HAVE_STRUCT_TERMIOS2)"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS124",
+   "severity": "warning",
+   "path": "linux_termios.c",
+   "line": 90,
+   "column": 19,
+   "end_line": 90,
+   "snippet": "term->c_cflag |= BOTHER;",
+   "message": "`BOTHER` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "BOTHER",
+   "guard": [
+    "(defined(HAVE_TERMIOS_SPEED) || defined(HAVE_TERMIOS2_SPEED)) && HAVE_DECL_BOTHER"
+   ],
+   "feature_guarded": true,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "serialport.c",
+   "line": 1861,
+   "column": 27,
+   "end_line": 1861,
+   "snippet": "if (data->term.c_cflag & CRTSCTS) {",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "serialport.c",
+   "line": 2182,
+   "column": 27,
+   "end_line": 2182,
+   "snippet": "data->term.c_iflag |= CRTSCTS;",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "serialport.c",
+   "line": 2184,
+   "column": 28,
+   "end_line": 2184,
+   "snippet": "data->term.c_iflag &= ~CRTSCTS;",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "serialport.c",
+   "line": 2187,
+   "column": 29,
+   "end_line": 2187,
+   "snippet": "if (data->term.c_iflag & CRTSCTS) {",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "serialport.c",
+   "line": 2206,
+   "column": 28,
+   "end_line": 2206,
+   "snippet": "data->term.c_iflag |= CRTSCTS;",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' undeclared (first use in this function)"
+  }
+ ]
+}

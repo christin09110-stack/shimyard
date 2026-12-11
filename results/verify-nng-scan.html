@@ -1,0 +1,99 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/nng</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/nng · 325 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>2</b><span>errors</span></div><div><b>26</b><span>warnings</span></div>
+<div><b>2</b><span>notes</span></div><div><b>18</b><span>likely optional</span></div><div><b>5.5</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 10 inside a branch QNX never compiles.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS601"><span class="dot warning"></span>CMake logic that equates Unix with Linux</a><span>2.0</span></li><li><a href="#PS301"><span class="dot warning"></span>OS list in a conditional that leaves QNX out</a><span>1.5</span></li><li><a href="#PS118"><span class="dot error"></span>getrandom / sys/random.h are not available</a><span>1.0</span></li><li><a href="#PS222"><span class="dot error"></span>&lt;sys/errno.h&gt; does not exist on QNX</a><span>0.5</span></li><li><a href="#PS211"><span class="dot warning"></span>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</a><span>0.5</span></li><li><a href="#PS101"><span class="dot warning"></span>epoll is not part of QNX libc</a><span>0</span></li><li><a href="#PS102"><span class="dot warning"></span>epoll features the qnx-ports shim does not provide</a><span>0</span></li><li><a href="#PS103"><span class="dot warning"></span>eventfd has no QNX equivalent</a><span>0</span></li><li><a href="#PS504"><span class="dot note"></span>Periodic loop paced with relative sleeps</a><span>0.0</span></li></ol></nav>
+<section class="issue warning" id="PS601">
+<header><span class=sev>warning</span><h2>CMake logic that equates Unix with Linux</h2><span class=id>PS601</span>
+<span class=pts>2.0 pts</span></header>
+<p class=msg>`CMAKE_SYSTEM_NAME MATCHES &quot;Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.</p><p class=fix>Add an explicit QNX branch (CMAKE_SYSTEM_NAME is &quot;QNX&quot;, and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/tools/nngcat/CMakeLists.txt</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/tools/nngcat/CMakeLists.txt">20</a> <a href="file://~/src/qnx/_clones/nng/src/tools/nngcat/CMakeLists.txt">25</a></td><td class=snip>if (NNG_TESTS AND CMAKE_SYSTEM_NAME MATCHES &quot;Linux&quot;)</td></tr><tr><td class=path>CMakeLists.txt</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/nng/CMakeLists.txt">283</a></td><td class=snip>if (CMAKE_SYSTEM_NAME MATCHES &quot;Linux&quot;)</td></tr><tr><td class=path>demo/stream/CMakeLists.txt</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/nng/demo/stream/CMakeLists.txt">19</a></td><td class=snip>if (CMAKE_SYSTEM_NAME MATCHES &quot;Linux&quot;)</td></tr></tbody></table>
+<footer>4 findings in 3 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue warning" id="PS301">
+<header><span class=sev>warning</span><h2>OS list in a conditional that leaves QNX out</h2><span class=id>PS301</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>This #if enables code for NNG_PLATFORM_DARWIN || NNG_PLATFORM_LINUX but not QNX; QNX takes the other branch.</p><p class=fix>Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/sp/transport/ipc/ipc_test.c</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/sp/transport/ipc/ipc_test.c">832</a> <a href="file://~/src/qnx/_clones/nng/src/sp/transport/ipc/ipc_test.c">836</a> <a href="file://~/src/qnx/_clones/nng/src/sp/transport/ipc/ipc_test.c">840</a></td><td class=snip>#if defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)<span class=guard>inside defined(NNG_PLATFORM_POSIX)</span></td></tr><tr><td class=path>src/sp/transport/socket/sockfd_test.c</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/sp/transport/socket/sockfd_test.c">480</a> <a href="file://~/src/qnx/_clones/nng/src/sp/transport/socket/sockfd_test.c">484</a> <a href="file://~/src/qnx/_clones/nng/src/sp/transport/socket/sockfd_test.c">488</a></td><td class=snip>#if defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)<span class=guard>inside defined(NNG_HAVE_SOCKETPAIR)</span></td></tr><tr><td class=path>src/supplemental/http/http_server_test.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/supplemental/http/http_server_test.c">165</a></td><td class=snip>#elif defined(NNG_PLATFORM_DARWIN) || defined(NNG_PLATFORM_LINUX)<span class=guard>inside defined(NNG_PLATFORM_POSIX) || defined(NNG_HAVE_UNIX_SOCKETS) &amp;&amp; !(defined(NNG_PLATFORM_WINDOWS))</span></td></tr></tbody></table>
+<footer>7 findings in 3 files · Platform conditionals · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS118">
+<header><span class=sev>error</span><h2>getrandom / sys/random.h are not available</h2><span class=id>PS118</span>
+<span class=pts>1.0 pts</span></header>
+<p class=msg>`sys/random.h` is not in the QNX 8.0 C library.</p><p class=msg>`getentropy` is not in the QNX 8.0 C library.</p><p class=fix>Read from /dev/urandom (served by the QNX random service), or use the TLS library&#x27;s RNG.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/platform/posix/posix_rand_getentropy.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_rand_getentropy.c">22</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_rand_getentropy.c">33</a></td><td class=snip>#include &lt;sys/random.h&gt;<span class=guard>inside defined(NNG_HAVE_SYS_RANDOM)</span></td></tr><tr><td class=path>src/platform/posix/posix_rand_getrandom.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_rand_getrandom.c">19</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_rand_getrandom.c">35</a></td><td class=snip>#include &lt;sys/random.h&gt;</td></tr></tbody></table>
+<footer>4 findings in 2 files · Linux kernel interfaces · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS222">
+<header><span class=sev>error</span><h2>&lt;sys/errno.h&gt; does not exist on QNX</h2><span class=id>PS222</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`&lt;sys/errno.h&gt;` is a glibc/BSD alias for &lt;errno.h&gt;; QNX 8.0 ships only &lt;errno.h&gt; (checked in the SDP 8.0 include tree).</p><p class=fix>Include &lt;errno.h&gt; instead; it is the portable spelling everywhere. `portscout shims` also writes a sys/errno.h forwarder for builds you cannot edit.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/platform/posix/posix_udp.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_udp.c">14</a></td><td class=snip>#include &lt;sys/errno.h&gt;</td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/e/errno.html">errno.html</a></footer></section><section class="issue warning" id="PS211">
+<header><span class=sev>warning</span><h2>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</h2><span class=id>PS211</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`timeval` is used but &lt;sys/time.h&gt; is never included; on QNX struct timeval is only declared there.</p><p class=fix>Add #include &lt;sys/time.h&gt; (valkey, emacs, libssh2 ports).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/supplemental/tls/openssl/openssl.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/supplemental/tls/openssl/openssl.c">332</a></td><td class=snip>struct timeval tv;</td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS101">
+<header><span class=sev>warning</span><h2>epoll is not part of QNX libc</h2><span class=id>PS101</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.</p><p class=msg>`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/platform/posix/posix_pollq_epoll.c</td><td class=n>8</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">19</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">96</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">101</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">129</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">206</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">294</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">314</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">320</a></td><td class=snip>#include &lt;sys/epoll.h&gt;<span class=guard>inside defined(NNG_HAVE_EPOLL)</span></td></tr></tbody></table>
+<footer>8 findings in 1 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a> <a href="https://github.com/qnx-ports/epoll">epoll</a></footer></section><section class="issue warning" id="PS102">
+<header><span class=sev>warning</span><h2>epoll features the qnx-ports shim does not provide</h2><span class=id>PS102</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`EPOLLONESHOT` is not provided by the qnx-ports epoll shim (it defines level-triggered IN/OUT/PRI/ERR/HUP only).</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>Edge-triggered and one-shot modes need a rewrite to level-triggered handling, or an explicit re-arm after each event. Replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/platform/posix/posix_pollq_epoll.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">90</a></td><td class=snip>ev.events   = events | EPOLLONESHOT;<span class=guard>inside defined(NNG_HAVE_EPOLL)</span></td></tr></tbody></table>
+<footer>1 findings in 1 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://github.com/qnx-ports/epoll">epoll</a></footer></section><section class="issue warning" id="PS103">
+<header><span class=sev>warning</span><h2>eventfd has no QNX equivalent</h2><span class=id>PS103</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`sys/eventfd.h` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd.</p><p class=msg>`eventfd` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>Link the eventfd shim library (-leventfd, as the foot port does) or QNX&#x27;s shim example (gitlab.com/qnx/projects/shim-demo), or replace it with a pipe for wake-ups. Inside a QNX-native design, send a pulse instead.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/platform/posix/posix_pollq_epoll.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">20</a> <a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_pollq_epoll.c">284</a></td><td class=snip>#include &lt;sys/eventfd.h&gt;<span class=guard>inside defined(NNG_HAVE_EPOLL)</span></td></tr></tbody></table>
+<footer>2 findings in 1 files · Linux kernel interfaces · basis: doc
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html">sysarch_Create_shim.html</a> <a href="https://gitlab.com/qnx/projects/shim-demo">shim-demo</a></footer></section><section class="issue note" id="PS504">
+<header><span class=sev>note</span><h2>Periodic loop paced with relative sleeps</h2><span class=id>PS504</span>
+<span class=pts>0.0 pts</span></header>
+<p class=msg>`nanosleep` inside a loop drifts by the loop&#x27;s own run time each cycle.</p><p class=fix>For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>src/platform/posix/posix_clock.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/platform/posix/posix_clock.c">82</a></td><td class=snip>if (nanosleep(&amp;ts, &amp;ts) == 0) {<span class=guard>inside defined(NNG_PLATFORM_POSIX) &amp;&amp; defined(NNG_HAVE_CLOCK_GETTIME) &amp;&amp; !defined(NNG_USE_GETTIMEOFDAY)</span></td></tr><tr><td class=path>src/testing/util.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/nng/src/testing/util.c">159</a></td><td class=snip>if (nanosleep(&amp;ts, &amp;ts) == 0) {<span class=guard>inside !(defined(_WIN32)) &amp;&amp; defined(CLOCK_MONOTONIC)</span></td></tr></tbody></table>
+<footer>2 findings in 2 files · Real-time readiness · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_nanosleep.html">clock_nanosleep.html</a></footer></section>
+</main></html>

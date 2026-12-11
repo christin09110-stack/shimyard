@@ -1,0 +1,25 @@
+# qcc -Vgcc_ntox86_64 -Wall -Wextra -Werror; run on own QEMU QNX 8.0 VM (ssh 2236) 2026-11-14T18:30:31Z
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+PASS pipes
+PASS epoll_create1
+PASS ctl add a
+PASS add twice -> EEXIST
+PASS EPOLLET -> EINVAL
+PASS ctl add b oneshot
+PASS nothing ready -> 0
+PASS a readable, data.u64 kept
+PASS level-triggered: still readable
+PASS b readable
+PASS oneshot: disarmed after one report
+PASS MOD re-arms
+PASS DEL removes
+PASS DEL again -> ENOENT
+PASS blocks until another thread writes
+PASS EPOLLOUT on pipe write end
+     after close: n=1 events=0x1
+PASS writer closed -> read end reported (HUP or EOF), closed write end dropped from the set
+PASS DEL of a closed fd -> -1 (EBADF)
+PASS second set independent
+PASS reused epfd number starts empty
+ALL PASS: 0 failed
+exit 0

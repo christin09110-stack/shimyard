@@ -1,0 +1,2212 @@
+{
+ "split": "heldout",
+ "metric": "related-hit v3 (token-related, +-5 lines, or the recommended fix)",
+ "portscout_version": "0.2.0",
+ "portscout_commit": "26de37d",
+ "versions": {
+  "tree-sitter": "0.26.0",
+  "tree-sitter-c": "0.24.2",
+  "tree-sitter-cpp": "0.23.4",
+  "PyYAML": "6.0.3"
+ },
+ "aports_commit": "1e319b1f87b1df056516a4e5afa9274b2aba8e3d",
+ "packages_scanned": 65,
+ "packages_with_scanned_qnx_hunks": 37,
+ "results": {
+  "portscout": {
+   "hunk_recall": 0.104,
+   "hunk_recall_per_package_mean": 0.217,
+   "issue_recall_per_package_mean": 0.351,
+   "issues": 46,
+   "issues_found": 16,
+   "hunks": 260,
+   "hunks_found": 27,
+   "precision_lower_bound": 0.16,
+   "flags_in_patched_files": 243,
+   "related_flags": 39,
+   "flags_total": 6677
+  },
+  "grep-os-if": {
+   "hunk_recall": 0.092,
+   "hunk_recall_per_package_mean": 0.123,
+   "issue_recall_per_package_mean": 0.239,
+   "issues": 46,
+   "issues_found": 10,
+   "hunks": 260,
+   "hunks_found": 24,
+   "precision_lower_bound": 0.079,
+   "flags_in_patched_files": 381,
+   "related_flags": 30,
+   "flags_total": 381
+  },
+  "grep-if": {
+   "hunk_recall": 0.254,
+   "hunk_recall_per_package_mean": 0.439,
+   "issue_recall_per_package_mean": 0.541,
+   "issues": 46,
+   "issues_found": 23,
+   "hunks": 260,
+   "hunks_found": 66,
+   "precision_lower_bound": 0.029,
+   "flags_in_patched_files": 3426,
+   "related_flags": 99,
+   "flags_total": 3426
+  },
+  "grep-names": {
+   "hunk_recall": 0.042,
+   "hunk_recall_per_package_mean": 0.032,
+   "issue_recall_per_package_mean": 0.14,
+   "issues": 46,
+   "issues_found": 7,
+   "hunks": 260,
+   "hunks_found": 11,
+   "precision_lower_bound": 0.018,
+   "flags_in_patched_files": 1416,
+   "related_flags": 25,
+   "flags_total": 55380
+  }
+ },
+ "walls": {
+  "portscout": {
+   "real": 20,
+   "flagged": 21,
+   "flagged_real": 6,
+   "recall": 0.3,
+   "precision": 0.286
+  },
+  "grep-names": {
+   "real": 20,
+   "flagged": 30,
+   "flagged_real": 5,
+   "recall": 0.25,
+   "precision": 0.167
+  }
+ },
+ "effort_vs_patch_lines_spearman": 0.366,
+ "per_rule": {
+  "PS101": {
+   "related": 0,
+   "in_patched_files": 2,
+   "title": "epoll is not part of QNX libc"
+  },
+  "PS102": {
+   "related": 0,
+   "in_patched_files": 1,
+   "title": "epoll features the qnx-ports shim does not provide"
+  },
+  "PS109": {
+   "related": 0,
+   "in_patched_files": 4,
+   "title": "sysconf(_SC_PHYS_PAGES) returns -1 on QNX"
+  },
+  "PS110": {
+   "related": 0,
+   "in_patched_files": 1,
+   "title": "Linux CPU affinity calls; QNX uses thread runmasks"
+  },
+  "PS113": {
+   "related": 1,
+   "in_patched_files": 8,
+   "title": "syscall() and SYS_* numbers are Linux ABI"
+  },
+  "PS114": {
+   "related": 0,
+   "in_patched_files": 2,
+   "title": "SO_PEERCRED / struct ucred are Linux spellings"
+  },
+  "PS116": {
+   "related": 0,
+   "in_patched_files": 6,
+   "title": "Linux-only descriptor calls"
+  },
+  "PS117": {
+   "related": 0,
+   "in_patched_files": 2,
+   "title": "statfs / sys/vfs.h are Linux; QNX uses statvfs"
+  },
+  "PS118": {
+   "related": 0,
+   "in_patched_files": 1,
+   "title": "getrandom / sys/random.h are not available"
+  },
+  "PS119": {
+   "related": 1,
+   "in_patched_files": 4,
+   "title": "getauxval / sys/auxv.h for CPU features"
+  },
+  "PS120": {
+   "related": 0,
+   "in_patched_files": 4,
+   "title": "Linux namespaces, capabilities and port I/O calls"
+  },
+  "PS124": {
+   "related": 0,
+   "in_patched_files": 4,
+   "title": "Linux serial-port ABI (termios2, serial_struct, RS-485 ioctls)"
+  },
+  "PS201": {
+   "related": 1,
+   "in_patched_files": 5,
+   "title": "Headers that only glibc provides"
+  },
+  "PS202": {
+   "related": 2,
+   "in_patched_files": 55,
+   "title": "GNU extensions missing from QNX libc"
+  },
+  "PS204": {
+   "related": 0,
+   "in_patched_files": 6,
+   "title": "Code that picks the GNU variant of a function when _GNU_SOURCE is set"
+  },
+  "PS205": {
+   "related": 0,
+   "in_patched_files": 6,
+   "title": "glibc endian.h conversion helpers"
+  },
+  "PS206": {
+   "related": 1,
+   "in_patched_files": 2,
+   "title": "makedev() takes three arguments on QNX"
+  },
+  "PS208": {
+   "related": 4,
+   "in_patched_files": 4,
+   "title": "Unguarded min/max macros collide with QNX headers"
+  },
+  "PS209": {
+   "related": 0,
+   "in_patched_files": 1,
+   "title": "sysexits.h is missing on QNX"
+  },
+  "PS210": {
+   "related": 2,
+   "in_patched_files": 4,
+   "title": "select()/fd_set used without <sys/select.h>"
+  },
+  "PS211": {
+   "related": 0,
+   "in_patched_files": 6,
+   "title": "struct timeval / gettimeofday used without <sys/time.h>"
+  },
+  "PS212": {
+   "related": 10,
+   "in_patched_files": 10,
+   "title": "forkpty/openpty are declared in <unix.h> on QNX"
+  },
+  "PS215": {
+   "related": 2,
+   "in_patched_files": 2,
+   "title": "dl_iterate_phdr lives in <sys/link.h> with a const callback"
+  },
+  "PS216": {
+   "related": 1,
+   "in_patched_files": 1,
+   "title": "SA_RESTART is not defined on QNX"
+  },
+  "PS217": {
+   "related": 0,
+   "in_patched_files": 2,
+   "title": "IOV_MAX / _SC_IOV_MAX"
+  },
+  "PS218": {
+   "related": 1,
+   "in_patched_files": 1,
+   "title": "_XOPEN_SOURCE defined without a value hides QNX extensions"
+  },
+  "PS219": {
+   "related": 0,
+   "in_patched_files": 9,
+   "title": "POSIX locale objects (*_l functions)"
+  },
+  "PS221": {
+   "related": 0,
+   "in_patched_files": 1,
+   "title": "Functions QNX 8.0 removed from libc"
+  },
+  "PS301": {
+   "related": 6,
+   "in_patched_files": 52,
+   "title": "OS list in a conditional that leaves QNX out"
+  },
+  "PS302": {
+   "related": 0,
+   "in_patched_files": 2,
+   "title": "#error for unknown platforms is reached on QNX"
+  },
+  "PS303": {
+   "related": 2,
+   "in_patched_files": 9,
+   "title": "Exclusion list of exotic Unixes without QNX"
+  },
+  "PS401": {
+   "related": 1,
+   "in_patched_files": 4,
+   "title": "Linux /proc layout"
+  },
+  "PS501": {
+   "related": 0,
+   "in_patched_files": 4,
+   "title": "Process-wide priority calls; QNX priorities are per thread"
+  },
+  "PS504": {
+   "related": 0,
+   "in_patched_files": 4,
+   "title": "Periodic loop paced with relative sleeps"
+  },
+  "PS505": {
+   "related": 0,
+   "in_patched_files": 1,
+   "title": "vfork()"
+  },
+  "PS601": {
+   "related": 0,
+   "in_patched_files": 5,
+   "title": "CMake logic that equates Unix with Linux"
+  },
+  "PS603": {
+   "related": 0,
+   "in_patched_files": 2,
+   "title": "C90/C89 language standard"
+  },
+  "PS604": {
+   "related": 1,
+   "in_patched_files": 2,
+   "title": "Socket code but no libsocket on the link line"
+  },
+  "PS607": {
+   "related": 2,
+   "in_patched_files": 3,
+   "title": "configure host_os case lists without QNX"
+  },
+  "PS712": {
+   "related": 1,
+   "in_patched_files": 1,
+   "title": "__QNXNTO__ and _NTO_VERSION are deprecated"
+  }
+ },
+ "per_package": [
+  {
+   "pkg": "apk-tools",
+   "points": 24.2,
+   "hunk_lines": 23,
+   "walls": [
+    "socket"
+   ],
+   "walls_flagged": [],
+   "findings_total": 78,
+   "portscout": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 5,
+    "related": 0,
+    "flags_total": 78
+   },
+   "grep-os-if": {
+    "hunks": 8,
+    "found": 5,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 7,
+    "related": 5,
+    "flags_total": 7
+   },
+   "grep-if": {
+    "hunks": 8,
+    "found": 5,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 21,
+    "related": 7,
+    "flags_total": 21
+   },
+   "grep-names": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 29,
+    "related": 0,
+    "flags_total": 188
+   }
+  },
+  {
+   "pkg": "bison",
+   "points": 42.0,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [
+    "locale-shim"
+   ],
+   "findings_total": 123,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 2,
+    "related": 0,
+    "flags_total": 123
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 13,
+    "related": 0,
+    "flags_total": 13
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 193,
+    "related": 2,
+    "flags_total": 193
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 7,
+    "related": 0,
+    "flags_total": 999
+   }
+  },
+  {
+   "pkg": "bzip2",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "diffutils",
+   "points": 45.0,
+   "hunk_lines": 6,
+   "walls": [],
+   "walls_flagged": [
+    "locale-shim"
+   ],
+   "findings_total": 148,
+   "portscout": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 7,
+    "related": 0,
+    "flags_total": 148
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 2,
+    "related": 0,
+    "flags_total": 2
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 18,
+    "related": 0,
+    "flags_total": 18
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 11,
+    "related": 0,
+    "flags_total": 1098
+   }
+  },
+  {
+   "pkg": "lua5.4",
+   "points": 1.0,
+   "hunk_lines": 20,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 1,
+   "portscout": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 1
+   },
+   "grep-os-if": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 3,
+    "related": 0,
+    "flags_total": 3
+   },
+   "grep-if": {
+    "hunks": 8,
+    "found": 2,
+    "issues": 2,
+    "issues_found": 1,
+    "in_patched": 41,
+    "related": 2,
+    "flags_total": 41
+   },
+   "grep-names": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 4,
+    "related": 0,
+    "flags_total": 204
+   }
+  },
+  {
+   "pkg": "patch",
+   "points": 6.0,
+   "hunk_lines": 5,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 11,
+   "portscout": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 11
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 6,
+    "related": 0,
+    "flags_total": 6
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 606
+   }
+  },
+  {
+   "pkg": "pax-utils",
+   "points": 13.2,
+   "hunk_lines": 2,
+   "walls": [
+    "regex"
+   ],
+   "walls_flagged": [
+    "regex"
+   ],
+   "findings_total": 15,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 15
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 1
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 42,
+    "related": 3,
+    "flags_total": 42
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 12,
+    "related": 0,
+    "flags_total": 52
+   }
+  },
+  {
+   "pkg": "python3",
+   "points": 53.0,
+   "hunk_lines": 61,
+   "walls": [
+    "epoll",
+    "eventfd",
+    "regex",
+    "socket"
+   ],
+   "walls_flagged": [],
+   "findings_total": 199,
+   "portscout": {
+    "hunks": 21,
+    "found": 5,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 68,
+    "related": 11,
+    "flags_total": 199
+   },
+   "grep-os-if": {
+    "hunks": 21,
+    "found": 5,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 115,
+    "related": 5,
+    "flags_total": 115
+   },
+   "grep-if": {
+    "hunks": 21,
+    "found": 11,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 1762,
+    "related": 21,
+    "flags_total": 1762
+   },
+   "grep-names": {
+    "hunks": 21,
+    "found": 3,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 449,
+    "related": 7,
+    "flags_total": 6059
+   }
+  },
+  {
+   "pkg": "python3-gpep517",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "tar",
+   "points": 49.0,
+   "hunk_lines": 4,
+   "walls": [
+    "regex",
+    "socket"
+   ],
+   "walls_flagged": [
+    "locale-shim"
+   ],
+   "findings_total": 164,
+   "portscout": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 2,
+    "issues_found": 1,
+    "in_patched": 1,
+    "related": 1,
+    "flags_total": 164
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 6,
+    "related": 0,
+    "flags_total": 6
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 4,
+    "related": 0,
+    "flags_total": 942
+   }
+  },
+  {
+   "pkg": "xz",
+   "points": 16.0,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 35,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 35
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 5,
+    "related": 0,
+    "flags_total": 5
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 61,
+    "related": 2,
+    "flags_total": 61
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 25,
+    "related": 0,
+    "flags_total": 452
+   }
+  },
+  {
+   "pkg": "zlib",
+   "points": 1.0,
+   "hunk_lines": 5,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 5,
+   "portscout": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 5
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 377
+   }
+  },
+  {
+   "pkg": "abseil-cpp",
+   "points": 20.2,
+   "hunk_lines": 3,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 51,
+   "portscout": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 1,
+    "related": 1,
+    "flags_total": 51
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 2,
+    "related": 2,
+    "flags_total": 2
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 7,
+    "related": 3,
+    "flags_total": 7
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 742
+   }
+  },
+  {
+   "pkg": "ada",
+   "points": 4.0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 7
+  },
+  {
+   "pkg": "capnproto",
+   "points": 27.5,
+   "hunk_lines": 56,
+   "walls": [
+    "socket"
+   ],
+   "walls_flagged": [
+    "epoll",
+    "socket"
+   ],
+   "findings_total": 39,
+   "portscout": {
+    "hunks": 22,
+    "found": 2,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 27,
+    "related": 2,
+    "flags_total": 39
+   },
+   "grep-os-if": {
+    "hunks": 22,
+    "found": 6,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 125,
+    "related": 7,
+    "flags_total": 125
+   },
+   "grep-if": {
+    "hunks": 22,
+    "found": 10,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 246,
+    "related": 12,
+    "flags_total": 246
+   },
+   "grep-names": {
+    "hunks": 22,
+    "found": 2,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 267,
+    "related": 2,
+    "flags_total": 503
+   }
+  },
+  {
+   "pkg": "chrpath",
+   "points": 2.5,
+   "hunk_lines": 13,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 5,
+   "portscout": {
+    "hunks": 6,
+    "found": 3,
+    "issues": 3,
+    "issues_found": 2,
+    "in_patched": 5,
+    "related": 3,
+    "flags_total": 5
+   },
+   "grep-os-if": {
+    "hunks": 6,
+    "found": 0,
+    "issues": 3,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 6,
+    "found": 5,
+    "issues": 3,
+    "issues_found": 2,
+    "in_patched": 14,
+    "related": 6,
+    "flags_total": 14
+   },
+   "grep-names": {
+    "hunks": 6,
+    "found": 2,
+    "issues": 3,
+    "issues_found": 2,
+    "in_patched": 12,
+    "related": 3,
+    "flags_total": 14
+   }
+  },
+  {
+   "pkg": "datefudge",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "epiphany",
+   "points": 7.8,
+   "hunk_lines": 32,
+   "walls": [
+    "locale-shim",
+    "socket"
+   ],
+   "walls_flagged": [
+    "locale-shim",
+    "socket"
+   ],
+   "findings_total": 38,
+   "portscout": {
+    "hunks": 5,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 3,
+    "related": 0,
+    "flags_total": 38
+   },
+   "grep-os-if": {
+    "hunks": 5,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 3,
+    "related": 0,
+    "flags_total": 3
+   },
+   "grep-if": {
+    "hunks": 5,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 3,
+    "related": 0,
+    "flags_total": 3
+   },
+   "grep-names": {
+    "hunks": 5,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 56,
+    "related": 0,
+    "flags_total": 2042
+   }
+  },
+  {
+   "pkg": "exiv2",
+   "points": 6.0,
+   "hunk_lines": 4,
+   "walls": [
+    "socket"
+   ],
+   "walls_flagged": [],
+   "findings_total": 10,
+   "portscout": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 1,
+    "related": 1,
+    "flags_total": 10
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 6,
+    "related": 1,
+    "flags_total": 6
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 2,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 17,
+    "related": 3,
+    "flags_total": 17
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 7,
+    "related": 0,
+    "flags_total": 470
+   }
+  },
+  {
+   "pkg": "fast-cdr",
+   "points": 0.8,
+   "hunk_lines": 8,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 3,
+   "portscout": {
+    "hunks": 4,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 3
+   },
+   "grep-os-if": {
+    "hunks": 4,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 4,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-names": {
+    "hunks": 4,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 4,
+    "related": 0,
+    "flags_total": 22
+   }
+  },
+  {
+   "pkg": "fcft",
+   "points": 5.2,
+   "hunk_lines": 12,
+   "walls": [
+    "locale-shim"
+   ],
+   "walls_flagged": [
+    "locale-shim"
+   ],
+   "findings_total": 15,
+   "portscout": {
+    "hunks": 3,
+    "found": 2,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 13,
+    "related": 4,
+    "flags_total": 15
+   },
+   "grep-os-if": {
+    "hunks": 3,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 3,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 55,
+    "related": 0,
+    "flags_total": 55
+   },
+   "grep-names": {
+    "hunks": 3,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 16,
+    "related": 0,
+    "flags_total": 51
+   }
+  },
+  {
+   "pkg": "file",
+   "points": 3.5,
+   "hunk_lines": 0,
+   "walls": [
+    "regex"
+   ],
+   "walls_flagged": [
+    "locale-shim"
+   ],
+   "findings_total": 29
+  },
+  {
+   "pkg": "fio",
+   "points": 55.0,
+   "hunk_lines": 3,
+   "walls": [],
+   "walls_flagged": [
+    "eventfd",
+    "sysv-ipc-shim",
+    "timerfd"
+   ],
+   "findings_total": 158,
+   "portscout": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 158
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 5,
+    "related": 0,
+    "flags_total": 5
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 4,
+    "related": 0,
+    "flags_total": 775
+   }
+  },
+  {
+   "pkg": "g3log",
+   "points": 7.8,
+   "hunk_lines": 34,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 7,
+   "portscout": {
+    "hunks": 11,
+    "found": 2,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 4,
+    "related": 3,
+    "flags_total": 7
+   },
+   "grep-os-if": {
+    "hunks": 11,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 3,
+    "related": 1,
+    "flags_total": 3
+   },
+   "grep-if": {
+    "hunks": 11,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 6,
+    "related": 1,
+    "flags_total": 6
+   },
+   "grep-names": {
+    "hunks": 11,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 4,
+    "related": 2,
+    "flags_total": 22
+   }
+  },
+  {
+   "pkg": "gdb",
+   "points": 363.1,
+   "hunk_lines": 2091,
+   "walls": [],
+   "walls_flagged": [
+    "sysv-ipc-shim"
+   ],
+   "findings_total": 3503,
+   "portscout": {
+    "hunks": 125,
+    "found": 4,
+    "issues": 2,
+    "issues_found": 1,
+    "in_patched": 58,
+    "related": 4,
+    "flags_total": 3503
+   },
+   "grep-os-if": {
+    "hunks": 125,
+    "found": 1,
+    "issues": 2,
+    "issues_found": 1,
+    "in_patched": 10,
+    "related": 4,
+    "flags_total": 10
+   },
+   "grep-if": {
+    "hunks": 125,
+    "found": 15,
+    "issues": 2,
+    "issues_found": 1,
+    "in_patched": 324,
+    "related": 22,
+    "flags_total": 324
+   },
+   "grep-names": {
+    "hunks": 125,
+    "found": 2,
+    "issues": 2,
+    "issues_found": 1,
+    "in_patched": 204,
+    "related": 10,
+    "flags_total": 10814
+   }
+  },
+  {
+   "pkg": "geany-plugins",
+   "points": 2.2,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 17,
+   "portscout": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 4,
+    "related": 4,
+    "flags_total": 17
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 22,
+    "related": 1,
+    "flags_total": 22
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 6,
+    "related": 0,
+    "flags_total": 1034
+   }
+  },
+  {
+   "pkg": "giflib",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "git",
+   "points": 121.5,
+   "hunk_lines": 16,
+   "walls": [
+    "regex"
+   ],
+   "walls_flagged": [],
+   "findings_total": 1619,
+   "portscout": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 1619
+   },
+   "grep-os-if": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-names": {
+    "hunks": 8,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 7,
+    "related": 0,
+    "flags_total": 2914
+   }
+  },
+  {
+   "pkg": "glfw",
+   "points": 19.2,
+   "hunk_lines": 4,
+   "walls": [
+    "timerfd"
+   ],
+   "walls_flagged": [
+    "fsnotify",
+    "regex",
+    "timerfd"
+   ],
+   "findings_total": 37,
+   "portscout": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 6,
+    "related": 0,
+    "flags_total": 37
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 6,
+    "related": 0,
+    "flags_total": 6
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 22,
+    "related": 0,
+    "flags_total": 22
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 2,
+    "issues_found": 0,
+    "in_patched": 3,
+    "related": 0,
+    "flags_total": 283
+   }
+  },
+  {
+   "pkg": "glib",
+   "points": 45.2,
+   "hunk_lines": 7,
+   "walls": [
+    "socket"
+   ],
+   "walls_flagged": [
+    "fsnotify",
+    "locale-shim"
+   ],
+   "findings_total": 199,
+   "portscout": {
+    "hunks": 3,
+    "found": 1,
+    "issues": 3,
+    "issues_found": 1,
+    "in_patched": 15,
+    "related": 1,
+    "flags_total": 199
+   },
+   "grep-os-if": {
+    "hunks": 3,
+    "found": 1,
+    "issues": 3,
+    "issues_found": 1,
+    "in_patched": 26,
+    "related": 1,
+    "flags_total": 26
+   },
+   "grep-if": {
+    "hunks": 3,
+    "found": 1,
+    "issues": 3,
+    "issues_found": 1,
+    "in_patched": 109,
+    "related": 1,
+    "flags_total": 109
+   },
+   "grep-names": {
+    "hunks": 3,
+    "found": 0,
+    "issues": 3,
+    "issues_found": 0,
+    "in_patched": 173,
+    "related": 0,
+    "flags_total": 18757
+   }
+  },
+  {
+   "pkg": "graphene",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "gst-plugins-base",
+   "points": 19.2,
+   "hunk_lines": 0,
+   "walls": [
+    "socket"
+   ],
+   "walls_flagged": [
+    "sysv-ipc-shim"
+   ],
+   "findings_total": 46
+  },
+  {
+   "pkg": "gthumb",
+   "points": 1.2,
+   "hunk_lines": 3,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 2,
+   "portscout": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 1,
+    "related": 1,
+    "flags_total": 2
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 1912
+   }
+  },
+  {
+   "pkg": "iperf3",
+   "points": 18.5,
+   "hunk_lines": 4,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 53,
+   "portscout": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 3,
+    "related": 0,
+    "flags_total": 53
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 4,
+    "related": 0,
+    "flags_total": 4
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 22,
+    "related": 1,
+    "flags_total": 22
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 46,
+    "related": 1,
+    "flags_total": 145
+   }
+  },
+  {
+   "pkg": "itstools",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "json-glib",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "libassuan",
+   "points": 7.2,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 20,
+   "portscout": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 2,
+    "related": 1,
+    "flags_total": 20
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 40,
+    "related": 1,
+    "flags_total": 40
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 6,
+    "related": 0,
+    "flags_total": 150
+   }
+  },
+  {
+   "pkg": "libgcrypt",
+   "points": 10.5,
+   "hunk_lines": 3,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 48,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 48
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 3,
+    "related": 0,
+    "flags_total": 3
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 24,
+    "related": 1,
+    "flags_total": 24
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 654
+   }
+  },
+  {
+   "pkg": "libsecret",
+   "points": 5.5,
+   "hunk_lines": 4,
+   "walls": [],
+   "walls_flagged": [
+    "socket"
+   ],
+   "findings_total": 4,
+   "portscout": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 3,
+    "related": 1,
+    "flags_total": 4
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 2,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 7,
+    "related": 3,
+    "flags_total": 7
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 2,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 18,
+    "related": 3,
+    "flags_total": 18
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 5,
+    "related": 0,
+    "flags_total": 1941
+   }
+  },
+  {
+   "pkg": "libsndfile",
+   "points": 3.5,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 22
+  },
+  {
+   "pkg": "libtermkey",
+   "points": 0,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 1
+   }
+  },
+  {
+   "pkg": "libvalkey",
+   "points": 12.0,
+   "hunk_lines": 0,
+   "walls": [
+    "socket"
+   ],
+   "walls_flagged": [],
+   "findings_total": 36
+  },
+  {
+   "pkg": "lua-lpeg",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "lua5.3",
+   "points": 1.0,
+   "hunk_lines": 4,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 1,
+   "portscout": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 1
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 150
+   }
+  },
+  {
+   "pkg": "lxde-icon-theme",
+   "points": 0,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   }
+  },
+  {
+   "pkg": "lynx",
+   "points": 4.0,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 14,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 4,
+    "related": 0,
+    "flags_total": 14
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 13,
+    "related": 0,
+    "flags_total": 13
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 234,
+    "related": 3,
+    "flags_total": 234
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 15,
+    "related": 0,
+    "flags_total": 349
+   }
+  },
+  {
+   "pkg": "mimalloc",
+   "points": 8.2,
+   "hunk_lines": 5,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 25,
+   "portscout": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 4,
+    "related": 1,
+    "flags_total": 25
+   },
+   "grep-os-if": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 27,
+    "related": 1,
+    "flags_total": 27
+   },
+   "grep-if": {
+    "hunks": 2,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 75,
+    "related": 2,
+    "flags_total": 75
+   },
+   "grep-names": {
+    "hunks": 2,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 12,
+    "related": 0,
+    "flags_total": 130
+   }
+  },
+  {
+   "pkg": "nasm",
+   "points": 1.5,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 20,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 20
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 8,
+    "related": 1,
+    "flags_total": 8
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 219
+   }
+  },
+  {
+   "pkg": "npm",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "ompl",
+   "points": 4.0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 6
+  },
+  {
+   "pkg": "onnx",
+   "points": 0,
+   "hunk_lines": 2,
+   "walls": [
+    "regex"
+   ],
+   "walls_flagged": [],
+   "findings_total": 0,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 96
+   }
+  },
+  {
+   "pkg": "opusfile",
+   "points": 4.8,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 16
+  },
+  {
+   "pkg": "pinentry",
+   "points": 2.5,
+   "hunk_lines": 2,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 10,
+   "portscout": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 1,
+    "related": 0,
+    "flags_total": 10
+   },
+   "grep-os-if": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 0,
+    "related": 0,
+    "flags_total": 0
+   },
+   "grep-if": {
+    "hunks": 1,
+    "found": 1,
+    "issues": 1,
+    "issues_found": 1,
+    "in_patched": 25,
+    "related": 1,
+    "flags_total": 25
+   },
+   "grep-names": {
+    "hunks": 1,
+    "found": 0,
+    "issues": 1,
+    "issues_found": 0,
+    "in_patched": 25,
+    "related": 0,
+    "flags_total": 213
+   }
+  },
+  {
+   "pkg": "pnpm",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "portaudio",
+   "points": 8.5,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 41
+  },
+  {
+   "pkg": "pqiv",
+   "points": 0.2,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 2
+  },
+  {
+   "pkg": "python3-calver",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "python3-contourpy",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "python3-matplotlib",
+   "points": 2.2,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 6
+  },
+  {
+   "pkg": "python3-mypy-extensions",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "python3-parsing",
+   "points": 1.0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 2
+  },
+  {
+   "pkg": "python3-ptyprocess",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "python3-py",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "python3-pytest-xdist",
+   "points": 0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 0
+  },
+  {
+   "pkg": "rapidjson",
+   "points": 3.0,
+   "hunk_lines": 0,
+   "walls": [],
+   "walls_flagged": [],
+   "findings_total": 2
+  }
+ ]
+}

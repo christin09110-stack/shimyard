@@ -1,0 +1,90 @@
+# portscout 4c0e49b, mavlink-router 5e38c7a (+ submodule mavlink_c_library_v2 052b857)
+$ portscout scan mavlink-router
+portscout 0.2.0: ~/src/qnx/_clones/port-demo-2/mavlink-router
+516 files (512 C/C++, 4 build). 37 errors, 6 warnings, 0 notes (1 of them likely optional: inside HAVE_/WITH_ tests or Linux backend files); 11 rules with work to do. Porting estimate: 35.2 points.
+
+ERROR   PS101 epoll is not part of QNX libc  [7 in 2 files, 10.0 pts, basis: corpus]
+    `sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.
+    `epoll_create1` is a Linux kernel interface; QNX 8.0 has no native epoll.
+    src/mainloop.cpp  line 22, 91, 110, 125, 135, 264 #include <sys/epoll.h>
+    src/endpoint.cpp  line 37                 #include <sys/epoll.h>
+    fix: For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+ERROR   PS104 timerfd has no QNX equivalent  [6 in 2 files, 7.0 pts, basis: doc]
+    `sys/timerfd.h` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.
+    `timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.
+    examples/px4-offboard-mode.cpp  line 47, 630, 641       #include <sys/timerfd.h>
+    src/mainloop.cpp                line 23, 513, 549       #include <sys/timerfd.h>
+    fix: Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html
+
+ERROR   PS111 Linux kernel headers (linux/*, asm/*) do not exist on QNX  [3 in 3 files, 6.5 pts, basis: corpus]
+    `<asm/termbits.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.
+    `<asm/ioctls.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.
+    src/comm.h         line 21                 #include <asm/termbits.h>
+    src/common/util.h  line 69                 #    include <asm/ioctls.h>
+    src/endpoint.cpp   line 30                 #include <linux/serial.h>
+    fix: Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.
+      asm/termbits.h: Linux serial ABI (termios2). On QNX use <termios.h>: cfsetispeed()/cfsetospeed() take any integer baud rate, applied by tcsetattr(); see PS124.
+      asm/ioctls.h: Linux ioctl numbers (TCGETS2, TIOCGSERIAL ...). On QNX use the POSIX termios calls; see PS124.
+      linux/serial.h: Linux serial driver structures (serial_struct, serial_rs485). QNX serial ports are devc-ser* resource managers driven through <termios.h>; see PS124.
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+ERROR   PS124 Linux serial-port ABI (termios2, serial_struct, RS-485 ioctls)  [14 in 1 files, 4.5 pts, basis: doc]
+    `termios2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.
+    `TCGETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.
+    src/endpoint.cpp  line 801, 808, 815, 819, 836, 843 +8 struct termios2 tc;
+    fix: Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/cfsetispeed.html
+
+ERROR   PS202 GNU extensions missing from QNX libc  [2 in 2 files, 1.5 pts, basis: corpus]
+    `strchrnul` is a glibc/BSD extension that is not in the QNX 8.0 C library reference.
+    examples/heartbeat-print.cpp    line 82                 char *portstr = strchrnul(ip, ':');
+    examples/px4-offboard-mode.cpp  line 654                char *portstr = strchrnul(ip, ':');
+    fix: Provide a local fallback (gnulib has portable versions of most of these) or use the POSIX call: get_current_dir_name -> getcwd(NULL, 0); canonicalize_file_name -> realpath(p, NULL); euidaccess -> access()/faccessat(..., AT_EACCESS); memrchr -> a reverse loop (wayland port); pthread_yield -> sched_yield(); explicit_bzero -> memset_s or a volatile loop. (malloc_trim is exported by the SDP 8.0 libc.so but no SDK header declares it; declare it yourself or drop it.)
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+WARNING PS205 glibc endian.h conversion helpers  [2 in 1 files, 1.5 pts, basis: corpus]
+    `endian.h` comes from glibc's <endian.h>/<byteswap.h>; QNX 8.0 has no <endian.h> and no bswap_NN, and declares the htole/le..toh family in <net/netbyte.h> instead.
+    `htobe64` comes from glibc's <endian.h>/<byteswap.h>; QNX 8.0 has no <endian.h> and no bswap_NN, and declares the htole/le..toh family in <net/netbyte.h> instead.
+    src/tlog.cpp  line 21, 72             #include <endian.h>
+    fix: Include <net/netbyte.h> for htole16()/le32toh() and friends, or use the ENDIAN_LE32()/ENDIAN_BE32() family from <gulliver.h> (or <qh/endian.h>, as the openexr port maps htole16 to ENDIAN_HTOLE16), __builtin_bswapNN for byte swaps, and BYTE_ORDER from <sys/param.h> (libfyaml port).
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+
+WARNING PS403 Linux device node names  [2 in 1 files, 1.5 pts, basis: knowledge]
+    `/dev/ttyUSB0` is a Linux device name; QNX drivers register their own paths.
+    src/endpoints_test.cpp  line 531, 554           config.device = "/dev/ttyUSB0";
+    fix: Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mmap_device_memory.html
+
+ERROR   PS203 program_invocation_name is a glibc variable  [1 in 1 files, 1.0 pts, basis: corpus]
+    `program_invocation_short_name` is a glibc global that QNX does not define.
+    src/main.cpp  line 92                 program_invocation_short_name);
+    fix: Use getprogname(), declared in <sys/process.h> on QNX (gnutls port), or keep argv[0].
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/g/getprogname.html
+
+ERROR   PS224 CRTSCTS hardware flow control flag  [3 in 1 files, 0.8 pts, basis: sdk]
+    `CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.
+    src/endpoint.cpp  line 849, 851, 895      tc.c_cflag |= CRTSCTS;
+    fix: On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html
+
+ERROR   PS613 The build links librt, which QNX does not have  [1 in 1 files, 0.5 pts, basis: sdk]
+    `find_library('rt'`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.
+    meson.build  line 27                 dep_rt = cxx.find_library('rt')
+    fix: Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.
+    docs: https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_gettime.html
+
+WARNING PS604 Socket code but no libsocket on the link line  [1 in 1 files, 0.5 pts, basis: corpus]
+    Sources call `connect`, but no build file links libsocket; QNX keeps the sockets API out of libc.
+    examples/arm-authorizer.cpp  line 364                int ret = connect(fd, (struct sockaddr *)&sockaddr, sizeof(struct sock
+    fix: Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.
+    docs: https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md
+
+WARNING PS301 OS list in a conditional that leaves QNX out  [1 in 1 files, 0 pts, basis: corpus]  (all inside HAVE_/WITH_ feature tests: likely optional)
+    This #if enables code for _WIN32 || __MACH__ || __linux || linux but not QNX; QNX takes the other branch.
+    modules/mavlink_c_library_v2/mavlink_types.h  line 179                #if (defined linux) | (defined __linux) | (defined  __MACH__) | (defin
+    fix: Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).
+    docs: https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+

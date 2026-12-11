@@ -1,0 +1,2593 @@
+{
+ "tool": "portscout verify",
+ "project": "mavlink-router",
+ "root": "~/src/qnx/_clones/mavlink-router",
+ "commit": "5e38c7a",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "Meson configured for the host (the QNX configure failed)",
+ "configure": {
+  "qnx_errors": [
+   {
+    "path": "meson.build",
+    "line": 27,
+    "message": "C++ shared or static library 'rt' not found"
+   }
+  ],
+  "note": "the QNX Meson configure stopped at its first error; checks after it were never run"
+ },
+ "configure_log": [
+  "$ meson setup /tmp/portscout-verify-6k7tk5qv/build-qnx ~/src/qnx/_clones/mavlink-router --cross-file /tmp/portscout-verify-6k7tk5qv/qnx-x86_64.cross -Dsystemdsystemunitdir=/usr/lib/systemd/system",
+  "C compiler for the build machine: /usr/bin/ccache cc (gcc 15.2.0 \"cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0\")",
+  "C linker for the build machine: cc ld.bfd 2.46",
+  "C++ compiler for the build machine: /usr/bin/ccache c++ (gcc 15.2.0 \"c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0\")",
+  "C++ linker for the build machine: c++ ld.bfd 2.46",
+  "Build machine cpu family: x86_64",
+  "Build machine cpu: x86_64",
+  "Host machine cpu family: x86_64",
+  "Host machine cpu: x86_64",
+  "Target machine cpu family: x86_64",
+  "Target machine cpu: x86_64",
+  "Library m found: YES",
+  "",
+  "../_clones/mavlink-router/meson.build:27:13: ERROR: C++ shared or static library 'rt' not found",
+  "",
+  "A full log can be found at /tmp/portscout-verify-6k7tk5qv/build-qnx/meson-logs/meson-log.txt",
+  "$ meson setup /tmp/portscout-verify-6k7tk5qv/build-host ~/src/qnx/_clones/mavlink-router -Dsystemdsystemunitdir=/usr/lib/systemd/system",
+  "Configuring mavlink-router.service using configuration",
+  "Program run-clang-tidy found: NO",
+  "Build targets in project: 8",
+  "",
+  "mavlink-router 3",
+  "",
+  "  User defined options",
+  "    systemdsystemunitdir: /usr/lib/systemd/system",
+  "",
+  "Found ninja-1.13.2 at /usr/bin/ninja",
+  "",
+  "Generating targets:   0%|          | 0/8 eta ?",
+  "                                              ",
+  "",
+  "Writing build.ninja:   0%|          | 0/77 eta ?"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "src/common/conf_file.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/common/log.cpp",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/common/util.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/common/xtermios.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 2
+  },
+  {
+   "source": "src/autolog.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 3
+  },
+  {
+   "source": "src/binlog.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 4
+  },
+  {
+   "source": "src/dedup.cpp",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/endpoint.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 56
+  },
+  {
+   "source": "src/git_version.cpp",
+   "qcc_ok": false,
+   "host_ok": false,
+   "qcc_errors": 2
+  },
+  {
+   "source": "src/logendpoint.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 7
+  },
+  {
+   "source": "src/main.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 5
+  },
+  {
+   "source": "src/mainloop.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 33
+  },
+  {
+   "source": "src/pollable.cpp",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/timeout.cpp",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/ulog.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 5
+  },
+  {
+   "source": "src/tlog.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 5
+  },
+  {
+   "source": "src/mainloop_test.cpp",
+   "qcc_ok": false,
+   "host_ok": false,
+   "qcc_errors": 5
+  },
+  {
+   "source": "src/endpoints_test.cpp",
+   "qcc_ok": false,
+   "host_ok": false,
+   "qcc_errors": 14
+  },
+  {
+   "source": "examples/arm-authorizer.cpp",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "examples/heartbeat-print.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 2
+  },
+  {
+   "source": "examples/px4-offboard-mode.cpp",
+   "qcc_ok": false,
+   "host_ok": true,
+   "qcc_errors": 5
+  }
+ ],
+ "summary": {
+  "units": 21,
+  "qcc_ok": 5,
+  "host_ok": 18,
+  "findings": 42,
+  "confirmed": 38,
+  "not confirmed": 2,
+  "not compiled": 0,
+  "not checkable": 2,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 15,
+  "groups_judged": 15,
+  "precision": 0.95,
+  "judged": 40,
+  "confirmed_main": 38,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 115,
+  "found": 37,
+  "missed": 78,
+  "recall": 0.322,
+  "root_errors": 57,
+  "root_found": 19,
+  "root_recall": 0.333,
+  "host_baseline": 0.857,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.374,
+   "confirmed": 38
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 360,
+   "findings_unconfigured": 43,
+   "findings_configured": 42,
+   "unconfigured_not_confirmed": 2,
+   "configured_not_confirmed": 2
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "compiler_errors": [
+  {
+   "path": "meson.build",
+   "line": 27,
+   "kind": "configure",
+   "symbol": "rt",
+   "message": "C++ shared or static library 'rt' not found",
+   "libs": [],
+   "unit": "meson.build",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS613"
+   ]
+  },
+  {
+   "path": "src/common/util.h",
+   "line": 69,
+   "kind": "header",
+   "symbol": "asm/ioctls.h",
+   "message": "asm/ioctls.h: No such file or directory",
+   "libs": [],
+   "unit": "src/common/conf_file.cpp",
+   "via": [
+    [
+     "src/common/conf_file.cpp",
+     33
+    ],
+    [
+     "src/common/util.cpp",
+     18
+    ],
+    [
+     "src/binlog.cpp",
+     27
+    ],
+    [
+     "src/endpoint.cpp",
+     45
+    ],
+    [
+     "src/logendpoint.cpp",
+     41
+    ],
+    [
+     "src/main.cpp",
+     32
+    ],
+    [
+     "src/mainloop.cpp",
+     30
+    ],
+    [
+     "src/ulog.cpp",
+     27
+    ],
+    [
+     "src/tlog.cpp",
+     30
+    ],
+    [
+     "examples/px4-offboard-mode.cpp",
+     53
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "src/common/xtermios.cpp",
+   "line": 32,
+   "kind": "compile",
+   "symbol": "",
+   "message": "static assertion failed: Unknown termios struct with different size",
+   "libs": [],
+   "unit": "src/common/xtermios.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/common/xtermios.cpp",
+   "line": 49,
+   "kind": "compile",
+   "symbol": "ECHOPRT",
+   "message": "'ECHOPRT' was not declared in this scope",
+   "libs": [],
+   "unit": "src/common/xtermios.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/comm.h",
+   "line": 21,
+   "kind": "header",
+   "symbol": "asm/termbits.h",
+   "message": "asm/termbits.h: No such file or directory",
+   "libs": [],
+   "unit": "src/autolog.cpp",
+   "via": [
+    [
+     "src/endpoint.h",
+     28
+    ],
+    [
+     "src/autolog.h",
+     22
+    ],
+    [
+     "src/autolog.cpp",
+     18
+    ],
+    [
+     "src/logendpoint.h",
+     27
+    ],
+    [
+     "src/binlog.h",
+     20
+    ],
+    [
+     "src/binlog.cpp",
+     18
+    ],
+    [
+     "src/endpoint.cpp",
+     18
+    ],
+    [
+     "src/logendpoint.cpp",
+     18
+    ],
+    [
+     "src/main.cpp",
+     34
+    ],
+    [
+     "src/mainloop.h",
+     26
+    ],
+    [
+     "src/mainloop.cpp",
+     18
+    ],
+    [
+     "src/ulog.h",
+     20
+    ],
+    [
+     "src/ulog.cpp",
+     18
+    ],
+    [
+     "src/tlog.h",
+     20
+    ],
+    [
+     "src/tlog.cpp",
+     18
+    ],
+    [
+     "src/mainloop_test.cpp",
+     1
+    ],
+    [
+     "src/endpoints_test.cpp",
+     19
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "src/endpoint.h",
+   "line": 310,
+   "kind": "compile",
+   "symbol": "speed_t",
+   "message": "'speed_t' has not been declared",
+   "libs": [],
+   "unit": "src/autolog.cpp",
+   "via": [
+    [
+     "src/autolog.h",
+     22
+    ],
+    [
+     "src/autolog.cpp",
+     18
+    ],
+    [
+     "src/logendpoint.h",
+     27
+    ],
+    [
+     "src/binlog.h",
+     20
+    ],
+    [
+     "src/binlog.cpp",
+     18
+    ],
+    [
+     "src/endpoint.cpp",
+     18
+    ],
+    [
+     "src/logendpoint.cpp",
+     18
+    ],
+    [
+     "src/main.cpp",
+     35
+    ],
+    [
+     "src/mainloop.h",
+     26
+    ],
+    [
+     "src/mainloop.cpp",
+     18
+    ],
+    [
+     "src/ulog.h",
+     20
+    ],
+    [
+     "src/ulog.cpp",
+     18
+    ],
+    [
+     "src/tlog.h",
+     20
+    ],
+    [
+     "src/tlog.cpp",
+     18
+    ],
+    [
+     "src/mainloop_test.cpp",
+     1
+    ],
+    [
+     "src/endpoints_test.cpp",
+     19
+    ]
+   ],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.h",
+   "line": 312,
+   "kind": "compile",
+   "symbol": "",
+   "message": "template argument 1 is invalid",
+   "libs": [],
+   "unit": "src/autolog.cpp",
+   "via": [],
+   "cascade_of": "?",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 30,
+   "kind": "header",
+   "symbol": "linux/serial.h",
+   "message": "linux/serial.h: No such file or directory",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 37,
+   "kind": "header",
+   "symbol": "sys/epoll.h",
+   "message": "sys/epoll.h: No such file or directory",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 745,
+   "kind": "compile",
+   "symbol": "std::__2::vector<unsigned int>",
+   "message": "cannot convert 'std::__2::vector<unsigned int>' to 'const int&'",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 799,
+   "kind": "compile",
+   "symbol": "int UartEndpoint::set_speed",
+   "message": "'int UartEndpoint::set_speed' is not a static data member of 'class UartEndpoint'",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 799,
+   "kind": "compile",
+   "symbol": "speed_t",
+   "message": "'speed_t' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 836,
+   "kind": "compile",
+   "symbol": "UartEndpoint::set_flow_control(bool)::termios2 tc",
+   "message": "aggregate 'UartEndpoint::set_flow_control(bool)::termios2 tc' has incomplete type and cannot be defined",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS124"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 842,
+   "kind": "compile",
+   "symbol": "bzero",
+   "message": "'bzero' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 843,
+   "kind": "compile",
+   "symbol": "TCGETS2",
+   "message": "'TCGETS2' was not declared in this scope; did you mean 'TCGETS'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS124"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 849,
+   "kind": "compile",
+   "symbol": "CRTSCTS",
+   "message": "'CRTSCTS' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": [
+    "PS224"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 854,
+   "kind": "compile",
+   "symbol": "TCSETS2",
+   "message": "'TCSETS2' was not declared in this scope; did you mean 'TCSETS'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS124"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 866,
+   "kind": "compile",
+   "symbol": "UartEndpoint::open(const char*)::termios2 tc",
+   "message": "aggregate 'UartEndpoint::open(const char*)::termios2 tc' has incomplete type and cannot be defined",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS124"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 886,
+   "kind": "compile",
+   "symbol": "IGNBRK",
+   "message": "'IGNBRK' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 886,
+   "kind": "compile",
+   "symbol": "BRKINT",
+   "message": "'BRKINT' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 886,
+   "kind": "compile",
+   "symbol": "ICRNL",
+   "message": "'ICRNL' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 886,
+   "kind": "compile",
+   "symbol": "INLCR",
+   "message": "'INLCR' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 886,
+   "kind": "compile",
+   "symbol": "PARMRK",
+   "message": "'PARMRK' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 886,
+   "kind": "compile",
+   "symbol": "INPCK",
+   "message": "'INPCK' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 886,
+   "kind": "compile",
+   "symbol": "ISTRIP",
+   "message": "'ISTRIP' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 886,
+   "kind": "compile",
+   "symbol": "IXON",
+   "message": "'IXON' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 887,
+   "kind": "compile",
+   "symbol": "OCRNL",
+   "message": "'OCRNL' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 887,
+   "kind": "compile",
+   "symbol": "ONLCR",
+   "message": "'ONLCR' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 887,
+   "kind": "compile",
+   "symbol": "ONLRET",
+   "message": "'ONLRET' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 887,
+   "kind": "compile",
+   "symbol": "ONOCR",
+   "message": "'ONOCR' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 887,
+   "kind": "compile",
+   "symbol": "OFILL",
+   "message": "'OFILL' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 887,
+   "kind": "compile",
+   "symbol": "OPOST",
+   "message": "'OPOST' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "ECHO",
+   "message": "'ECHO' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "ECHOE",
+   "message": "'ECHOE' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "ECHOK",
+   "message": "'ECHOK' was not declared in this scope; did you mean 'EOK'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "ECHOCTL",
+   "message": "'ECHOCTL' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "ECHOKE",
+   "message": "'ECHOKE' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "ECHONL",
+   "message": "'ECHONL' was not declared in this scope; did you mean 'ECHRNG'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "ICANON",
+   "message": "'ICANON' was not declared in this scope; did you mean 'O_ANON'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "IEXTEN",
+   "message": "'IEXTEN' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 889,
+   "kind": "compile",
+   "symbol": "ISIG",
+   "message": "'ISIG' was not declared in this scope; did you mean 'NSIG'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 892,
+   "kind": "compile",
+   "symbol": "TOSTOP",
+   "message": "'TOSTOP' was not declared in this scope; did you mean 'TIOCSTOP'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 896,
+   "kind": "compile",
+   "symbol": "CSIZE",
+   "message": "'CSIZE' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 896,
+   "kind": "compile",
+   "symbol": "PARENB",
+   "message": "'PARENB' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 899,
+   "kind": "compile",
+   "symbol": "CLOCAL",
+   "message": "'CLOCAL' was not declared in this scope; did you mean 'AF_LOCAL'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 902,
+   "kind": "compile",
+   "symbol": "CS8",
+   "message": "'CS8' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 905,
+   "kind": "compile",
+   "symbol": "VMIN",
+   "message": "'VMIN' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 906,
+   "kind": "compile",
+   "symbol": "VTIME",
+   "message": "'VTIME' was not declared in this scope; did you mean 'ETIME'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 920,
+   "kind": "compile",
+   "symbol": "UartEndpoint::open(const char*)::serial_struct serial_ctl",
+   "message": "aggregate 'UartEndpoint::open(const char*)::serial_struct serial_ctl' has incomplete type and cannot be defined",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS124"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 922,
+   "kind": "compile",
+   "symbol": "TIOCGSERIAL",
+   "message": "'TIOCGSERIAL' was not declared in this scope; did you mean 'TIOCSETA'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS124"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 928,
+   "kind": "compile",
+   "symbol": "ASYNC_LOW_LATENCY",
+   "message": "'ASYNC_LOW_LATENCY' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "linux/serial.h",
+   "found_by": [
+    "PS124"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 930,
+   "kind": "compile",
+   "symbol": "TIOCSSERIAL",
+   "message": "'TIOCSSERIAL' was not declared in this scope; did you mean 'TIOCSETA'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS124"
+   ]
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 939,
+   "kind": "compile",
+   "symbol": "TCIOFLUSH",
+   "message": "'TCIOFLUSH' was not declared in this scope; did you mean 'TIOCFLUSH'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "asm/termbits.h",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 1032,
+   "kind": "compile",
+   "symbol": "",
+   "message": "template argument 1 is invalid",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "?",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 1034,
+   "kind": "compile",
+   "symbol": "empty",
+   "message": "request for member 'empty' in 'bauds', which is of non-class type 'const int'",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 1038,
+   "kind": "compile",
+   "symbol": "operator=",
+   "message": "no match for 'operator=' in '((UartEndpoint*)this)->UartEndpoint::_baudrates = bauds' (operand types are 'std::__2::vector<unsigned int>' and 'const int')",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 1159,
+   "kind": "compile",
+   "symbol": "IPV6_ADD_MEMBERSHIP",
+   "message": "'IPV6_ADD_MEMBERSHIP' was not declared in this scope; did you mean 'IP_ADD_MEMBERSHIP'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 1255,
+   "kind": "compile",
+   "symbol": "FASYNC",
+   "message": "'FASYNC' was not declared in this scope; did you mean 'O_ASYNC'?",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoint.cpp",
+   "line": 1513,
+   "kind": "compile",
+   "symbol": "EPOLLIN",
+   "message": "'EPOLLIN' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoint.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/logendpoint.cpp",
+   "line": 70,
+   "kind": "compile",
+   "symbol": "aioinit",
+   "message": "'aioinit' was not declared in this scope",
+   "libs": [],
+   "unit": "src/logendpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/logendpoint.cpp",
+   "line": 71,
+   "kind": "compile",
+   "symbol": "aio_init_data",
+   "message": "'aio_init_data' was not declared in this scope",
+   "libs": [],
+   "unit": "src/logendpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/logendpoint.cpp",
+   "line": 74,
+   "kind": "compile",
+   "symbol": "aio_init",
+   "message": "'aio_init' was not declared in this scope",
+   "libs": [],
+   "unit": "src/logendpoint.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/main.cpp",
+   "line": 92,
+   "kind": "compile",
+   "symbol": "program_invocation_short_name",
+   "message": "'program_invocation_short_name' was not declared in this scope",
+   "libs": [],
+   "unit": "src/main.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS203"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 22,
+   "kind": "header",
+   "symbol": "sys/epoll.h",
+   "message": "sys/epoll.h: No such file or directory",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 23,
+   "kind": "header",
+   "symbol": "sys/timerfd.h",
+   "message": "sys/timerfd.h: No such file or directory",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 91,
+   "kind": "compile",
+   "symbol": "EPOLL_CLOEXEC",
+   "message": "'EPOLL_CLOEXEC' was not declared in this scope; did you mean 'O_CLOEXEC'?",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 91,
+   "kind": "compile",
+   "symbol": "epoll_create1",
+   "message": "'epoll_create1' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 105,
+   "kind": "compile",
+   "symbol": "Mainloop::mod_fd(int, void*, int) const::epoll_event epev",
+   "message": "variable 'Mainloop::mod_fd(int, void*, int) const::epoll_event epev' has initializer but incomplete type",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 110,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_MOD",
+   "message": "'EPOLL_CTL_MOD' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 110,
+   "kind": "compile",
+   "symbol": "epoll_ctl",
+   "message": "'epoll_ctl' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 120,
+   "kind": "compile",
+   "symbol": "Mainloop::add_fd(int, void*, int) const::epoll_event epev",
+   "message": "variable 'Mainloop::add_fd(int, void*, int) const::epoll_event epev' has initializer but incomplete type",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 125,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_ADD",
+   "message": "'EPOLL_CTL_ADD' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 135,
+   "kind": "compile",
+   "symbol": "EPOLL_CTL_DEL",
+   "message": "'EPOLL_CTL_DEL' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 152,
+   "kind": "compile",
+   "symbol": "EPOLLIN",
+   "message": "'EPOLLIN' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 152,
+   "kind": "compile",
+   "symbol": "EPOLLOUT",
+   "message": "'EPOLLOUT' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 248,
+   "kind": "compile",
+   "symbol": "Mainloop::loop()::epoll_event events [8]",
+   "message": "elements of array 'Mainloop::loop()::epoll_event events [8]' have incomplete type",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 248,
+   "kind": "compile",
+   "symbol": "events",
+   "message": "storage size of 'events' isn't known",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 264,
+   "kind": "compile",
+   "symbol": "epoll_wait",
+   "message": "'epoll_wait' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": [
+    "PS101"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 291,
+   "kind": "compile",
+   "symbol": "EPOLLERR",
+   "message": "'EPOLLERR' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/epoll.h",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 475,
+   "kind": "compile",
+   "symbol": "AF_INET6",
+   "message": "'AF_INET6' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 475,
+   "kind": "compile",
+   "symbol": "SOCK_STREAM",
+   "message": "'SOCK_STREAM' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 475,
+   "kind": "compile",
+   "symbol": "SOCK_NONBLOCK",
+   "message": "'SOCK_NONBLOCK' was not declared in this scope; did you mean 'O_NONBLOCK'?",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 475,
+   "kind": "compile",
+   "symbol": "socket",
+   "message": "'socket' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 481,
+   "kind": "compile",
+   "symbol": "SOL_SOCKET",
+   "message": "'SOL_SOCKET' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 481,
+   "kind": "compile",
+   "symbol": "SO_REUSEADDR",
+   "message": "'SO_REUSEADDR' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 481,
+   "kind": "compile",
+   "symbol": "setsockopt",
+   "message": "'setsockopt' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 487,
+   "kind": "compile",
+   "symbol": "bind",
+   "message": "'bind' was not declared in this scope; did you mean 'std::__2::bind'?",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 493,
+   "kind": "compile",
+   "symbol": "SOMAXCONN",
+   "message": "'SOMAXCONN' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [
+    [
+     "src/timeout.h",
+     20
+    ],
+    [
+     "src/endpoint.h",
+     30
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 493,
+   "kind": "compile",
+   "symbol": "listen",
+   "message": "'listen' was not declared in this scope",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 513,
+   "kind": "compile",
+   "symbol": "TFD_NONBLOCK",
+   "message": "'TFD_NONBLOCK' was not declared in this scope; did you mean 'O_NONBLOCK'?",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 513,
+   "kind": "compile",
+   "symbol": "timerfd_create",
+   "message": "'timerfd_create' was not declared in this scope; did you mean 'timer_create'?",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/mainloop.cpp",
+   "line": 549,
+   "kind": "compile",
+   "symbol": "timerfd_settime",
+   "message": "'timerfd_settime' was not declared in this scope; did you mean 'timer_settime'?",
+   "libs": [],
+   "unit": "src/mainloop.cpp",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "src/ulog.cpp",
+   "line": 47,
+   "kind": "compile",
+   "symbol": "bzero",
+   "message": "'bzero' was not declared in this scope",
+   "libs": [],
+   "unit": "src/ulog.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/tlog.cpp",
+   "line": 21,
+   "kind": "header",
+   "symbol": "endian.h",
+   "message": "endian.h: No such file or directory",
+   "libs": [],
+   "unit": "src/tlog.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS205"
+   ]
+  },
+  {
+   "path": "src/mainloop_test.cpp",
+   "line": 5,
+   "kind": "compile",
+   "symbol": "(",
+   "message": "expected constructor, destructor, or type conversion before '(' token",
+   "libs": [],
+   "unit": "src/mainloop_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 55,
+   "kind": "compile",
+   "symbol": "(",
+   "message": "expected constructor, destructor, or type conversion before '(' token",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 598,
+   "kind": "compile",
+   "symbol": "::testing",
+   "message": "'::testing' has not been declared",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 598,
+   "kind": "compile",
+   "symbol": "{",
+   "message": "expected '{' before 'TestWithParam'",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 598,
+   "kind": "compile",
+   "symbol": "<",
+   "message": "expected initializer before '<' token",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 601,
+   "kind": "compile",
+   "symbol": "UdpPortRangeCheck",
+   "message": "'UdpPortRangeCheck' has not been declared",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 601,
+   "kind": "compile",
+   "symbol": "TEST_P",
+   "message": "ISO C++ forbids declaration of 'TEST_P' with no type [-fpermissive]",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 601,
+   "kind": "compile",
+   "symbol": "<anonymous>",
+   "message": "'<anonymous>' has incomplete type",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 607,
+   "kind": "compile",
+   "symbol": "GetParam",
+   "message": "'GetParam' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 609,
+   "kind": "compile",
+   "symbol": "EXPECT_TRUE",
+   "message": "'EXPECT_TRUE' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/endpoints_test.cpp",
+   "line": 622,
+   "kind": "compile",
+   "symbol": "EXPECT_FALSE",
+   "message": "'EXPECT_FALSE' was not declared in this scope",
+   "libs": [],
+   "unit": "src/endpoints_test.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "examples/heartbeat-print.cpp",
+   "line": 82,
+   "kind": "compile",
+   "symbol": "strchrnul",
+   "message": "'strchrnul' was not declared in this scope; did you mean 'strchr'?",
+   "libs": [],
+   "unit": "examples/heartbeat-print.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS202"
+   ]
+  },
+  {
+   "path": "examples/heartbeat-print.cpp",
+   "line": 89,
+   "kind": "compile",
+   "symbol": "bzero",
+   "message": "'bzero' was not declared in this scope",
+   "libs": [],
+   "unit": "examples/heartbeat-print.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "examples/px4-offboard-mode.cpp",
+   "line": 47,
+   "kind": "header",
+   "symbol": "sys/timerfd.h",
+   "message": "sys/timerfd.h: No such file or directory",
+   "libs": [],
+   "unit": "examples/px4-offboard-mode.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "examples/px4-offboard-mode.cpp",
+   "line": 630,
+   "kind": "compile",
+   "symbol": "timerfd_create",
+   "message": "'timerfd_create' was not declared in this scope; did you mean 'timer_create'?",
+   "libs": [],
+   "unit": "examples/px4-offboard-mode.cpp",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "examples/px4-offboard-mode.cpp",
+   "line": 641,
+   "kind": "compile",
+   "symbol": "timerfd_settime",
+   "message": "'timerfd_settime' was not declared in this scope; did you mean 'timer_settime'?",
+   "libs": [],
+   "unit": "examples/px4-offboard-mode.cpp",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "examples/px4-offboard-mode.cpp",
+   "line": 654,
+   "kind": "compile",
+   "symbol": "strchrnul",
+   "message": "'strchrnul' was not declared in this scope; did you mean 'strchr'?",
+   "libs": [],
+   "unit": "examples/px4-offboard-mode.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS202"
+   ]
+  },
+  {
+   "path": "examples/arm-authorizer.cpp",
+   "line": 364,
+   "kind": "link-needs-lib",
+   "symbol": "connect",
+   "message": "undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "examples/arm-authorizer.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "examples/arm-authorizer.cpp",
+   "line": 287,
+   "kind": "link-needs-lib",
+   "symbol": "recvfrom",
+   "message": "undefined reference to 'recvfrom': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "examples/arm-authorizer.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "examples/arm-authorizer.cpp",
+   "line": 84,
+   "kind": "link-needs-lib",
+   "symbol": "sendto",
+   "message": "undefined reference to 'sendto': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "examples/arm-authorizer.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "examples/arm-authorizer.cpp",
+   "line": 294,
+   "kind": "link-needs-lib",
+   "symbol": "socket",
+   "message": "undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "examples/arm-authorizer.cpp",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "examples/arm-authorizer.cpp",
+   "line": 364,
+   "column": 1,
+   "end_line": 364,
+   "snippet": "int ret = connect(fd, (struct sockaddr *)&sockaddr, sizeof(struct sockaddr_in));",
+   "message": "Sources call `connect`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "connect",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "confirmed",
+   "compiler": "undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc"
+  },
+  {
+   "rule": "PS202",
+   "severity": "error",
+   "path": "examples/heartbeat-print.cpp",
+   "line": 82,
+   "column": 21,
+   "end_line": 82,
+   "snippet": "char *portstr = strchrnul(ip, ':');",
+   "message": "`strchrnul` is a glibc/BSD extension that is not in the QNX 8.0 C library reference.",
+   "symbol": "strchrnul",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Provide a local fallback (gnulib has portable versions of most of these) or use the POSIX call: get_current_dir_name -> getcwd(NULL, 0); canonicalize_file_name -> realpath(p, NULL); euidaccess -> access()/faccessat(..., AT_EACCESS); memrchr -> a reverse loop (wayland port); pthread_yield -> sched_yield(); explicit_bzero -> memset_s or a volatile loop. (malloc_trim is exported by the SDP 8.0 libc.so but no SDK header declares it; declare it yourself or drop it.)",
+   "status": "confirmed",
+   "compiler": "'strchrnul' was not declared in this scope; did you mean 'strchr'?"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "examples/px4-offboard-mode.cpp",
+   "line": 47,
+   "column": 1,
+   "end_line": 48,
+   "snippet": "#include <sys/timerfd.h>",
+   "message": "`sys/timerfd.h` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "sys/timerfd.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "sys/timerfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "examples/px4-offboard-mode.cpp",
+   "line": 630,
+   "column": 18,
+   "end_line": 630,
+   "snippet": "timeout_fd = timerfd_create(CLOCK_MONOTONIC, 0);",
+   "message": "`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_create",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "'timerfd_create' was not declared in this scope; did you mean 'timer_create'?"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "examples/px4-offboard-mode.cpp",
+   "line": 641,
+   "column": 5,
+   "end_line": 641,
+   "snippet": "timerfd_settime(timeout_fd, 0, &ts, nullptr);",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "'timerfd_settime' was not declared in this scope; did you mean 'timer_settime'?"
+  },
+  {
+   "rule": "PS202",
+   "severity": "error",
+   "path": "examples/px4-offboard-mode.cpp",
+   "line": 654,
+   "column": 25,
+   "end_line": 654,
+   "snippet": "char *portstr = strchrnul(ip, ':');",
+   "message": "`strchrnul` is a glibc/BSD extension that is not in the QNX 8.0 C library reference.",
+   "symbol": "strchrnul",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Provide a local fallback (gnulib has portable versions of most of these) or use the POSIX call: get_current_dir_name -> getcwd(NULL, 0); canonicalize_file_name -> realpath(p, NULL); euidaccess -> access()/faccessat(..., AT_EACCESS); memrchr -> a reverse loop (wayland port); pthread_yield -> sched_yield(); explicit_bzero -> memset_s or a volatile loop. (malloc_trim is exported by the SDP 8.0 libc.so but no SDK header declares it; declare it yourself or drop it.)",
+   "status": "confirmed",
+   "compiler": "'strchrnul' was not declared in this scope; did you mean 'strchr'?"
+  },
+  {
+   "rule": "PS613",
+   "severity": "error",
+   "path": "meson.build",
+   "line": 27,
+   "column": 14,
+   "end_line": 27,
+   "snippet": "dep_rt = cxx.find_library('rt')",
+   "message": "`find_library('rt'`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.",
+   "symbol": "find_library('rt'",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.",
+   "status": "confirmed",
+   "compiler": "C++ shared or static library 'rt' not found"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "src/comm.h",
+   "line": 21,
+   "column": 1,
+   "end_line": 22,
+   "snippet": "#include <asm/termbits.h>",
+   "message": "`<asm/termbits.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "asm/termbits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path. Linux serial ABI (termios2). On QNX use <termios.h>: cfsetispeed()/cfsetospeed() take any integer baud rate, applied by tcsetattr(); see PS124.",
+   "status": "confirmed",
+   "compiler": "asm/termbits.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "src/common/util.h",
+   "line": 69,
+   "column": 1,
+   "end_line": 70,
+   "snippet": "#    include <asm/ioctls.h>",
+   "message": "`<asm/ioctls.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "asm/ioctls.h",
+   "guard": [
+    "!defined(strndupa)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path. Linux ioctl numbers (TCGETS2, TIOCGSERIAL ...). On QNX use the POSIX termios calls; see PS124.",
+   "status": "confirmed",
+   "compiler": "asm/ioctls.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 30,
+   "column": 1,
+   "end_line": 31,
+   "snippet": "#include <linux/serial.h>",
+   "message": "`<linux/serial.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/serial.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path. Linux serial driver structures (serial_struct, serial_rs485). QNX serial ports are devc-ser* resource managers driven through <termios.h>; see PS124.",
+   "status": "confirmed",
+   "compiler": "linux/serial.h: No such file or directory"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 37,
+   "column": 1,
+   "end_line": 38,
+   "snippet": "#include <sys/epoll.h>",
+   "message": "`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "sys/epoll.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "sys/epoll.h: No such file or directory"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 801,
+   "column": 12,
+   "end_line": 801,
+   "snippet": "struct termios2 tc;",
+   "message": "`termios2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "termios2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "aggregate 'UartEndpoint::set_flow_control(bool)::termios2 tc' has incomplete type and cannot be defined"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 808,
+   "column": 19,
+   "end_line": 808,
+   "snippet": "if (ioctl(fd, TCGETS2, &tc) == -1) {",
+   "message": "`TCGETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TCGETS2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'TCGETS2' was not declared in this scope; did you mean 'TCGETS'?"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 815,
+   "column": 19,
+   "end_line": 815,
+   "snippet": "tc.c_cflag |= BOTHER;",
+   "message": "`BOTHER` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "BOTHER",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 819,
+   "column": 19,
+   "end_line": 819,
+   "snippet": "if (ioctl(fd, TCSETS2, &tc) == -1) {",
+   "message": "`TCSETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TCSETS2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'TCSETS2' was not declared in this scope; did you mean 'TCSETS'?"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 836,
+   "column": 12,
+   "end_line": 836,
+   "snippet": "struct termios2 tc;",
+   "message": "`termios2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "termios2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "aggregate 'UartEndpoint::set_flow_control(bool)::termios2 tc' has incomplete type and cannot be defined"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 843,
+   "column": 19,
+   "end_line": 843,
+   "snippet": "if (ioctl(fd, TCGETS2, &tc) == -1) {",
+   "message": "`TCGETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TCGETS2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'TCGETS2' was not declared in this scope; did you mean 'TCGETS'?"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 849,
+   "column": 23,
+   "end_line": 849,
+   "snippet": "tc.c_cflag |= CRTSCTS;",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' was not declared in this scope"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 851,
+   "column": 24,
+   "end_line": 851,
+   "snippet": "tc.c_cflag &= ~CRTSCTS;",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' was not declared in this scope"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 854,
+   "column": 19,
+   "end_line": 854,
+   "snippet": "if (ioctl(fd, TCSETS2, &tc) == -1) {",
+   "message": "`TCSETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TCSETS2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'TCSETS2' was not declared in this scope; did you mean 'TCSETS'?"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 866,
+   "column": 12,
+   "end_line": 866,
+   "snippet": "struct termios2 tc;",
+   "message": "`termios2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "termios2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "aggregate 'UartEndpoint::set_flow_control(bool)::termios2 tc' has incomplete type and cannot be defined"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 881,
+   "column": 19,
+   "end_line": 881,
+   "snippet": "if (ioctl(fd, TCGETS2, &tc) == -1) {",
+   "message": "`TCGETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TCGETS2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'TCGETS2' was not declared in this scope; did you mean 'TCGETS'?"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 895,
+   "column": 21,
+   "end_line": 895,
+   "snippet": "tc.c_cflag &= ~(CRTSCTS);",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' was not declared in this scope"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 908,
+   "column": 19,
+   "end_line": 908,
+   "snippet": "if (ioctl(fd, TCSETS2, &tc) == -1) {",
+   "message": "`TCSETS2` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TCSETS2",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'TCSETS2' was not declared in this scope; did you mean 'TCSETS'?"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 920,
+   "column": 16,
+   "end_line": 920,
+   "snippet": "struct serial_struct serial_ctl;",
+   "message": "`serial_struct` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "serial_struct",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "aggregate 'UartEndpoint::open(const char*)::serial_struct serial_ctl' has incomplete type and cannot be defined"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 922,
+   "column": 32,
+   "end_line": 922,
+   "snippet": "int result = ioctl(fd, TIOCGSERIAL, &serial_ctl);",
+   "message": "`TIOCGSERIAL` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TIOCGSERIAL",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'TIOCGSERIAL' was not declared in this scope; did you mean 'TIOCSETA'?"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 928,
+   "column": 29,
+   "end_line": 928,
+   "snippet": "serial_ctl.flags |= ASYNC_LOW_LATENCY;",
+   "message": "`ASYNC_LOW_LATENCY` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "ASYNC_LOW_LATENCY",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'ASYNC_LOW_LATENCY' was not declared in this scope"
+  },
+  {
+   "rule": "PS124",
+   "severity": "error",
+   "path": "src/endpoint.cpp",
+   "line": 930,
+   "column": 28,
+   "end_line": 930,
+   "snippet": "result = ioctl(fd, TIOCSSERIAL, &serial_ctl);",
+   "message": "`TIOCSSERIAL` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.",
+   "symbol": "TIOCSSERIAL",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.",
+   "status": "confirmed",
+   "compiler": "'TIOCSSERIAL' was not declared in this scope; did you mean 'TIOCSETA'?"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "src/endpoints_test.cpp",
+   "line": 531,
+   "column": 21,
+   "end_line": 531,
+   "snippet": "config.device = \"/dev/ttyUSB0\";",
+   "message": "`/dev/ttyUSB0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/ttyUSB0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "src/endpoints_test.cpp",
+   "line": 554,
+   "column": 21,
+   "end_line": 554,
+   "snippet": "config.device = \"/dev/ttyUSB0\";",
+   "message": "`/dev/ttyUSB0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/ttyUSB0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS203",
+   "severity": "error",
+   "path": "src/main.cpp",
+   "line": 92,
+   "column": 9,
+   "end_line": 92,
+   "snippet": "program_invocation_short_name);",
+   "message": "`program_invocation_short_name` is a glibc global that QNX does not define.",
+   "symbol": "program_invocation_short_name",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Use getprogname(), declared in <sys/process.h> on QNX (gnutls port), or keep argv[0].",
+   "status": "confirmed",
+   "compiler": "'program_invocation_short_name' was not declared in this scope"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 22,
+   "column": 1,
+   "end_line": 23,
+   "snippet": "#include <sys/epoll.h>",
+   "message": "`sys/epoll.h` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "sys/epoll.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "sys/epoll.h: No such file or directory"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 23,
+   "column": 1,
+   "end_line": 24,
+   "snippet": "#include <sys/timerfd.h>",
+   "message": "`sys/timerfd.h` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "sys/timerfd.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "sys/timerfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 91,
+   "column": 15,
+   "end_line": 91,
+   "snippet": "epollfd = epoll_create1(EPOLL_CLOEXEC);",
+   "message": "`epoll_create1` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_create1",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "'EPOLL_CLOEXEC' was not declared in this scope; did you mean 'O_CLOEXEC'?"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 110,
+   "column": 9,
+   "end_line": 110,
+   "snippet": "if (epoll_ctl(epollfd, EPOLL_CTL_MOD, fd, &epev) < 0) {",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "'EPOLL_CTL_MOD' was not declared in this scope"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 125,
+   "column": 9,
+   "end_line": 125,
+   "snippet": "if (epoll_ctl(epollfd, EPOLL_CTL_ADD, fd, &epev) < 0) {",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "'epoll_ctl' was not declared in this scope"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 135,
+   "column": 9,
+   "end_line": 135,
+   "snippet": "if (epoll_ctl(epollfd, EPOLL_CTL_DEL, fd, nullptr) < 0) {",
+   "message": "`epoll_ctl` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_ctl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "'epoll_ctl' was not declared in this scope"
+  },
+  {
+   "rule": "PS101",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 264,
+   "column": 13,
+   "end_line": 264,
+   "snippet": "r = epoll_wait(epollfd, events, max_events, -1);",
+   "message": "`epoll_wait` is a Linux kernel interface; QNX 8.0 has no native epoll.",
+   "symbol": "epoll_wait",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "For a handful of descriptors switch to poll() or select(). To keep the code as is, link the qnx-ports epoll shim (github.com/qnx-ports/epoll), which provides epoll_create, epoll_create1, epoll_ctl and epoll_wait backed by a small QNX server. For a native design, arm descriptors with ionotify() and receive pulses on a channel.",
+   "status": "confirmed",
+   "compiler": "'epoll_wait' was not declared in this scope"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 513,
+   "column": 13,
+   "end_line": 513,
+   "snippet": "t->fd = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK);",
+   "message": "`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_create",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "'TFD_NONBLOCK' was not declared in this scope; did you mean 'O_NONBLOCK'?"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "src/mainloop.cpp",
+   "line": 549,
+   "column": 5,
+   "end_line": 549,
+   "snippet": "timerfd_settime(t->fd, 0, &ts, nullptr);",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, link the timerfd shim library (-ltimerfd) as the foot port does; it also maps timerfd_gettime to timer_gettime.",
+   "status": "confirmed",
+   "compiler": "'timerfd_settime' was not declared in this scope; did you mean 'timer_settime'?"
+  },
+  {
+   "rule": "PS205",
+   "severity": "warning",
+   "path": "src/tlog.cpp",
+   "line": 21,
+   "column": 1,
+   "end_line": 22,
+   "snippet": "#include <endian.h>",
+   "message": "`endian.h` comes from glibc's <endian.h>/<byteswap.h>; QNX 8.0 has no <endian.h> and no bswap_NN, and declares the htole/le..toh family in <net/netbyte.h> instead.",
+   "symbol": "endian.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Include <net/netbyte.h> for htole16()/le32toh() and friends, or use the ENDIAN_LE32()/ENDIAN_BE32() family from <gulliver.h> (or <qh/endian.h>, as the openexr port maps htole16 to ENDIAN_HTOLE16), __builtin_bswapNN for byte swaps, and BYTE_ORDER from <sys/param.h> (libfyaml port).",
+   "status": "confirmed",
+   "compiler": "endian.h: No such file or directory"
+  },
+  {
+   "rule": "PS205",
+   "severity": "warning",
+   "path": "src/tlog.cpp",
+   "line": 72,
+   "column": 22,
+   "end_line": 72,
+   "snippet": "ms_since_epoch = htobe64(ms_since_epoch);",
+   "message": "`htobe64` comes from glibc's <endian.h>/<byteswap.h>; QNX 8.0 has no <endian.h> and no bswap_NN, and declares the htole/le..toh family in <net/netbyte.h> instead.",
+   "symbol": "htobe64",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Include <net/netbyte.h> for htole16()/le32toh() and friends, or use the ENDIAN_LE32()/ENDIAN_BE32() family from <gulliver.h> (or <qh/endian.h>, as the openexr port maps htole16 to ENDIAN_HTOLE16), __builtin_bswapNN for byte swaps, and BYTE_ORDER from <sys/param.h> (libfyaml port).",
+   "status": "not confirmed"
+  }
+ ]
+}

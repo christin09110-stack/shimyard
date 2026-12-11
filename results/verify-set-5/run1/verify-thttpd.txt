@@ -1,0 +1,9 @@
+portscout verify: thttpd-2.29   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 13 from each file on its own (autotools configure failed for QNX and the host); qcc compiled 8, host gcc 8
+configure: configure.in:0 can only configure for one host and one target at a time  [fails on the host too: not a QNX error]
+configure: the QNX autotools configure stopped at its first error; checks after it were never run; the host configure failed too, so units are guessed per file
+WARNING: host gcc compiled only 8 of 13 units (62%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 12  confirmed 1  not confirmed 3  not compiled 0  runtime (not checkable by compiling) 0  not checkable 8
+configured scan (qcc's own macros for 23 files): 13 -> 12 findings; not confirmed 4 -> 3
+  error: libhttpd.c:bzero  (1 error)  [found by PS236]
+      libhttpd.c:443  implicit declaration of function 'bzero' [-Werror=implicit-function-declaration]

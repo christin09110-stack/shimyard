@@ -1,0 +1,16 @@
+portscout verify: microcom-2023.09.0   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 7 from autotools configured for QNX 8.0 (x86_64); qcc compiled 6, host gcc 6
+precision 75.0% per rule+file (3 of 4 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 83.3% (5 of 6); likely-optional bucket: 0 of 0 confirmed
+recall 100.0% (8 of 8 QNX-only errors); root causes 8/8 = 100.0% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 100.0% and 5 confirmed findings (strict: 5)
+findings: 16  confirmed 5  not confirmed 1  not compiled 2  runtime (not checkable by compiling) 5  not checkable 3
+configured scan (qcc's own macros for 8 files): 16 -> 16 findings; not confirmed 1 -> 1
+  serial.c:105  'B230400' undeclared here (not in a function); did you mean 'B2400'?  [found by PS228]
+  serial.c:185  'CRTSCTS' undeclared (first use in this function)  [found by PS224]
+  telnet.c:580  undefined reference to 'getaddrinfo': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  telnet.c:582  undefined reference to 'gai_strerror': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  telnet.c:587  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  telnet.c:591  undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  telnet.c:598  undefined reference to 'getnameinfo': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  telnet.c:622  undefined reference to 'freeaddrinfo': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]

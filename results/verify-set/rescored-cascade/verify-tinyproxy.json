@@ -1,0 +1,557 @@
+{
+ "tool": "portscout verify",
+ "project": "tinyproxy-1.11.2",
+ "root": "~/src/qnx/_clones/verify-set/tinyproxy-1.11.2",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "config.status: creating data/Makefile",
+  "config.status: creating data/templates/Makefile",
+  "config.status: creating etc/Makefile",
+  "config.status: creating docs/Makefile",
+  "config.status: creating docs/man5/Makefile",
+  "config.status: creating docs/man5/tinyproxy.conf.txt",
+  "config.status: creating docs/man8/Makefile",
+  "config.status: creating docs/man8/tinyproxy.txt",
+  "config.status: creating m4macros/Makefile",
+  "config.status: creating tests/Makefile",
+  "config.status: creating tests/scripts/Makefile",
+  "config.status: creating scripts/Makefile",
+  "config.status: creating config.h",
+  "config.status: executing depfiles commands",
+  "~/src/qnx/_clones/verify-set/tinyproxy-1.11.2/configure: line 6594: src/conf-tokens.gperf: No such file or directory",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4"
+ ],
+ "build_links": [
+  "pthread",
+  "socket"
+ ],
+ "units": [
+  {
+   "source": "src/hostspec.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/acl.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/anonymous.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/buffer.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/child.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/conf-tokens.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/conf.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/conns.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/daemon.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/heap.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/html-error.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/http-message.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/log.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/network.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/reqs.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sock.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/stats.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/text.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/main.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utils.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/upstream.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/basicauth.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/base64.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sblist.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/hsearch.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/orderedmap.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/loop.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/mypoll.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/connect-ports.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/filter.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/reverse-proxy.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/transparent-proxy.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "missing_dependencies": [],
+ "rescored": "revised scorer on the frozen findings and errors; scan not re-run",
+ "frozen_summary": {
+  "units": 32,
+  "qcc_ok": 0,
+  "host_ok": 32,
+  "findings": 10,
+  "confirmed": 0,
+  "not confirmed": 4,
+  "not compiled": 2,
+  "not checkable": 4,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.0,
+  "groups_confirmed": 0,
+  "groups_judged": 3,
+  "precision": 0.0,
+  "judged": 3,
+  "confirmed_main": 0,
+  "optional": {
+   "judged": 1,
+   "confirmed": 0,
+   "precision": 0.0,
+   "groups": 1,
+   "groups_confirmed": 0,
+   "group_precision": 0.0
+  },
+  "qnx_only_errors": 0,
+  "found": 0,
+  "missed": 0,
+  "recall": null,
+  "root_errors": 0,
+  "root_found": 0,
+  "root_recall": null,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": null,
+   "confirmed": 0
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 0,
+   "findings_unconfigured": 10,
+   "findings_configured": 10,
+   "unconfigured_not_confirmed": 4,
+   "configured_not_confirmed": 4
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "summary": {
+  "units": 32,
+  "qcc_ok": 0,
+  "host_ok": 32,
+  "findings": 10,
+  "confirmed": 0,
+  "not confirmed": 7,
+  "not compiled": 1,
+  "not checkable": 2,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.0,
+  "groups_confirmed": 0,
+  "groups_judged": 5,
+  "precision": 0.0,
+  "judged": 6,
+  "confirmed_main": 0,
+  "optional": {
+   "judged": 1,
+   "confirmed": 0,
+   "precision": 0.0,
+   "groups": 1,
+   "groups_confirmed": 0,
+   "group_precision": 0.0
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 0,
+  "causes_found": 0,
+  "cause_recall": null,
+  "qnx_only_errors": 0,
+  "found": 0,
+  "missed": 0,
+  "recall": null,
+  "line_found": 0,
+  "line_recall": null,
+  "root_errors": 0,
+  "root_found": 0,
+  "root_recall": null,
+  "host_baseline": 1.0,
+  "scored": true,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 0,
+   "errors_cleared": 0,
+   "frozen_errors_reproduced": null
+  },
+  "causes_before_cascade_rule": {
+   "causes": 0,
+   "causes_found": 0
+  },
+  "knock_on_folded": 0
+ },
+ "compiler_errors": [],
+ "findings": [
+  {
+   "rule": "PS603",
+   "severity": "error",
+   "path": "configure.ac",
+   "line": 152,
+   "column": 311,
+   "end_line": 152,
+   "snippet": "DESIRED_FLAGS=\"-fdiagnostics-show-option -Wall -Wextra -Wno-unused-parameter -Wmissing-prototypes -Wstrict-prototypes -Wmissing-declarations -Wfloat-equal -Wundef -Wformat=2 -Wlogical-op -Wmissing-inc",
+   "message": "`-std=c89`: QNX system headers use the C99 inline keyword, so every file fails at the first #include <stdlib.h>.",
+   "symbol": "-std=c89",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "skill",
+   "fix": "Build with -std=c99 or newer; if CMAKE_C_STANDARD is a cache variable, pass -DCMAKE_C_STANDARD=99 instead of patching (cJSON port; QNX agent-skills notes).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS603",
+   "severity": "error",
+   "path": "configure.ac",
+   "line": 152,
+   "column": 319,
+   "end_line": 152,
+   "snippet": "DESIRED_FLAGS=\"-fdiagnostics-show-option -Wall -Wextra -Wno-unused-parameter -Wmissing-prototypes -Wstrict-prototypes -Wmissing-declarations -Wfloat-equal -Wundef -Wformat=2 -Wlogical-op -Wmissing-inc",
+   "message": "`-ansi`: QNX system headers use the C99 inline keyword, so every file fails at the first #include <stdlib.h>.",
+   "symbol": "-ansi",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "skill",
+   "fix": "Build with -std=c99 or newer; if CMAKE_C_STANDARD is a cache variable, pass -DCMAKE_C_STANDARD=99 instead of patching (cJSON port; QNX agent-skills notes).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/child.c",
+   "line": 114,
+   "column": 25,
+   "end_line": 114,
+   "snippet": "usleep(16);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/child.c",
+   "line": 190,
+   "column": 25,
+   "end_line": 190,
+   "snippet": "usleep(16); /* prevent 100% CPU usage in OOM situation */",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS209",
+   "severity": "warning",
+   "path": "src/common.h",
+   "line": 95,
+   "column": 1,
+   "end_line": 96,
+   "snippet": "#  include\t<sysexits.h>",
+   "message": "`<sysexits.h>` is not part of QNX 8.0.",
+   "symbol": "sysexits.h",
+   "guard": [
+    "!defined(COMMON_HEADER_H)",
+    "defined(HAVE_SYSEXITS_H)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port).",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS605",
+   "severity": "warning",
+   "path": "src/conf.c",
+   "line": 410,
+   "column": 1,
+   "end_line": 410,
+   "snippet": "if (!regexec",
+   "message": "Sources call `regexec`, but no build file links libregex; on QNX regex is a separate library.",
+   "symbol": "regexec",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add -lregex on QNX (bash port).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "src/mypoll.c",
+   "line": 15,
+   "column": 9,
+   "end_line": 15,
+   "snippet": "struct timeval tv = {0}, *t = 0;",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 1 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!(defined(HAVE_POLL_H))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS210",
+   "severity": "warning",
+   "path": "src/mypoll.c",
+   "line": 33,
+   "column": 8,
+   "end_line": 33,
+   "snippet": "ret = select(maxfd+1, r, w, 0, t);",
+   "message": "`select` is used but this file never includes <sys/select.h>; glibc pulls it in indirectly, QNX does not. (and 1 more uses in this file)",
+   "symbol": "select",
+   "guard": [
+    "!(defined(HAVE_POLL_H))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/select.h> (fakeroot and p11-kit ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS225",
+   "severity": "warning",
+   "path": "src/reqs.c",
+   "line": 399,
+   "column": 42,
+   "end_line": 399,
+   "snippet": "char buf[PATH_MAX];",
+   "message": "`PATH_MAX` is used, but the file includes neither <limits.h> nor <sys/param.h>. glibc headers pull it in on the side; QNX 8.0 defines it only in <limits.h> (also reached from <sys/param.h>).",
+   "symbol": "PATH_MAX",
+   "guard": [
+    "defined(REVERSE_SUPPORT)"
+   ],
+   "feature_guarded": true,
+   "confidence": "sdk",
+   "fix": "Include <limits.h> in the file (or in the project header that uses PATH_MAX).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "src/sock.c",
+   "line": 122,
+   "column": 16,
+   "end_line": 122,
+   "snippet": "struct timeval tv;",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 1 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  }
+ ],
+ "rescored_cascade": "re-scored with cascade rule committed at e0edcfe; frozen findings and errors"
+}

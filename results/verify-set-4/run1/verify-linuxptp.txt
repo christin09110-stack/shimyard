@@ -1,0 +1,116 @@
+portscout verify: linuxptp-4.4   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 71 from each file on its own (no usable build system; include paths guessed); qcc compiled 9, host gcc 63
+recall per root cause 61.8% (42 of 68 causes)  <- headline: project-wide causes counted once
+  per error 36.0% (81 of 225); line level only 36.0% (81 of 225: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 62 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 100.0% per rule+file (41 of 41 groups, strict matching, likely-optional findings excluded)
+  per finding 93.8% (91 of 97); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 40.9% and 93 confirmed findings (strict: 91)
+findings: 105  confirmed 91  not confirmed 6  not compiled 1  runtime (not checkable by compiling) 0  not checkable 7
+configured scan (qcc's own macros for 148 files): 107 -> 105 findings; not confirmed 8 -> 6
+  header: linux/net_tstamp.h  (50 errors)  [found by PS111,PS232]
+      clock.c:21  linux/net_tstamp.h: No such file or directory
+      hwstamp_ctl.c:28  linux/net_tstamp.h: No such file or directory
+      raw.c:36  linux/net_tstamp.h: No such file or directory
+      ... 47 more of this cause
+  header: linux/ptp_clock.h  (26 errors)  [found by PS111]
+      config.c:22  linux/ptp_clock.h: No such file or directory
+      missing.h:26  linux/ptp_clock.h: No such file or directory
+      phc.c:21  linux/ptp_clock.h: No such file or directory
+      ... 23 more of this cause
+  header: linux/rtnetlink.h  (18 errors)  [found by PS111]
+      rtnl.c:25  linux/rtnetlink.h: No such file or directory
+      rtnl.c:59  'RTNLGRP_LINK' undeclared (first use in this function)
+      rtnl.c:137  'RTM_GETLINK' undeclared (first use in this function)
+      ... 15 more of this cause
+  header: linux/netlink.h  (13 errors)  [found by PS111,PS112]
+      rtnl.c:21  linux/netlink.h: No such file or directory
+      rtnl.c:86  'NETLINK_ROUTE' undeclared (first use in this function)
+      rtnl.c:136  implicit declaration of function 'NLMSG_LENGTH' [-Werror=implicit-function-declaration]
+      ... 10 more of this cause
+  header: sys/timex.h  (11 errors)  [MISSED]
+      missing.h:29  sys/timex.h: No such file or directory
+      clockadj.c:58  'ADJ_TICK' undeclared (first use in this function)
+      clockadj.c:63  'ADJ_FREQUENCY' undeclared (first use in this function)
+      ... 8 more of this cause
+  header: linux/genetlink.h  (8 errors)  [found by PS111]
+      rtnl.c:26  linux/genetlink.h: No such file or directory
+      rtnl.c:327  'GENL_HDRLEN' undeclared (first use in this function)
+      rtnl.c:332  invalid use of undefined type 'struct genlmsghdr'
+      ... 5 more of this cause
+  header: netpacket/packet.h  (7 errors)  [found by PS112]
+      address.h:24  netpacket/packet.h: No such file or directory
+      raw.c:25  netpacket/packet.h: No such file or directory
+      raw.c:189  'PACKET_ADD_MEMBERSHIP' undeclared (first use in this function); did you mean 'IP_ADD_MEMBERSHIP'?
+      ... 4 more of this cause
+  header: linux/sockios.h  (6 errors)  [found by PS111]
+      hwstamp_ctl.c:29  linux/sockios.h: No such file or directory
+      raw.c:37  linux/sockios.h: No such file or directory
+      sk.c:23  linux/sockios.h: No such file or directory
+      ... 3 more of this cause
+  header: sys/timerfd.h  (6 errors)  [found by PS104]
+      missing.h:521  sys/timerfd.h: No such file or directory
+      port.c:258  implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-
+      port.c:2056  implicit declaration of function 'timerfd_create'; did you mean 'timer_create'? [-Werror=implicit-fu
+      ... 3 more of this cause
+  header: asm/byteorder.h  (5 errors)  [found by PS111]
+      msg.h:26  asm/byteorder.h: No such file or directory
+      msg.h:485  implicit declaration of function '__cpu_to_be64'; did you mean '__net_be64'? [-Werror=implicit-funct
+      msg.h:493  implicit declaration of function '__be64_to_cpu' [-Werror=implicit-function-declaration]
+      ... 2 more of this cause
+  header: asm/types.h  (5 errors)  [found by PS111]
+      rtnl.c:19  asm/types.h: No such file or directory
+      rtnl.c:162  unknown type name '__u8'
+      rtnl.c:167  unknown type name '__u16'
+      ... 2 more of this cause
+  header: sys/shm.h  (5 errors)  [found by PS123]
+      ntpshm.c:23  sys/shm.h: No such file or directory
+      ntpshm.c:75  implicit declaration of function 'shmdt' [-Werror=implicit-function-declaration]
+      ntpshm.c:152  implicit declaration of function 'shmget' [-Werror=implicit-function-declaration]
+      ... 2 more of this cause
+  header: linux/if_ether.h  (4 errors)  [found by PS111,PS112]
+      raw.c:22  linux/if_ether.h: No such file or directory
+      raw.c:244  'ETH_P_ALL' undeclared (first use in this function); did you mean 'ETH_P_PRP'?
+      raw.c:435  'ETH_P_1588' undeclared (first use in this function)
+      ... 1 more of this cause
+  header: linux/pps.h  (4 errors)  [found by PS111]
+      phc2sys.c:37  linux/pps.h: No such file or directory
+      phc_ctl.c:39  linux/pps.h: No such file or directory
+      phc2sys.c:665  'PPS_TIME_INVALID' undeclared (first use in this function)
+      ... 1 more of this cause
+  header: sys/syscall.h  (3 errors)  [found by PS113]
+      missing.h:28  sys/syscall.h: No such file or directory
+      missing.h:320  implicit declaration of function 'syscall' [-Werror=implicit-function-declaration]
+      missing.h:320  '__NR_clock_adjtime' undeclared (first use in this function); did you mean 'clock_adjtime'?
+  header: linux/filter.h  (2 errors)  [found by PS111]
+      raw.c:21  linux/filter.h: No such file or directory
+      raw.c:84  array type has incomplete element type 'struct sock_filter'
+  error: address.h:sll  (1 error)  [found by PS112]
+      address.h:33  field 'sll' has incomplete type
+  error: clockadj.c:tx  (1 error)  [MISSED]
+      clockadj.c:53  storage size of 'tx' isn't known
+  error: hwstamp_ctl.c:cfg  (1 error)  [MISSED]
+      hwstamp_ctl.c:85  storage size of 'cfg' isn't known
+  error: missing.h:140  (1 error)  [MISSED]
+      missing.h:140  missing binary operator before token "("
+  error: missing.h:178  (1 error)  [MISSED]
+      missing.h:178  missing binary operator before token "("
+  error: phc.c:caps  (1 error)  [MISSED]
+      phc.c:90  storage size of 'caps' isn't known
+  error: phc.c:phc_get_caps  (1 error)  [MISSED]
+      phc.c:77  conflicting types for 'phc_get_caps'; have 'int(clockid_t,  struct ptp_clock_caps *)' {aka 'int(int,
+  error: phc.c:tx  (1 error)  [MISSED]
+      phc.c:46  storage size of 'tx' isn't known
+  error: phc2sys.c:pfd  (1 error)  [MISSED]
+      phc2sys.c:661  storage size of 'pfd' isn't known
+  error: phc_ctl.c:caps  (1 error)  [MISSED]
+      phc_ctl.c:322  storage size of 'caps' isn't known
+  error: raw.c:AF_PACKET  (1 error)  [found by PS112]
+      raw.c:255  'AF_PACKET' undeclared (first use in this function)
+  error: raw.c:MSG_ERRQUEUE  (1 error)  [found by PS232]
+      raw.c:489  'MSG_ERRQUEUE' undeclared (first use in this function)
+  error: raw.c:PF_PACKET  (1 error)  [found by PS112]
+      raw.c:244  'PF_PACKET' undeclared (first use in this function)
+  error: raw.c:SOL_PACKET  (1 error)  [MISSED]
+      raw.c:197  'SOL_PACKET' undeclared (first use in this function); did you mean 'SOL_SOCKET'?
+  ... 38 more causes in the JSON/HTML report

@@ -1,0 +1,23 @@
+portscout verify: libite-2.6.1   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 34 from autotools configured for QNX 8.0 (x86_64); qcc compiled 22, host gcc 34
+recall per root cause 66.7% (4 of 6 causes)  <- headline: project-wide causes counted once
+  per error 57.1% (4 of 7); line level only 42.9% (3 of 7: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 12 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 100.0% per rule+file (4 of 4 groups, strict matching, likely-optional findings excluded)
+  per finding 100.0% (4 of 4); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 57.1% and 4 confirmed findings (strict: 4)
+findings: 9  confirmed 4  not confirmed 0  not compiled 0  runtime (not checkable by compiling) 0  not checkable 5
+configured scan (qcc's own macros for 40 files): 11 -> 9 findings; not confirmed 1 -> 0
+  header: stdio_ext.h  (2 errors)  [MISSED]
+      src/yorn.c:26  stdio_ext.h: No such file or directory
+      src/yorn.c:83  implicit declaration of function '__fpurge' [-Werror=implicit-function-declaration]
+  error: src/lfile.c:MAX  (1 error)  [found by PS226]
+      src/lfile.c:139  implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]
+  error: src/rsync.c:MAX  (1 error)  [found by PS226]
+      src/rsync.c:193  implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]
+  error: src/rsync.c:rindex  (1 error)  [found by PS236]
+      src/rsync.c:97  implicit declaration of function 'rindex' [-Werror=implicit-function-declaration]
+  error: src/strlite.h:MIN  (1 error)  [MISSED]
+      src/strlite.h:118  implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]
+  library: libsocket  (1 error)  [found by PS604]
+      src/ifconfig.c:59  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc

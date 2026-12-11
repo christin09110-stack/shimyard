@@ -1,0 +1,184 @@
+bash                         hunks   2/2   issues 1/1 findings  107 walls ['locale-shim']/['regex', 'socket']
+binutils                     hunks   0/9   issues 0/4 findings  529 walls ['sysv-ipc-shim']/[]
+doxygen                      no scanned QNX hunks findings   17 walls []/[]
+gawk                         hunks   1/2   issues 1/1 findings   42 walls []/['regex']
+gettext                      hunks   0/2   issues 0/1 findings  667 walls ['locale-shim']/[]
+icu                          no scanned QNX hunks findings  198 walls []/[]
+libuv                        hunks  16/40  issues 1/2 findings  217 walls ['epoll', 'fsnotify', 'sysv-ipc-shim']/['socket']
+libxcrypt                    no scanned QNX hunks findings   67 walls []/[]
+libxml2.13                   no scanned QNX hunks findings   14 walls []/[]
+lz4                          no scanned QNX hunks findings   10 walls []/[]
+ncurses                      hunks   1/4   issues 1/2 findings   39 walls []/[]
+openssh                      hunks   2/6   issues 1/2 findings 1040 walls []/[]
+p11-kit                      hunks   1/1   issues 1/1 findings   61 walls ['locale-shim']/['socket']
+python3-flit-core            no scanned QNX hunks findings    0 walls []/[]
+python3-setuptools           no scanned QNX hunks findings    0 walls []/[]
+readline                     no scanned QNX hunks findings   26 walls ['regex']/[]
+adwaita-icon-theme           no scanned QNX hunks findings    0 walls []/[]
+aspell                       no scanned QNX hunks findings   24 walls []/[]
+aws-c-common                 hunks   1/3   issues 1/1 findings   30 walls []/[]
+aws-c-io                     hunks   1/12  issues 1/1 findings   26 walls ['epoll', 'eventfd']/['epoll']
+cJSON                        no scanned QNX hunks findings    4 walls []/[]
+capstone                     hunks   0/1   issues 0/1 findings    7 walls []/[]
+ccache                       no scanned QNX hunks findings   10 walls []/['socket']
+cereal                       no scanned QNX hunks findings    2 walls []/[]
+ceres-solver                 no scanned QNX hunks findings    4 walls ['socket']/[]
+chrony                       hunks   1/9   issues 1/5 findings   48 walls ['sysv-ipc-shim']/['socket']
+dbus                         hunks   1/1   issues 1/1 findings   56 walls ['epoll', 'fsnotify']/['socket']
+dhcpcd                       hunks   1/15  issues 1/2 findings   89 walls []/[]
+docbook-xsl                  no scanned QNX hunks findings    0 walls []/[]
+doctest                      hunks   0/2   issues 0/1 findings    4 walls []/[]
+duktape                      no scanned QNX hunks findings   55 walls []/[]
+emacs                        hunks   1/2   issues 1/2 findings  978 walls ['fsnotify', 'locale-shim']/[]
+fast_float                   no scanned QNX hunks findings   59 walls ['locale-shim']/[]
+fcl                          no scanned QNX hunks findings   11 walls ['regex', 'socket']/[]
+ffmpegthumbnailer            no scanned QNX hunks findings    1 walls []/[]
+fontconfig                   no scanned QNX hunks findings    3 walls []/[]
+foot                         hunks   2/4   issues 1/1 findings   95 walls ['epoll', 'eventfd', 'regex', 'timerfd']/['epoll', 'eventfd', 'regex', 'socket', 'timerfd']
+freetype                     no scanned QNX hunks findings   12 walls []/[]
+gcr                          no scanned QNX hunks findings    0 walls []/['socket']
+geany                        no scanned QNX hunks findings  437 walls []/[]
+gnome-keyring                hunks   0/3   issues 0/1 findings    4 walls []/['socket']
+graphicsmagick               hunks   0/2   issues 0/1 findings   30 walls ['sysv-ipc-shim']/[]
+graphviz                     hunks   1/2   issues 1/1 findings  164 walls ['fsnotify']/[]
+gsm                          no scanned QNX hunks findings    2 walls []/[]
+gtk3                         hunks   1/6   issues 1/3 findings    8 walls ['socket']/['socket']
+intltool                     no scanned QNX hunks findings    0 walls []/[]
+jax                          no scanned QNX hunks findings    0 walls []/['locale-shim']
+jq                           hunks   1/1   issues 1/1 findings   14 walls []/[]
+jsoncpp                      no scanned QNX hunks findings    5 walls []/[]
+lcm                          hunks   1/2   issues 1/2 findings   13 walls ['regex', 'socket']/['socket']
+lely-core                    hunks   1/1   issues 1/1 findings   99 walls ['epoll']/['socket']
+libavif                      no scanned QNX hunks findings    7 walls []/[]
+libcaca                      no scanned QNX hunks findings    8 walls []/['socket']
+libdisplay-info              hunks   1/2   issues 1/1 findings    2 walls []/[]
+libepoxy                     hunks   1/5   issues 1/1 findings    2 walls []/[]
+libev                        no scanned QNX hunks findings   67 walls ['epoll', 'eventfd', 'fsnotify', 'timerfd']/[]
+libevent                     hunks   1/1   issues 1/1 findings  192 walls ['epoll', 'eventfd', 'timerfd']/['eventfd', 'timerfd']
+libfyaml                     hunks   1/2   issues 1/1 findings   25 walls []/[]
+libjpeg-turbo                no scanned QNX hunks findings   17 walls []/[]
+libsass                      no scanned QNX hunks findings  128 walls []/[]
+libvterm                     no scanned QNX hunks findings    3 walls []/[]
+libwebsockets                hunks   0/6   issues 0/1 findings  134 walls ['eventfd']/[]
+libxfont2                    hunks   0/1   issues 0/1 findings   11 walls []/[]
+libxkbcommon                 no scanned QNX hunks findings    8 walls []/[]
+llama.cpp                    hunks   6/24  issues 1/3 findings   69 walls ['socket']/['socket']
+lua5.1                       no scanned QNX hunks findings    1 walls []/[]
+lua5.2                       hunks   0/2   issues 0/1 findings    1 walls []/[]
+luarocks                     no scanned QNX hunks findings    0 walls []/[]
+mate-calc                    hunks   1/10  issues 1/3 findings   11 walls []/[]
+mpg123                       hunks   0/1   issues 0/1 findings  317 walls ['locale-shim', 'sysv-ipc-shim']/[]
+mujoco                       hunks   3/9   issues 1/3 findings   39 walls ['locale-shim']/[]
+ncnn                         no scanned QNX hunks findings   68 walls []/[]
+neovim                       hunks   1/3   issues 1/3 findings   19 walls []/[]
+nginx                        no scanned QNX hunks findings   74 walls ['epoll', 'eventfd', 'locale-shim', 'socket', 'sysv-ipc-shim']/['socket']
+oniguruma                    hunks   0/1   issues 0/1 findings    3 walls ['regex']/[]
+openblas                     hunks   0/4   issues 0/1 findings  148 walls ['sysv-ipc-shim']/[]
+openexr                      hunks   2/2   issues 1/1 findings   15 walls []/[]
+openresolv                   no scanned QNX hunks findings    1 walls []/[]
+orc                          hunks   0/2   issues 0/1 findings    7 walls []/[]
+perl-io-tty                  no scanned QNX hunks findings    0 walls []/[]
+perl-net-ssleay              no scanned QNX hunks findings    2 walls []/[]
+protobuf                     hunks   1/3   issues 1/2 findings   22 walls ['socket']/['socket']
+python3-attrs                no scanned QNX hunks findings    0 walls []/[]
+python3-curio                no scanned QNX hunks findings    1 walls ['socket']/[]
+python3-fs                   no scanned QNX hunks findings    0 walls []/[]
+python3-pexpect              no scanned QNX hunks findings    3 walls []/[]
+python3-ply                  no scanned QNX hunks findings    0 walls []/[]
+python3-scipy                hunks   0/2   issues 0/1 findings   32 walls []/[]
+python3-versioneer           no scanned QNX hunks findings    0 walls []/[]
+qt6-base                     hunks   0/9   issues 0/2 findings  462 walls ['eventfd', 'fsnotify', 'locale-shim', 'sysv-ipc-shim']/['socket']
+qt6-multimedia               hunks   0/4   issues 0/2 findings  112 walls ['eventfd', 'sysv-ipc-shim']/['socket']
+qt6-quick3d                  no scanned QNX hunks findings    4 walls []/['socket']
+qt6-quickeffectmaker         hunks   0/1   issues 0/1 findings    0 walls []/['socket']
+qt6-remoteobjects            hunks   0/4   issues 0/1 findings    7 walls []/['socket']
+ros2-jazzy                   no scanned QNX hunks findings    0 walls []/['fsnotify', 'locale-shim', 'socket']
+ros2-jazzy-control           no scanned QNX hunks findings    0 walls []/['fsnotify', 'locale-shim', 'socket']
+ros2-jazzy-moveit2           no scanned QNX hunks findings    5 walls []/['fsnotify', 'locale-shim', 'socket']
+ros2-jazzy-nav2              no scanned QNX hunks findings   20 walls []/['fsnotify', 'locale-shim', 'socket']
+{
+ "split": "dev",
+ "metric": "related-hit v3 (token-related, +-5 lines, or the recommended fix)",
+ "portscout_version": "0.2.0",
+ "portscout_commit": "648cf83",
+ "versions": {
+  "tree-sitter": "0.26.0",
+  "tree-sitter-c": "0.24.2",
+  "tree-sitter-cpp": "0.23.4",
+  "PyYAML": "6.0.3"
+ },
+ "aports_commit": "1e319b1f87b1df056516a4e5afa9274b2aba8e3d",
+ "packages_scanned": 98,
+ "packages_with_scanned_qnx_hunks": 46,
+ "results": {
+  "portscout": {
+   "hunk_recall": 0.235,
+   "hunk_recall_per_package_mean": 0.3,
+   "issue_recall_per_package_mean": 0.443,
+   "issues": 72,
+   "issues_found": 28,
+   "hunks": 230,
+   "hunks_found": 54,
+   "precision_lower_bound": 0.251,
+   "flags_in_patched_files": 255,
+   "related_flags": 64,
+   "flags_total": 5997
+  },
+  "grep-os-if": {
+   "hunk_recall": 0.178,
+   "hunk_recall_per_package_mean": 0.171,
+   "issue_recall_per_package_mean": 0.25,
+   "issues": 72,
+   "issues_found": 16,
+   "hunks": 230,
+   "hunks_found": 41,
+   "precision_lower_bound": 0.086,
+   "flags_in_patched_files": 556,
+   "related_flags": 48,
+   "flags_total": 556
+  },
+  "grep-if": {
+   "hunk_recall": 0.391,
+   "hunk_recall_per_package_mean": 0.444,
+   "issue_recall_per_package_mean": 0.592,
+   "issues": 72,
+   "issues_found": 38,
+   "hunks": 230,
+   "hunks_found": 90,
+   "precision_lower_bound": 0.045,
+   "flags_in_patched_files": 2927,
+   "related_flags": 132,
+   "flags_total": 2927
+  },
+  "grep-names": {
+   "hunk_recall": 0.057,
+   "hunk_recall_per_package_mean": 0.058,
+   "issue_recall_per_package_mean": 0.136,
+   "issues": 72,
+   "issues_found": 10,
+   "hunks": 230,
+   "hunks_found": 13,
+   "precision_lower_bound": 0.02,
+   "flags_in_patched_files": 1164,
+   "related_flags": 23,
+   "flags_total": 79416
+  }
+ },
+ "walls": {
+  "portscout": {
+   "real": 43,
+   "flagged": 56,
+   "flagged_real": 12,
+   "recall": 0.279,
+   "precision": 0.214
+  },
+  "grep-names": {
+   "real": 43,
+   "flagged": 50,
+   "flagged_real": 6,
+   "recall": 0.14,
+   "precision": 0.12
+  }
+ },
+ "effort_vs_patch_lines_spearman": 0.364
+}

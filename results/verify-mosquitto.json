@@ -1,0 +1,1245 @@
+{
+ "tool": "portscout verify",
+ "project": "mosquitto",
+ "root": "~/src/qnx/_clones/mosquitto",
+ "commit": "766fa2c",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "CMake configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ cmake -S ~/src/qnx/_clones/mosquitto -B /tmp/portscout-verify-yhc6p_bz/build-qnx -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_TOOLCHAIN_FILE=/tmp/portscout-verify-yhc6p_bz/qnx-x86_64.toolchain.cmake",
+  "-- Check for working CXX compiler: ~/qnx800/host/linux/x86_64/usr/bin/q++ - skipped",
+  "-- Detecting CXX compile features",
+  "-- Detecting CXX compile features - done",
+  "-- Found OpenSSL: ~/qnx800/target/qnx/x86_64/usr/lib/libcrypto.so (found version \"3.0.22\")",
+  "-- WITH_DLT = OFF",
+  "-- Could NOT find cJSON (missing: CJSON_INCLUDE_DIR CJSON_LIBRARY) ",
+  "-- Optional dependency cJSON not found. Some features will be disabled.",
+  "-- Performing Test CMAKE_HAVE_LIBC_PTHREAD",
+  "-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success",
+  "-- Found Threads: TRUE",
+  "-- Looking for getaddrinfo_a in anl",
+  "-- Looking for getaddrinfo_a in anl - not found",
+  "-- Configuring done (0.4s)",
+  "-- Generating done (0.0s)",
+  "-- Build files have been written to: /tmp/portscout-verify-yhc6p_bz/build-qnx"
+ ],
+ "build_links": [
+  "crypto",
+  "m",
+  "mosquitto",
+  "mosquittopp",
+  "socket",
+  "ssl"
+ ],
+ "units": [
+  {
+   "source": "lib/actions.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/callbacks.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/connect.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_auth.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_connack.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_disconnect.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_ping.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_pubackcomp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_publish.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_pubrec.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_pubrel.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_suback.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/handle_unsuback.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/helpers.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/logging_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/loop.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/memory_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/messages_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/misc_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/mosquitto.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/net_mosq_ocsp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/net_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/options.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/packet_datatypes.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/packet_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/property_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/read_handle.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/send_connect.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/send_disconnect.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/send_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/send_publish.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/send_subscribe.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/send_unsubscribe.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/socks_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/srv_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/strings_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/thread_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/time_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/tls_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/utf8_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/util_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/util_topic.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/will_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/cpp/mosquittopp.cpp",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "client/pub_client.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "client/pub_shared.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "client/client_shared.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "client/client_props.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "client/sub_client.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "client/sub_client_output.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "client/rr_client.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "lib/alias_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/bridge.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/bridge_topic.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/conf.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/conf_includedir.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/context.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/control.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/database.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/handle_auth.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/handle_connack.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/handle_connect.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/handle_disconnect.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/handle_publish.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/handle_subscribe.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/handle_unsubscribe.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/keepalive.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/logging.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/loop.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/memory_public.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/mosquitto.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/mux.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/mux_epoll.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/mux_poll.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/net.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/password_mosq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/persist_read_v234.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/persist_read_v5.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/persist_read.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/persist_write_v5.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/persist_write.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/plugin.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/plugin_public.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/property_broker.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/read_handle.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/retain.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/security.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/security_default.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/send_auth.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/send_connack.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/send_suback.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/signals.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/send_unsuback.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/session_expiry.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/subs.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/sys_tree.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/topic_tok.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/websockets.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/will_delay.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "apps/mosquitto_passwd/mosquitto_passwd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "apps/mosquitto_passwd/get_password.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "plugins/message-timestamp/mosquitto_message_timestamp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  },
+  {
+   "source": "plugins/payload-modification/mosquitto_payload_modification.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "qcc_errors": 0
+  }
+ ],
+ "summary": {
+  "units": 103,
+  "qcc_ok": 103,
+  "host_ok": 103,
+  "findings": 32,
+  "confirmed": 0,
+  "not confirmed": 2,
+  "not compiled": 0,
+  "not checkable": 30,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.0,
+  "groups_confirmed": 0,
+  "groups_judged": 2,
+  "precision": 0.0,
+  "judged": 2,
+  "confirmed_main": 0,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 0,
+  "found": 0,
+  "missed": 0,
+  "recall": null,
+  "root_errors": 0,
+  "root_found": 0,
+  "root_recall": null,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": null,
+   "confirmed": 0
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 138,
+   "findings_unconfigured": 42,
+   "findings_configured": 32,
+   "unconfigured_not_confirmed": 12,
+   "configured_not_confirmed": 2
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "compiler_errors": [],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS609",
+   "severity": "warning",
+   "path": "apps/db_dump/Makefile",
+   "line": 24,
+   "column": 1,
+   "end_line": 24,
+   "snippet": "ifeq ($(UNAME),Linux)",
+   "message": "`ifeq ($(UNAME),Linux)`: on QNX uname -s prints QNX, so the Linux-only flags here are not applied (and nothing replaces them).",
+   "symbol": "ifeq ($(UNAME),Linux)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an ifeq ($(uname_S),QNX) block with -lsocket and friends (valkey port).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS613",
+   "severity": "error",
+   "path": "apps/db_dump/Makefile",
+   "line": 25,
+   "column": 18,
+   "end_line": 25,
+   "snippet": "LIBS:=$(LIBS) -lrt",
+   "message": "`-lrt`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.",
+   "symbol": "-lrt",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "client/pub_client.c",
+   "line": 255,
+   "column": 4,
+   "end_line": 255,
+   "snippet": "nanosleep(&ts, NULL);",
+   "message": "`nanosleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "nanosleep",
+   "guard": [
+    "!(defined(WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "client/pub_client.c",
+   "line": 322,
+   "column": 4,
+   "end_line": 322,
+   "snippet": "nanosleep(&ts, NULL);",
+   "message": "`nanosleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "nanosleep",
+   "guard": [
+    "!(defined(WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS204",
+   "severity": "warning",
+   "path": "config.h",
+   "line": 22,
+   "column": 1,
+   "end_line": 24,
+   "snippet": "#ifndef _GNU_SOURCE",
+   "message": "Branch on `_GNU_SOURCE` assumes glibc; on QNX the macro can be set while the GNU variants (e.g. char* strerror_r) do not exist.",
+   "symbol": "_GNU_SOURCE",
+   "guard": [
+    "!defined(CONFIG_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Test for glibc instead (defined(__GLIBC__)), or add && !defined(__QNX__) as the lely-core and rcutils ports do. QNX strerror_r() is the POSIX int-returning version.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS609",
+   "severity": "warning",
+   "path": "config.mk",
+   "line": 205,
+   "column": 1,
+   "end_line": 205,
+   "snippet": "ifeq ($(UNAME),Linux)",
+   "message": "`ifeq ($(UNAME),Linux)`: on QNX uname -s prints QNX, so the Linux-only flags here are not applied (and nothing replaces them).",
+   "symbol": "ifeq ($(UNAME),Linux)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an ifeq ($(uname_S),QNX) block with -lsocket and friends (valkey port).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS613",
+   "severity": "error",
+   "path": "config.mk",
+   "line": 206,
+   "column": 31,
+   "end_line": 206,
+   "snippet": "BROKER_LDADD:=$(BROKER_LDADD) -lrt",
+   "message": "`-lrt`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.",
+   "symbol": "-lrt",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS613",
+   "severity": "error",
+   "path": "config.mk",
+   "line": 208,
+   "column": 27,
+   "end_line": 208,
+   "snippet": "LIB_LIBADD:=$(LIB_LIBADD) -lrt",
+   "message": "`-lrt`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.",
+   "symbol": "-lrt",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS610",
+   "severity": "note",
+   "path": "config.mk",
+   "line": 301,
+   "column": 31,
+   "end_line": 301,
+   "snippet": "BROKER_LDADD:=$(BROKER_LDADD) -lsystemd",
+   "message": "`-lsystemd`: systemd, udev, libcap, libnuma, libaio and glibc's libanl are Linux libraries with no QNX build.",
+   "symbol": "-lsystemd",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Wrap the library and the code that needs it in if(NOT QNX), or make the feature optional at configure time.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS610",
+   "severity": "note",
+   "path": "config.mk",
+   "line": 321,
+   "column": 31,
+   "end_line": 321,
+   "snippet": "BROKER_LDADD:=$(BROKER_LDADD) -lanl",
+   "message": "`-lanl`: systemd, udev, libcap, libnuma, libaio and glibc's libanl are Linux libraries with no QNX build.",
+   "symbol": "-lanl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Wrap the library and the code that needs it in if(NOT QNX), or make the feature optional at configure time.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS609",
+   "severity": "warning",
+   "path": "config.mk",
+   "line": 362,
+   "column": 2,
+   "end_line": 362,
+   "snippet": "ifeq ($(UNAME),Linux)",
+   "message": "`ifeq ($(UNAME),Linux)`: on QNX uname -s prints QNX, so the Linux-only flags here are not applied (and nothing replaces them).",
+   "symbol": "ifeq ($(UNAME),Linux)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an ifeq ($(uname_S),QNX) block with -lsocket and friends (valkey port).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "examples/mysql_log/mysql_log.c",
+   "line": 99,
+   "column": 7,
+   "end_line": 99,
+   "snippet": "sleep(20);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "lib/CMakeLists.txt",
+   "line": 65,
+   "column": 5,
+   "end_line": 65,
+   "snippet": "if (UNIX AND NOT APPLE AND NOT ANDROID)",
+   "message": "`UNIX AND NOT APPLE`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "UNIX AND NOT APPLE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS613",
+   "severity": "error",
+   "path": "lib/CMakeLists.txt",
+   "line": 66,
+   "column": 2,
+   "end_line": 66,
+   "snippet": "find_library(LIBRT rt)",
+   "message": "`find_library(LIBRT rt`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.",
+   "symbol": "find_library(LIBRT rt",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "lib/CMakeLists.txt",
+   "line": 70,
+   "column": 8,
+   "end_line": 70,
+   "snippet": "endif (UNIX AND NOT APPLE AND NOT ANDROID)",
+   "message": "`UNIX AND NOT APPLE`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "UNIX AND NOT APPLE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "lib/CMakeLists.txt",
+   "line": 111,
+   "column": 4,
+   "end_line": 111,
+   "snippet": "if(UNIX AND NOT APPLE)",
+   "message": "`UNIX AND NOT APPLE`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "UNIX AND NOT APPLE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "lib/loop.c",
+   "line": 187,
+   "column": 9,
+   "end_line": 187,
+   "snippet": "struct timeval local_timeout;",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 3 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!(defined(HAVE_PSELECT))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "lib/memory_mosq.h",
+   "line": 26,
+   "column": 1,
+   "end_line": 28,
+   "snippet": "#  if defined(__APPLE__) || defined(__FreeBSD__) || defined(__GLIBC__)",
+   "message": "This #if enables code for __APPLE__ || __FreeBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__APPLE__ || __FreeBSD__",
+   "guard": [
+    "!defined(MEMORY_MOSQ_H)",
+    "defined(WITH_MEMORY_TRACKING) && defined(WITH_BROKER)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "lib/socks_mosq.c",
+   "line": 33,
+   "column": 1,
+   "end_line": 36,
+   "snippet": "#if defined(__FreeBSD__) || defined(__OpenBSD__)",
+   "message": "This #if enables code for __FreeBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __OpenBSD__",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "lib/thread_mosq.c",
+   "line": 26,
+   "column": 1,
+   "end_line": 30,
+   "snippet": "#if defined(__linux__) || defined(__NetBSD__)",
+   "message": "This #if enables code for __NetBSD__ || __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__NetBSD__ || __linux__",
+   "guard": [
+    "defined(WITH_THREADING)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "lib/thread_mosq.c",
+   "line": 28,
+   "column": 1,
+   "end_line": 30,
+   "snippet": "#elif defined(__FreeBSD__) || defined(__OpenBSD__)",
+   "message": "This #if enables code for __FreeBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __OpenBSD__",
+   "guard": [
+    "defined(WITH_THREADING)",
+    "!(defined(__linux__) || defined(__NetBSD__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "lib/thread_mosq.c",
+   "line": 46,
+   "column": 1,
+   "end_line": 52,
+   "snippet": "#if defined(__linux__)",
+   "message": "This #if enables code for __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__linux__",
+   "guard": [
+    "defined(WITH_THREADING)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "lib/thread_mosq.c",
+   "line": 50,
+   "column": 1,
+   "end_line": 51,
+   "snippet": "#elif defined(__FreeBSD__) || defined(__OpenBSD__)",
+   "message": "This #if enables code for __FreeBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __OpenBSD__",
+   "guard": [
+    "defined(WITH_THREADING)",
+    "!(defined(__linux__))",
+    "!(defined(__NetBSD__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "lib/thread_mosq.c",
+   "line": 118,
+   "column": 4,
+   "end_line": 118,
+   "snippet": "nanosleep(&ts, NULL);",
+   "message": "`nanosleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "nanosleep",
+   "guard": [
+    "defined(WITH_THREADING)",
+    "!(defined(WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "src/CMakeLists.txt",
+   "line": 131,
+   "column": 5,
+   "end_line": 131,
+   "snippet": "if (CMAKE_SYSTEM_NAME STREQUAL Linux)",
+   "message": "`CMAKE_SYSTEM_NAME STREQUAL Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME STREQUAL Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "src/CMakeLists.txt",
+   "line": 139,
+   "column": 8,
+   "end_line": 139,
+   "snippet": "endif (CMAKE_SYSTEM_NAME STREQUAL Linux)",
+   "message": "`CMAKE_SYSTEM_NAME STREQUAL Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME STREQUAL Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS613",
+   "severity": "error",
+   "path": "src/CMakeLists.txt",
+   "line": 190,
+   "column": 9,
+   "end_line": 190,
+   "snippet": "find_library(LIBRT rt)",
+   "message": "`find_library(LIBRT rt`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing.",
+   "symbol": "find_library(LIBRT rt",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/lib/c/02-subscribe-qos1-async1.c",
+   "line": 64,
+   "column": 3,
+   "end_line": 64,
+   "snippet": "nanosleep(&tv, NULL);",
+   "message": "`nanosleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "nanosleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/lib/c/02-subscribe-qos1-async2.c",
+   "line": 62,
+   "column": 3,
+   "end_line": 62,
+   "snippet": "nanosleep(&tv, NULL);",
+   "message": "`nanosleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "nanosleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/old/msgsps_pub.c",
+   "line": 36,
+   "column": 3,
+   "end_line": 36,
+   "snippet": "usleep(100);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/old/msgsps_sub.c",
+   "line": 35,
+   "column": 3,
+   "end_line": 35,
+   "snippet": "sleep(1);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS506",
+   "severity": "note",
+   "path": "test/unit/datatype_read.c",
+   "line": 150,
+   "column": 10,
+   "end_line": 150,
+   "snippet": "uint8_t value[count];",
+   "message": "`value[count]` is sized at run time on the stack; a large size overruns a QNX thread's fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.",
+   "symbol": "value[count]",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.",
+   "status": "not checkable"
+  }
+ ]
+}

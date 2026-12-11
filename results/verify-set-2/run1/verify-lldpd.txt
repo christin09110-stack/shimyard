@@ -1,0 +1,50 @@
+portscout verify: lldpd-1.0.19   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 90 from autotools configured for the host (the QNX configure failed); qcc compiled 8, host gcc 90
+configure: the QNX autotools configure stopped at its first error; checks after it were never run
+precision 40.0% per rule+file (4 of 10 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 93.3% (125 of 134); likely-optional bucket: 14 of 62 confirmed
+recall 18.2% (16 of 88 QNX-only errors); root causes 5/72 = 6.9% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 19.3% and 139 confirmed findings (strict: 139)
+findings: 249  confirmed 139  not confirmed 57  not compiled 11  runtime (not checkable by compiling) 0  not checkable 42
+configured scan (qcc's own macros for 73 files): 255 -> 249 findings; not confirmed 62 -> 57
+  configure.ac:0  *** unsupported OS nto-qnx  [MISSED]
+  libevent/buffer.c:66  sys/sendfile.h: No such file or directory  [found by PS116]
+  libevent/epoll.c:39  sys/epoll.h: No such file or directory  [found by PS101]
+      libevent/epolltable-internal.h:143  'EPOLL_CTL_ADD' undeclared here (not in a function)  [found by PS102]
+      libevent/epolltable-internal.h:145  'EPOLL_CTL_DEL' undeclared here (not in a function)  [found by PS102]
+      libevent/epolltable-internal.h:149  'EPOLLIN' undeclared here (not in a function)  [MISSED]
+      libevent/epolltable-internal.h:173  'EPOLLOUT' undeclared here (not in a function); did you mean 'EPOLLRDHUP'?  [found by PS102]
+      libevent/epolltable-internal.h:271  'EPOLL_CTL_MOD' undeclared here (not in a function)  [found by PS102]
+      libevent/epoll.c:148  implicit declaration of function 'epoll_create1' [-Werror=implicit-function-declaration]  [found by PS101]
+      libevent/epoll.c:148  'EPOLL_CLOEXEC' undeclared (first use in this function); did you mean 'SOCK_CLOEXEC'?  [found by PS101]
+      libevent/epoll.c:153  implicit declaration of function 'epoll_create' [-Werror=implicit-function-declaration]  [found by PS101]
+      libevent/epoll.c:169  invalid application of 'sizeof' to incomplete type 'struct epoll_event'  [MISSED]
+      libevent/epoll.c:285  'EPOLLET' undeclared (first use in this function)  [found by PS102]
+      libevent/epoll.c:290  implicit declaration of function 'epoll_ctl' [-Werror=implicit-function-declaration]  [found by PS101]
+      libevent/epoll.c:465  implicit declaration of function 'epoll_wait'; did you mean 'epoll_init'? [-Werror=implicit-function  [found by PS101]
+      libevent/epoll.c:482  invalid use of undefined type 'struct epoll_event'  [MISSED]
+      libevent/epoll.c:489  'EPOLLERR' undeclared (first use in this function)  [MISSED]
+      libevent/epoll.c:491  'EPOLLHUP' undeclared (first use in this function); did you mean 'EPOLLRDHUP'?  [MISSED]
+  libevent/epoll.c:51  sys/timerfd.h: No such file or directory  [found by PS104]
+  libevent/epoll.c:271  storage size of 'epev' isn't known  [MISSED]
+  libevent/evutil_rand.c:56  implicit declaration of function 'arc4random'; did you mean 'srandom'? [-Werror=implicit-function-de  [MISSED]
+  libevent/evutil_rand.c:75  implicit declaration of function 'arc4random_buf'; did you mean 'ev_arc4random_buf'? [-Werror=implic  [MISSED]
+  libevent/sample/dns-example.c:200  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  libevent/sample/dns-example.c:209  undefined reference to 'bind': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  libevent/signal.c:257  'SA_RESTART' undeclared (first use in this function); did you mean 'ERESTART'?  [found by PS216]
+  libevent/util-internal.h:42  sys/eventfd.h: No such file or directory  [found by PS103]
+  src/client/commands.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/conf-dot3.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/conf-inv.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/conf-lldp.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/conf-med.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/conf-power.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/conf-system.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/conf.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/display.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/json_writer.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/kv_writer.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/lldpcli.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/misc.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  src/client/show.c:0  compiler driver: compilation terminated due to -Wfatal-errors.  [MISSED]
+  ... 48 more in the JSON/HTML report

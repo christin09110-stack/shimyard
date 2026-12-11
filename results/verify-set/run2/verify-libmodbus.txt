@@ -1,0 +1,5 @@
+portscout verify: libmodbus-3.1.11   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 12 from autotools configured for QNX 8.0 (x86_64); qcc compiled 0, host gcc 0
+WARNING: host gcc compiled only 0 of 12 units (0%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 36  confirmed 0  not confirmed 15  not compiled 0  runtime (not checkable by compiling) 0  not checkable 21
+configured scan (qcc's own macros for 0 files): 36 -> 36 findings; not confirmed 15 -> 15

@@ -1,0 +1,1408 @@
+{
+ "tool": "portscout verify",
+ "project": "libgpiod-2.1.3",
+ "root": "~/src/qnx/_clones/verify-set/libgpiod-2.1.3",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for the host (the QNX configure failed)",
+ "configure": {
+  "qnx_errors": [
+   {
+    "path": "configure.ac",
+    "line": 0,
+    "message": "linux/const.h header not found (needed to build the library)"
+   }
+  ],
+  "note": "the QNX autotools configure stopped at its first error; checks after it were never run"
+ },
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set/libgpiod-2.1.3/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "checking for ppoll... yes",
+  "checking for realpath... yes",
+  "checking for readlink... yes",
+  "checking for fcntl.h... yes",
+  "checking for getopt.h... yes",
+  "checking for dirent.h... yes",
+  "checking for poll.h... yes",
+  "checking for sys/sysmacros.h... yes",
+  "checking for sys/ioctl.h... yes",
+  "checking for sys/param.h... yes",
+  "checking for sys/stat.h... (cached) yes",
+  "checking for sys/types.h... (cached) yes",
+  "checking for linux/const.h... no",
+  "configure: WARNING: using cross tools not prefixed with host triplet",
+  "configure: error: linux/const.h header not found (needed to build the library)",
+  "$ ~/src/qnx/_clones/verify-set/libgpiod-2.1.3/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "config.status: creating bindings/python/tests/procname/Makefile",
+  "config.status: creating bindings/rust/libgpiod-sys/src/Makefile",
+  "config.status: creating bindings/rust/libgpiod-sys/Makefile",
+  "config.status: creating bindings/rust/libgpiod/src/Makefile",
+  "config.status: creating bindings/rust/libgpiod/tests/common/Makefile",
+  "config.status: creating bindings/rust/libgpiod/tests/Makefile",
+  "config.status: creating bindings/rust/libgpiod/Makefile",
+  "config.status: creating bindings/rust/libgpiod/examples/Makefile",
+  "config.status: creating bindings/rust/Makefile",
+  "config.status: creating bindings/rust/gpiosim-sys/src/Makefile",
+  "config.status: creating bindings/rust/gpiosim-sys/Makefile",
+  "config.status: creating man/Makefile",
+  "config.status: creating config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing libtool commands",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "lib/chip.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 25
+  },
+  {
+   "source": "lib/chip-info.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  },
+  {
+   "source": "lib/edge-event.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  },
+  {
+   "source": "lib/info-event.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  },
+  {
+   "source": "lib/internal.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  },
+  {
+   "source": "lib/line-config.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 23
+  },
+  {
+   "source": "lib/line-info.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  },
+  {
+   "source": "lib/line-request.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 25
+  },
+  {
+   "source": "lib/line-settings.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  },
+  {
+   "source": "lib/misc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  },
+  {
+   "source": "lib/request-config.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  }
+ ],
+ "summary": {
+  "units": 11,
+  "qcc_ok": 0,
+  "host_ok": 11,
+  "findings": 58,
+  "confirmed": 2,
+  "not confirmed": 1,
+  "not compiled": 8,
+  "not checkable": 47,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.667,
+  "groups_confirmed": 2,
+  "groups_judged": 3,
+  "precision": 0.667,
+  "judged": 3,
+  "confirmed_main": 2,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 7,
+  "found": 2,
+  "missed": 5,
+  "recall": 0.286,
+  "root_errors": 6,
+  "root_found": 2,
+  "root_recall": 0.333,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.286,
+   "confirmed": 2
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 14,
+   "findings_unconfigured": 58,
+   "findings_configured": 58,
+   "unconfigured_not_confirmed": 1,
+   "configured_not_confirmed": 1
+  },
+  "errors_in_skipped_files_dropped": 21
+ },
+ "compiler_errors": [
+  {
+   "path": "configure.ac",
+   "line": 0,
+   "kind": "configure",
+   "symbol": "",
+   "message": "linux/const.h header not found (needed to build the library)",
+   "libs": [],
+   "unit": "configure.ac",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "lib/internal.h",
+   "line": 11,
+   "kind": "header",
+   "symbol": "linux/const.h",
+   "message": "linux/const.h: No such file or directory",
+   "libs": [],
+   "unit": "lib/chip.c",
+   "via": [
+    [
+     "lib/internal.h",
+     11
+    ],
+    [
+     "lib/chip.c",
+     12
+    ],
+    [
+     "lib/chip-info.c",
+     9
+    ],
+    [
+     "lib/edge-event.c",
+     11
+    ],
+    [
+     "lib/info-event.c",
+     10
+    ],
+    [
+     "lib/internal.c",
+     16
+    ],
+    [
+     "lib/line-config.c",
+     11
+    ],
+    [
+     "lib/line-info.c",
+     9
+    ],
+    [
+     "lib/line-request.c",
+     12
+    ],
+    [
+     "lib/line-settings.c",
+     10
+    ],
+    [
+     "lib/misc.c",
+     6
+    ],
+    [
+     "lib/request-config.c",
+     10
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "lib/internal.h",
+   "line": 11,
+   "kind": "header",
+   "symbol": "linux/ioctl.h",
+   "message": "linux/ioctl.h: No such file or directory",
+   "libs": [],
+   "unit": "lib/chip.c",
+   "via": [
+    [
+     "lib/internal.h",
+     11
+    ],
+    [
+     "lib/chip.c",
+     12
+    ],
+    [
+     "lib/chip-info.c",
+     9
+    ],
+    [
+     "lib/edge-event.c",
+     11
+    ],
+    [
+     "lib/info-event.c",
+     10
+    ],
+    [
+     "lib/internal.c",
+     16
+    ],
+    [
+     "lib/line-config.c",
+     11
+    ],
+    [
+     "lib/line-info.c",
+     9
+    ],
+    [
+     "lib/line-request.c",
+     12
+    ],
+    [
+     "lib/line-settings.c",
+     10
+    ],
+    [
+     "lib/misc.c",
+     6
+    ],
+    [
+     "lib/request-config.c",
+     10
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "lib/internal.h",
+   "line": 11,
+   "kind": "header",
+   "symbol": "linux/types.h",
+   "message": "linux/types.h: No such file or directory",
+   "libs": [],
+   "unit": "lib/chip.c",
+   "via": [
+    [
+     "lib/internal.h",
+     11
+    ],
+    [
+     "lib/chip.c",
+     12
+    ],
+    [
+     "lib/chip-info.c",
+     9
+    ],
+    [
+     "lib/edge-event.c",
+     11
+    ],
+    [
+     "lib/info-event.c",
+     10
+    ],
+    [
+     "lib/internal.c",
+     16
+    ],
+    [
+     "lib/line-config.c",
+     11
+    ],
+    [
+     "lib/line-info.c",
+     9
+    ],
+    [
+     "lib/line-request.c",
+     12
+    ],
+    [
+     "lib/line-settings.c",
+     10
+    ],
+    [
+     "lib/misc.c",
+     6
+    ],
+    [
+     "lib/request-config.c",
+     10
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "lib/internal.h",
+   "line": 11,
+   "kind": "compile",
+   "symbol": "__u32",
+   "message": "unknown type name '__u32'",
+   "libs": [],
+   "unit": "lib/chip.c",
+   "via": [
+    [
+     "lib/internal.h",
+     11
+    ],
+    [
+     "lib/chip.c",
+     12
+    ],
+    [
+     "lib/chip-info.c",
+     9
+    ],
+    [
+     "lib/edge-event.c",
+     11
+    ],
+    [
+     "lib/info-event.c",
+     10
+    ],
+    [
+     "lib/internal.c",
+     16
+    ],
+    [
+     "lib/line-config.c",
+     11
+    ],
+    [
+     "lib/line-info.c",
+     9
+    ],
+    [
+     "lib/line-request.c",
+     12
+    ],
+    [
+     "lib/line-settings.c",
+     10
+    ],
+    [
+     "lib/misc.c",
+     6
+    ],
+    [
+     "lib/request-config.c",
+     10
+    ]
+   ],
+   "cascade_of": "linux/types.h",
+   "found_by": []
+  },
+  {
+   "path": "lib/line-config.c",
+   "line": 228,
+   "kind": "compile",
+   "symbol": "MIN",
+   "message": "implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "lib/line-config.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS226"
+   ]
+  },
+  {
+   "path": "lib/line-request.c",
+   "line": 85,
+   "kind": "compile",
+   "symbol": "MIN",
+   "message": "implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "lib/line-request.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS226"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/async_watch_line_value.cpp",
+   "line": 17,
+   "column": 41,
+   "end_line": 17,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/get_chip_info.cpp",
+   "line": 14,
+   "column": 41,
+   "end_line": 14,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/get_line_info.cpp",
+   "line": 15,
+   "column": 41,
+   "end_line": 15,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/get_line_value.cpp",
+   "line": 14,
+   "column": 41,
+   "end_line": 14,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/get_multiple_line_values.cpp",
+   "line": 13,
+   "column": 41,
+   "end_line": 13,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/reconfigure_input_to_output.cpp",
+   "line": 17,
+   "column": 41,
+   "end_line": 17,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/toggle_line_value.cpp",
+   "line": 16,
+   "column": 41,
+   "end_line": 16,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/toggle_multiple_line_values.cpp",
+   "line": 14,
+   "column": 41,
+   "end_line": 14,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/watch_line_info.cpp",
+   "line": 14,
+   "column": 41,
+   "end_line": 14,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/watch_line_rising.cpp",
+   "line": 15,
+   "column": 41,
+   "end_line": 15,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/watch_line_value.cpp",
+   "line": 15,
+   "column": 41,
+   "end_line": 15,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "bindings/cxx/examples/watch_multiple_line_values.cpp",
+   "line": 14,
+   "column": 41,
+   "end_line": 14,
+   "snippet": "const ::std::filesystem::path chip_path(\"/dev/gpiochip0\");",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "bindings/cxx/tests/check-kernel.cpp",
+   "line": 4,
+   "column": 1,
+   "end_line": 5,
+   "snippet": "#include <linux/version.h>",
+   "message": "`<linux/version.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/version.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS107",
+   "severity": "error",
+   "path": "bindings/python/tests/procname/ext.c",
+   "line": 5,
+   "column": 1,
+   "end_line": 6,
+   "snippet": "#include <sys/prctl.h>",
+   "message": "`sys/prctl.h` is a Linux system call with no QNX counterpart.",
+   "symbol": "sys/prctl.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Map each use: PR_SET_NAME becomes pthread_setname_np(); PR_SET_PDEATHSIG has no equivalent (watch the parent from the child, or supervise with HAM); dumpable/seccomp/no_new_privs options are usually dropped on QNX or replaced with procmgr_ability() and security policies.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS107",
+   "severity": "error",
+   "path": "bindings/python/tests/procname/ext.c",
+   "line": 17,
+   "column": 8,
+   "end_line": 17,
+   "snippet": "ret = prctl(PR_SET_NAME, name);",
+   "message": "`prctl` is a Linux system call with no QNX counterpart.",
+   "symbol": "prctl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Map each use: PR_SET_NAME becomes pthread_setname_np(); PR_SET_PDEATHSIG has no equivalent (watch the parent from the child, or supervise with HAM); dumpable/seccomp/no_new_privs options are usually dropped on QNX or replaced with procmgr_ability() and security policies.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 8153,
+   "column": 1,
+   "end_line": 8153,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 11269,
+   "column": 1,
+   "end_line": 11269,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 11764,
+   "column": 1,
+   "end_line": 11764,
+   "snippet": "linux* | k*bsd*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 13771,
+   "column": 1,
+   "end_line": 13771,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 15887,
+   "column": 1,
+   "end_line": 15887,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 16703,
+   "column": 1,
+   "end_line": 16703,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 17147,
+   "column": 1,
+   "end_line": 17147,
+   "snippet": "linux* | k*bsd*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 17775,
+   "column": 1,
+   "end_line": 17775,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS614",
+   "severity": "error",
+   "path": "configure.ac",
+   "line": 76,
+   "column": 1,
+   "end_line": 76,
+   "snippet": "AC_FUNC_MALLOC",
+   "message": "`AC_FUNC_MALLOC`: a cross configure cannot run the malloc(0) test, assumes the worst and renames malloc to rpl_malloc, which the project rarely provides; the QNX link then fails with undefined rpl_malloc. On QNX 8.0 malloc(0) and realloc(NULL, 0) return non-NULL (checked on the 8.0 x86_64 target).",
+   "symbol": "AC_FUNC_MALLOC",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Pass ac_cv_func_malloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes to ./configure for QNX (or set them in the port's config.site).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/async_watch_line_value.c",
+   "line": 88,
+   "column": 39,
+   "end_line": 88,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/get_chip_info.c",
+   "line": 15,
+   "column": 39,
+   "end_line": 15,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/get_line_info.c",
+   "line": 15,
+   "column": 39,
+   "end_line": 15,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/get_line_value.c",
+   "line": 85,
+   "column": 39,
+   "end_line": 85,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/get_multiple_line_values.c",
+   "line": 97,
+   "column": 39,
+   "end_line": 97,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/reconfigure_input_to_output.c",
+   "line": 123,
+   "column": 39,
+   "end_line": 123,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/toggle_line_value.c",
+   "line": 89,
+   "column": 39,
+   "end_line": 89,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "examples/toggle_line_value.c",
+   "line": 105,
+   "column": 3,
+   "end_line": 105,
+   "snippet": "sleep(1);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/toggle_multiple_line_values.c",
+   "line": 109,
+   "column": 39,
+   "end_line": 109,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "examples/toggle_multiple_line_values.c",
+   "line": 128,
+   "column": 3,
+   "end_line": 128,
+   "snippet": "sleep(1);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/watch_line_info.c",
+   "line": 32,
+   "column": 39,
+   "end_line": 32,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/watch_line_rising.c",
+   "line": 83,
+   "column": 39,
+   "end_line": 83,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/watch_line_value.c",
+   "line": 87,
+   "column": 39,
+   "end_line": 87,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "examples/watch_multiple_line_values.c",
+   "line": 92,
+   "column": 39,
+   "end_line": 92,
+   "snippet": "static const char *const chip_path = \"/dev/gpiochip0\";",
+   "message": "`/dev/gpiochip0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS402",
+   "severity": "error",
+   "path": "lib/internal.c",
+   "line": 67,
+   "column": 21,
+   "end_line": 67,
+   "snippet": "if (strcmp(sysfsp, \"/sys/bus/gpio\") != 0) {",
+   "message": "`/sys/bus/gpio` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/bus/gpio",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS226",
+   "severity": "warning",
+   "path": "lib/line-config.c",
+   "line": 228,
+   "column": 16,
+   "end_line": 228,
+   "snippet": "num_offsets = MIN(config->num_configs, max_offsets);",
+   "message": "`MIN()` comes from glibc's <sys/param.h>; QNX 8.0's <sys/param.h> has no MIN or MAX, and the project does not define it.",
+   "symbol": "MIN",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Define it in a project header: #ifndef MAX / #define MAX(a, b) ((a) > (b) ? (a) : (b)) / #endif; `portscout shims` puts both in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS226",
+   "severity": "warning",
+   "path": "lib/line-request.c",
+   "line": 85,
+   "column": 16,
+   "end_line": 85,
+   "snippet": "num_offsets = MIN(request->num_lines, max_offsets);",
+   "message": "`MIN()` comes from glibc's <sys/param.h>; QNX 8.0's <sys/param.h> has no MIN or MAX, and the project does not define it.",
+   "symbol": "MIN",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Define it in a project header: #ifndef MAX / #define MAX(a, b) ((a) > (b) ? (a) : (b)) / #endif; `portscout shims` puts both in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 2859,
+   "column": 1,
+   "end_line": 2859,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 3576,
+   "column": 1,
+   "end_line": 3576,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 4395,
+   "column": 1,
+   "end_line": 4395,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 4719,
+   "column": 1,
+   "end_line": 4719,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 4977,
+   "column": 1,
+   "end_line": 4977,
+   "snippet": "linux* | k*bsd*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 5042,
+   "column": 1,
+   "end_line": 5042,
+   "snippet": "linux* | k*bsd*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "m4/libtool.m4",
+   "line": 6980,
+   "column": 1,
+   "end_line": 6980,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "tests/gpiod-test.c",
+   "line": 5,
+   "column": 1,
+   "end_line": 6,
+   "snippet": "#include <linux/version.h>",
+   "message": "`<linux/version.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/version.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "tests/gpiosim/gpiosim.c",
+   "line": 8,
+   "column": 1,
+   "end_line": 9,
+   "snippet": "#include <linux/version.h>",
+   "message": "`<linux/version.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/version.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS107",
+   "severity": "error",
+   "path": "tests/gpiosim/gpiosim.c",
+   "line": 16,
+   "column": 1,
+   "end_line": 17,
+   "snippet": "#include <sys/prctl.h>",
+   "message": "`sys/prctl.h` is a Linux system call with no QNX counterpart.",
+   "symbol": "sys/prctl.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Map each use: PR_SET_NAME becomes pthread_setname_np(); PR_SET_PDEATHSIG has no equivalent (watch the parent from the child, or supervise with HAM); dumpable/seccomp/no_new_privs options are usually dropped on QNX or replaced with procmgr_ability() and security policies.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS118",
+   "severity": "error",
+   "path": "tests/gpiosim/gpiosim.c",
+   "line": 17,
+   "column": 1,
+   "end_line": 18,
+   "snippet": "#include <sys/random.h>",
+   "message": "`sys/random.h` is not in the QNX 8.0 C library.",
+   "symbol": "sys/random.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Read from /dev/urandom (served by the QNX random service), or use the TLS library's RNG.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS107",
+   "severity": "error",
+   "path": "tests/gpiosim/gpiosim.c",
+   "line": 374,
+   "column": 8,
+   "end_line": 374,
+   "snippet": "ret = prctl(PR_GET_NAME, prname);",
+   "message": "`prctl` is a Linux system call with no QNX counterpart.",
+   "symbol": "prctl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Map each use: PR_SET_NAME becomes pthread_setname_np(); PR_SET_PDEATHSIG has no equivalent (watch the parent from the child, or supervise with HAM); dumpable/seccomp/no_new_privs options are usually dropped on QNX or replaced with procmgr_ability() and security policies.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS402",
+   "severity": "error",
+   "path": "tests/gpiosim/gpiosim.c",
+   "line": 764,
+   "column": 24,
+   "end_line": 764,
+   "snippet": "ret = asprintf(&sysp, \"/sys/devices/platform/%s\", dev->dev_name);",
+   "message": "`/sys/devices/platform/%s` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/devices/platform/%s",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "tools/gpioget.c",
+   "line": 208,
+   "column": 4,
+   "end_line": 208,
+   "snippet": "usleep(cfg.hold_period_us);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "tools/gpioset.c",
+   "line": 392,
+   "column": 3,
+   "end_line": 392,
+   "snippet": "usleep(toggle_periods[i]);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "tools/gpioset.c",
+   "line": 830,
+   "column": 4,
+   "end_line": 830,
+   "snippet": "usleep(period_us);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "defined(GPIOSET_INTERACTIVE)"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "tools/tools-common.c",
+   "line": 423,
+   "column": 23,
+   "end_line": 423,
+   "snippet": "if (asprintf(&path, \"/dev/gpiochip%s\", id) < 0)",
+   "message": "`/dev/gpiochip%s` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/gpiochip%s",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  }
+ ]
+}

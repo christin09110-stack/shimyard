@@ -1,0 +1,7 @@
+portscout verify: dtach-0.9   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 3 from autotools configured for QNX 8.0 (x86_64); qcc compiled 2, host gcc 2
+WARNING: host gcc compiled only 2 of 3 units (67%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 2  confirmed 0  not confirmed 2  not compiled 0  runtime (not checkable by compiling) 0  not checkable 0
+configured scan (qcc's own macros for 4 files): 5 -> 2 findings; not confirmed 5 -> 2
+  attach.c:61  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]
+  attach.c:66  undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc  [MISSED]

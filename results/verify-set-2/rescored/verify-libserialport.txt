@@ -1,0 +1,19 @@
+portscout verify: libserialport-0.1.2   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 2 from autotools configured for QNX 8.0 (x86_64); qcc compiled 0, host gcc 2
+recall per root cause 50.0% (2 of 4 causes)  <- headline: project-wide causes counted once
+  per error 91.7% (22 of 24); line level only 4.2% (1 of 24: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 2 failing units recompiled, 21 errors cleared (only those count for PS227)
+precision 100.0% per rule+file (2 of 2 groups, strict matching, likely-optional findings excluded)
+  per finding 100.0% (6 of 6); likely-optional bucket: 0 of 0 confirmed
+findings: 31  confirmed 6  not confirmed 0  not compiled 9  runtime (not checkable by compiling) 0  not checkable 16
+  setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)  (21 errors)  [found by PS227]
+      serialport.c:82  'PATH_MAX' undeclared (first use in this function)
+      serialport.c:83  implicit declaration of function 'realpath' [-Werror=implicit-function-declaration]
+      serialport.c:568  implicit declaration of function 'open'; did you mean 'fopen'? [-Werror=implicit-function-declaratio
+      ... 18 more of this cause
+  error: libserialport_internal.h:B230400  (1 error)  [MISSED]
+      libserialport_internal.h:205  'B230400' undeclared here (not in a function); did you mean 'B2400'?
+  error: libserialport_internal.h:B460800  (1 error)  [MISSED]
+      libserialport_internal.h:205  'B460800' undeclared here (not in a function); did you mean 'B76800'?
+  error: serialport.c:CRTSCTS  (1 error)  [found by PS224]
+      serialport.c:1861  'CRTSCTS' undeclared (first use in this function)

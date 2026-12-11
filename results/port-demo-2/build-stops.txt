@@ -1,0 +1,20 @@
+# build stops, from results/port-demo-2/3-build-*.log against results/port-demo-2/1-scan.txt
+
+3-build-0-unmodified.log: stopped
+3-build-1-ps613-only.log: stopped
+3-build-2-shims-no-source-edits.log: stopped
+3-build-3-final.log: completed
+
+stop sites (first log that hit each):
+  meson.build:27  named by portscout before the build  (3-build-0-unmodified.log)
+  src/common/util.h:69  named by portscout before the build  (3-build-1-ps613-only.log)
+  src/common/xtermios.cpp:32  not named  (3-build-1-ps613-only.log)
+  src/common/xtermios.cpp:49  not named  (3-build-1-ps613-only.log)
+  src/comm.h:21  named by portscout before the build  (3-build-1-ps613-only.log)
+  examples/heartbeat-print.cpp:82  named by portscout before the build  (3-build-1-ps613-only.log)
+  examples/heartbeat-print.cpp:89  not named  (3-build-1-ps613-only.log)
+  examples/px4-offboard-mode.cpp:47  named by portscout before the build  (3-build-1-ps613-only.log)
+
+stop sites named before the first build: 5 of 8
+changes known before the first compile (CHANGES.md source = Finding or Shim): 11 of 18
+with the generated epoll shim (results/port-demo-3/README.md): 12 of 18

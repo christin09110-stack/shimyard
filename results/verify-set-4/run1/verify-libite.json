@@ -1,0 +1,636 @@
+{
+ "tool": "portscout verify",
+ "project": "libite-2.6.1",
+ "root": "~/src/qnx/_clones/verify-set-4/libite-2.6.1",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set-4/libite-2.6.1/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "checking for x86_64-pc-nto-qnx8.0.0-perl... no",
+  "checking for perl... /usr/bin/perl",
+  "checking that generated files are newer than configure... done",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating doc/Makefile",
+  "config.status: creating doc/Doxyfile",
+  "config.status: creating src/Makefile",
+  "config.status: creating src/libite.pc",
+  "config.status: creating test/Makefile",
+  "config.status: creating config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing libtool commands",
+  "configure: WARNING: using cross tools not prefixed with host triplet",
+  "configure: WARNING: doxygen not found - will not generate any doxygen documentation",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set-4/libite-2.6.1/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "checking whether to build static libraries... yes",
+  "checking for doxygen... no",
+  "checking for perl... /usr/bin/perl",
+  "checking that generated files are newer than configure... done",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating doc/Makefile",
+  "config.status: creating doc/Doxyfile",
+  "config.status: creating src/Makefile",
+  "config.status: creating src/libite.pc",
+  "config.status: creating test/Makefile",
+  "config.status: creating config.h",
+  "config.status: executing depfiles commands",
+  "config.status: executing libtool commands",
+  "configure: WARNING: doxygen not found - will not generate any doxygen documentation",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k all-am",
+  "$ make -k -j4"
+ ],
+ "build_links": [],
+ "units": [
+  {
+   "source": "src/chomp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/copyfile.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/conio.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/dir.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/erasef.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/fopenf.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/fremove.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/fexist.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/fisdir.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/fparseln.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/fsendfile.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/ifconfig.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/lfile.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/makepath.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/procval.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/progress.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pidfile.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/pidfilefn.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/popenf.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/reallocarray.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/rsync.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 3
+  },
+  {
+   "source": "src/runbg.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/strlcpy.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/strlcat.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/strtonum.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/strmatch.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/systemf.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/strtrim.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/telnet.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/tempfile.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/truncatef.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/touchf.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/yorn.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  },
+  {
+   "source": "src/which.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "summary": {
+  "units": 34,
+  "qcc_ok": 22,
+  "host_ok": 34,
+  "findings": 9,
+  "confirmed": 4,
+  "not confirmed": 0,
+  "not compiled": 0,
+  "not checkable": 5,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 4,
+  "groups_judged": 4,
+  "precision": 1.0,
+  "judged": 4,
+  "confirmed_main": 4,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 6,
+  "causes_found": 4,
+  "cause_recall": 0.667,
+  "qnx_only_errors": 7,
+  "found": 4,
+  "missed": 3,
+  "recall": 0.571,
+  "line_found": 3,
+  "line_recall": 0.429,
+  "root_errors": 6,
+  "root_found": 4,
+  "root_recall": 0.667,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.571,
+   "confirmed": 4
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 40,
+   "findings_unconfigured": 11,
+   "findings_configured": 9,
+   "unconfigured_not_confirmed": 1,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "knock_on_folded": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 12,
+   "errors_cleared": 0
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "src/strlite.h",
+   "line": 118,
+   "kind": "compile",
+   "symbol": "MIN",
+   "message": "implicit declaration of function 'MIN' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/copyfile.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: src/strlite.h:MIN",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/lfile.c",
+   "line": 139,
+   "kind": "compile",
+   "symbol": "MAX",
+   "message": "implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/lfile.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS226": "line"
+   },
+   "cause": "error: src/lfile.c:MAX",
+   "folded_into": "",
+   "found_by": [
+    "PS226"
+   ]
+  },
+  {
+   "path": "src/rsync.c",
+   "line": 97,
+   "kind": "compile",
+   "symbol": "rindex",
+   "message": "implicit declaration of function 'rindex' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/rsync.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS236": "line"
+   },
+   "cause": "error: src/rsync.c:rindex",
+   "folded_into": "",
+   "found_by": [
+    "PS236"
+   ]
+  },
+  {
+   "path": "src/rsync.c",
+   "line": 193,
+   "kind": "compile",
+   "symbol": "MAX",
+   "message": "implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/rsync.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS226": "line"
+   },
+   "cause": "error: src/rsync.c:MAX",
+   "folded_into": "",
+   "found_by": [
+    "PS226"
+   ]
+  },
+  {
+   "path": "src/yorn.c",
+   "line": 26,
+   "kind": "header",
+   "symbol": "stdio_ext.h",
+   "message": "stdio_ext.h: No such file or directory",
+   "libs": [],
+   "unit": "src/yorn.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: stdio_ext.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/yorn.c",
+   "line": 83,
+   "kind": "compile",
+   "symbol": "__fpurge",
+   "message": "implicit declaration of function '__fpurge' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/yorn.c",
+   "via": [],
+   "cascade_of": "stdio_ext.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: stdio_ext.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "src/ifconfig.c",
+   "line": 59,
+   "kind": "link-needs-lib",
+   "symbol": "socket",
+   "message": "undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/ifconfig.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS604": "library"
+   },
+   "cause": "library: libsocket",
+   "folded_into": "",
+   "found_by": [
+    "PS604"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 6044,
+   "column": 1,
+   "end_line": 6044,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 9138,
+   "column": 1,
+   "end_line": 9138,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 9633,
+   "column": 1,
+   "end_line": 9633,
+   "snippet": "linux* | k*bsd*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS607",
+   "severity": "warning",
+   "path": "configure",
+   "line": 11636,
+   "column": 1,
+   "end_line": 11636,
+   "snippet": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "message": "`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.",
+   "symbol": "linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "src/ifconfig.c",
+   "line": 74,
+   "column": 1,
+   "end_line": 74,
+   "snippet": "if (inet_pton(AF_INET, mask, &sin->sin_addr) == -1)",
+   "message": "Sources call `inet_pton`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "inet_pton",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "confirmed",
+   "compiler": "undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc"
+  },
+  {
+   "rule": "PS226",
+   "severity": "warning",
+   "path": "src/lfile.c",
+   "line": 139,
+   "column": 28,
+   "end_line": 139,
+   "snippet": "if (!strncmp(token, key, MAX(strlen(token), strlen(key))))",
+   "message": "`MAX()` comes from glibc's <sys/param.h>; QNX 8.0's <sys/param.h> has no MIN or MAX, and the project does not define it.",
+   "symbol": "MAX",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Define it in a project header: #ifndef MAX / #define MAX(a, b) ((a) > (b) ? (a) : (b)) / #endif; `portscout shims` puts both in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/pidfilefn.c",
+   "line": 96,
+   "column": 3,
+   "end_line": 96,
+   "snippet": "usleep(50000);\t/* Wait 50ms between retries */",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS236",
+   "severity": "error",
+   "path": "src/rsync.c",
+   "line": 97,
+   "column": 15,
+   "end_line": 97,
+   "snippet": "char *ptr = rindex(src, '/');",
+   "message": "`rindex()` is a legacy BSD function that QNX 8.0 neither declares (<strings.h> has only ffs and the strcasecmp family) nor exports from libc: the call fails to compile, or to link.",
+   "symbol": "rindex",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "bzero(p, n) -> memset(p, 0, n); bcopy(s, d, n) -> memmove(d, s, n) (note the swapped order); bcmp -> memcmp; index -> strchr; rindex -> strrchr. `portscout shims` maps them in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'rindex' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS226",
+   "severity": "warning",
+   "path": "src/rsync.c",
+   "line": 193,
+   "column": 33,
+   "end_line": 193,
+   "snippet": "if (!strncmp (files[n], file, MAX(strlen(files[n]), strlen(file))))",
+   "message": "`MAX()` comes from glibc's <sys/param.h>; QNX 8.0's <sys/param.h> has no MIN or MAX, and the project does not define it.",
+   "symbol": "MAX",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Define it in a project header: #ifndef MAX / #define MAX(a, b) ((a) > (b) ? (a) : (b)) / #endif; `portscout shims` puts both in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'MAX' [-Werror=implicit-function-declaration]"
+  }
+ ]
+}

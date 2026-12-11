@@ -1,0 +1,33 @@
+host:port$ scp -q -P 2265 -i $SHIMYARD_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR WebServer/WebServer/WebServer root@127.0.0.1:/tmp/WebServer && scp -q -P 2265 -i $SHIMYARD_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR webbench-qnx root@127.0.0.1:/tmp/webbench && echo copied
+copied
+root@qnx8:/tmp# uname -a
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+root@qnx8:/tmp# ldd ./WebServer
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x481ef82000)
+	libc++.so.2 => /system/lib/libc++.so.2 (0x481efd1000)
+	libm.so.3 => /proc/boot/libm.so.3 (0x481f112000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x481f14b000)
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x481f1fe000)
+# start the server: 4 event-loop threads, each on the epoll shim, woken through the eventfd shim
+root@qnx8:/tmp# nohup ./WebServer -t 4 -p 8080 -l /tmp/ws.log > /dev/null 2>&1 < /dev/null & sleep 1; pidin -p WebServer -F "%a %b %h %p %J"
+     pid tid thread name          prio STATE         
+ 4034581   1 1                     10r SIGWAITINFO   
+ 4034581   2 EventLoopThread       10r SIGWAITINFO   
+ 4034581   3 EventLoopThread       10r SIGWAITINFO   
+ 4034581   4 EventLoopThread       10r SIGWAITINFO   
+ 4034581   5 EventLoopThread       10r SIGWAITINFO   
+root@qnx8:/tmp# curl -s -i -m 1 http://127.0.0.1:8080/hello; echo
+HTTP/1.1 200 OK
+Content-type: text/plain
+
+Hello World
+# the repo's own WebBench, built for QNX: 100 keep-alive clients for 10 s
+root@qnx8:/tmp# ./webbench -k -c 100 -t 10 http://127.0.0.1:8080/hello | tail -2
+Webbench - Simple Web Benchmark 1.5
+Copyright (c) Radim Kolar 1997-2004, GPL Open Source Software.
+Speed=1799922 pages/min, 1679927 bytes/sec.
+Requests: 299987 susceed, 0 failed.
+root@qnx8:/tmp# slay WebServer > /dev/null; tail -2 /tmp/ws.log
+
+ -- HttpData.cpp:160
+

@@ -1,0 +1,10 @@
+portscout verify: dtach-0.9   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 3 from autotools configured for QNX 8.0 (x86_64); qcc compiled 2, host gcc 3
+recall per root cause 0.0% (0 of 1 causes)  <- headline: project-wide causes counted once
+  per error 0.0% (0 of 1); line level only 0.0% (0 of 1: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 1 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 0.0% per rule+file (0 of 2 groups, strict matching, likely-optional findings excluded)
+  per finding 0.0% (0 of 2); likely-optional bucket: 0 of 0 confirmed
+findings: 2  confirmed 0  not confirmed 2  not compiled 0  runtime (not checkable by compiling) 0  not checkable 0
+  error: master.c:forkpty  (1 error)  [MISSED]
+      master.c:118  implicit declaration of function 'forkpty'; did you mean 'fork'? [-Werror=implicit-function-declarat

@@ -1,0 +1,2 @@
+8 compile units (Meson configured for the host (the QNX configure failed))
+qcc compiled 0/8; host gcc 8/8

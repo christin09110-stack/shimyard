@@ -1,0 +1,85 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/verify-set-2/libserialport-0.1.2</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/verify-set-2/libserialport-0.1.2 · 29 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>5</b><span>errors</span></div><div><b>26</b><span>warnings</span></div>
+<div><b>0</b><span>notes</span></div><div><b>15</b><span>likely optional</span></div><div><b>3.8</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 2 inside a branch QNX never compiles.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS607"><span class="dot warning"></span>configure host_os case lists without QNX</a><span>1.5</span></li><li><a href="#PS301"><span class="dot warning"></span>OS list in a conditional that leaves QNX out</a><span>1.0</span></li><li><a href="#PS224"><span class="dot error"></span>CRTSCTS hardware flow control flag</a><span>0.8</span></li><li><a href="#PS227"><span class="dot warning"></span>Strict ISO C mode; QNX ignores _GNU_SOURCE</a><span>0.5</span></li><li><a href="#PS111"><span class="dot warning"></span>Linux kernel headers (linux/*, asm/*) do not exist on QNX</a><span>0</span></li><li><a href="#PS124"><span class="dot warning"></span>Linux serial-port ABI (termios2, serial_struct, RS-485 ioctls)</a><span>0</span></li><li><a href="#PS402"><span class="dot warning"></span>/sys does not exist on QNX</a><span>0</span></li></ol></nav>
+<section class="issue warning" id="PS607">
+<header><span class=sev>warning</span><h2>configure host_os case lists without QNX</h2><span class=id>PS607</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>`linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)`: this host case list names Linux and other systems but not nto-qnx*.</p><p class=msg>`linux*|darwin*|mingw*|freebsd*)`: this host case list names Linux and other systems but not nto-qnx*.</p><p class=fix>Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>autostuff/libtool.m4</td><td class=n>5</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/autostuff/libtool.m4">2873</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/autostuff/libtool.m4">3578</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/autostuff/libtool.m4">4396</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/autostuff/libtool.m4">4720</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/autostuff/libtool.m4">6966</a></td><td class=snip>linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)</td></tr><tr><td class=path>configure</td><td class=n>4</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/configure">6411</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/configure">9634</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/configure">12124</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/configure">13317</a></td><td class=snip>linux* | k*bsd*-gnu | kopensolaris*-gnu | gnu*)</td></tr></tbody></table>
+<footer>9 findings in 2 files · Build system · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS301">
+<header><span class=sev>warning</span><h2>OS list in a conditional that leaves QNX out</h2><span class=id>PS301</span>
+<span class=pts>1.0 pts</span></header>
+<p class=msg>This #if enables code for __CYGWIN__ || __linux__ but not QNX; QNX takes the other branch.</p><p class=fix>Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>libserialport_internal.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/libserialport_internal.h">31</a></td><td class=snip>#if defined(__linux__) || defined(__CYGWIN__)</td></tr></tbody></table>
+<footer>1 findings in 1 files · Platform conditionals · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue error" id="PS224">
+<header><span class=sev>error</span><h2>CRTSCTS hardware flow control flag</h2><span class=id>PS224</span>
+<span class=pts>0.8 pts</span></header>
+<p class=msg>`CRTSCTS` is the Linux/BSD spelling; QNX 8.0&#x27;s &lt;termios.h&gt; has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.</p><p class=fix>On QNX use c_cflag |= IHFLOW | OHFLOW (and &amp;= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>serialport.c</td><td class=n>5</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/serialport.c">1861</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/serialport.c">2182</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/serialport.c">2184</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/serialport.c">2187</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/serialport.c">2206</a></td><td class=snip>if (data-&gt;term.c_cflag &amp; CRTSCTS) {<span class=guard>inside !(defined(_WIN32))</span></td></tr></tbody></table>
+<footer>5 findings in 1 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html">termios.html</a></footer></section><section class="issue warning" id="PS227">
+<header><span class=sev>warning</span><h2>Strict ISO C mode; QNX ignores _GNU_SOURCE</h2><span class=id>PS227</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>`-std=c99`: in strict ISO mode QNX&#x27;s headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf&#x27;s AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared.</p><p class=fix>For QNX add -D_QNX_SOURCE (or -D_POSIX_C_SOURCE=200809L) to the compile flags, or use the gnu99/gnu11 dialect (CMAKE_C_EXTENSIONS ON).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>Makefile.am</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/Makefile.am">26</a></td><td class=snip>AM_CFLAGS = -std=c99 -Wall -Wextra -pedantic -Wmissing-prototypes -Wshadow</td></tr></tbody></table>
+<footer>1 findings in 1 files · QNX libc differences · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/summary.html">summary.html</a></footer></section><section class="issue warning" id="PS111">
+<header><span class=sev>warning</span><h2>Linux kernel headers (linux/*, asm/*) do not exist on QNX</h2><span class=id>PS111</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`&lt;linux/termios.h&gt;` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>linux_termios.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux_termios.c">38</a></td><td class=snip>#include &lt;linux/termios.h&gt;</td></tr></tbody></table>
+<footer>1 findings in 1 files · Linux kernel interfaces · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS124">
+<header><span class=sev>warning</span><h2>Linux serial-port ABI (termios2, serial_struct, RS-485 ioctls)</h2><span class=id>PS124</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`serial_struct` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.</p><p class=msg>`TIOCGSERIAL` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>Use struct termios from &lt;termios.h&gt;. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check what your devc-ser* driver offers.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>linux_termios.c</td><td class=n>6</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux_termios.c">44</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux_termios.c">53</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux_termios.c">62</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux_termios.c">72</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux_termios.c">85</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux_termios.c">90</a></td><td class=snip>return TCGETS2;<span class=guard>inside defined(HAVE_STRUCT_TERMIOS2)</span></td></tr><tr><td class=path>linux.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux.c">195</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux.c">235</a></td><td class=snip>struct serial_struct serial_info;<span class=guard>inside defined(HAVE_STRUCT_SERIAL_STRUCT)</span></td></tr></tbody></table>
+<footer>8 findings in 2 files · Linux kernel interfaces · basis: doc
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/cfsetispeed.html">cfsetispeed.html</a> <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html">termios.html</a></footer></section><section class="issue warning" id="PS402">
+<header><span class=sev>warning</span><h2>/sys does not exist on QNX</h2><span class=id>PS402</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`/sys/class/tty/%s/device/%s%s` is a sysfs path; QNX has no sysfs.</p><p class=msg>`/sys/class/tty/%s` is a sysfs path; QNX has no sysfs.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>Hardware state on QNX comes from the drivers&#x27; resource managers under /dev (query with devctl()) or from the system page.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>linux.c</td><td class=n>6</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux.c">48</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux.c">58</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux.c">62</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux.c">205</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux.c">210</a> <a href="file://~/src/qnx/_clones/verify-set-2/libserialport-0.1.2/linux.c">214</a></td><td class=snip>const char dir_name[] = &quot;/sys/class/tty/%s/device/%s%s&quot;;</td></tr></tbody></table>
+<footer>6 findings in 1 files · /proc, /sys and device paths · basis: knowledge
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section>
+</main></html>

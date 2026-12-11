@@ -1,0 +1,135 @@
+# 2026-12-11T21:28:49Z checks on base
+== run 1 SKIP=''
+PASS pipes
+PASS epoll_create1
+PASS ctl add a
+PASS add twice -> EEXIST
+FAIL EPOLLEXCLUSIVE -> EINVAL
+     [group] check_et_oneshot
+PASS et: pipe and set
+PASS et: EPOLLIN|EPOLLET|EPOLLONESHOT accepted
+PASS et: one event
+FAIL et: oneshot silent until re-armed
+PASS et: MOD re-arms, data still there
+PASS et: drained to EAGAIN, 3 bytes
+PASS et: drained -> no event
+     [group] check_cross_thread
+PASS xthread: pipe and set
+     xthread add: n=1 3.000 s
+FAIL xthread: ADD from another thread wakes a wait with timeout -1
+FAIL xthread: one-shot entry now disarmed
+     xthread mod: n=1 0.000 s
+PASS xthread: MOD re-arm from another thread wakes a wait with timeout -1
+Memory fault (core dumped) 
+== exit 139
+DIED check_cross_thread
+== run 2 SKIP=' check_cross_thread'
+PASS pipes
+PASS epoll_create1
+PASS ctl add a
+PASS add twice -> EEXIST
+FAIL EPOLLEXCLUSIVE -> EINVAL
+     [group] check_et_oneshot
+PASS et: pipe and set
+PASS et: EPOLLIN|EPOLLET|EPOLLONESHOT accepted
+PASS et: one event
+FAIL et: oneshot silent until re-armed
+PASS et: MOD re-arms, data still there
+PASS et: drained to EAGAIN, 3 bytes
+PASS et: drained -> no event
+     [group] check_many_waiters
+PASS waiters: pipe and set
+Abort (core dumped) 
+== exit 134
+DIED check_many_waiters
+== run 3 SKIP=' check_cross_thread check_many_waiters'
+PASS pipes
+PASS epoll_create1
+PASS ctl add a
+PASS add twice -> EEXIST
+FAIL EPOLLEXCLUSIVE -> EINVAL
+     [group] check_et_oneshot
+PASS et: pipe and set
+PASS et: EPOLLIN|EPOLLET|EPOLLONESHOT accepted
+PASS et: one event
+FAIL et: oneshot silent until re-armed
+PASS et: MOD re-arms, data still there
+PASS et: drained to EAGAIN, 3 bytes
+PASS et: drained -> no event
+FAIL ctl add b oneshot
+PASS nothing ready -> 0
+FAIL a readable, data.u64 kept
+PASS level-triggered: still readable
+FAIL b readable
+FAIL oneshot: disarmed after one report
+PASS MOD re-arms
+PASS DEL removes
+PASS DEL again -> ENOENT
+     [group] check_pwait_mask
+PASS pwait: SIGUSR1 blocked and pending before the wait
+     pwait: n=-1 errno=89 handler=0 0.000 s
+FAIL pwait: mask applied, pending signal interrupts the wait
+PASS pwait: caller's mask restored after the wait
+FAIL pwait: second pending signal also delivered
+FAIL pwait NULL mask: plain timeout
+PASS blocks until another thread writes
+PASS EPOLLOUT on pipe write end
+     after close: n=2 events=0x1
+FAIL writer closed -> read end reported (HUP or EOF), closed write end dropped from the set
+FAIL DEL of a closed fd -> -1 (EBADF)
+PASS second set independent
+PASS reused epfd number starts empty
+     [group] check_reused_fd
+PASS reused number: new pipe got fd 8 (old 8)
+PASS reused number: stale entry not reported for the new file (n=0)
+FAIL reused number: ADD of the new file succeeds
+FAIL reused number: new entry reported with its own data
+     [group] check_rdhup
+PASS socketpair
+PASS rdhup: nothing before the shutdown
+FAIL rdhup: data alone is EPOLLIN only (0x1)
+FAIL rdhup: peer SHUT_WR -> EPOLLIN|EPOLLRDHUP (0x1)
+     [group] check_two_sets
+PASS two sets: pipe and sets
+PASS two sets: the same pipe added to both
+FAIL two sets: both report it (a=0 b=1)
+PASS two sets: both idle after the read
+FAIL two sets: both re-armed for the next write (a=0 b=1)
+PASS two sets: close() leaves no reader behind (EPIPE)
+FAIL two sets: closed pipe gone from both
+     [group] check_many_fds
+PASS many: 300 pipes in one set (300 added)
+PASS many: all idle -> 0
+PASS many: the first and the last pipe reported (n=2)
+     [group] check_set_churn
+PASS churn: 300 sets created and closed (300)
+     [group] check_stale_slot
+PASS stale: pipes and set
+PASS stale: first pipe armed
+PASS stale: removed pipe's readiness does not report the new entry (n=0)
+PASS stale: the new entry reports its own pipe
+     [group] check_own_poll
+PASS own poll: pipe and set
+PASS own poll: the program polls the watched pipe itself
+PASS own poll: after qnx_epoll_rearm_fd() the set sees the next write
+     [group] check_timeout0
+PASS timeout 0: pipes and set
+PASS timeout 0: both idle
+PASS timeout 0: the written pipe is reported (n=1)
+PASS timeout 0: a second pipe is reported next to the one still ready (n=2)
+     [group] check_pwait_signal_during_wait
+FAIL pwait: signal sent during the wait -> EINTR (0.000 s)
+     [group] check_edge
+PASS edge: pipe and set
+PASS edge: write -> one event
+FAIL edge: unread data, no new write -> no second event
+PASS edge: drained, new write -> one event
+FAIL edge: and silent again
+PASS edge: socketpair
+FAIL edge: EPOLLOUT|EPOLLET on a writable socket -> one event
+FAIL edge: EPOLLOUT|EPOLLET without EPOLLONESHOT does not spin (14060 events in 200 ms)
+     [group] check_edge_waiters
+PASS edge waiters: pipe and set
+PASS edge waiters: one write wakes one of 4 waiters (1 woke)
+FAIL: 23 failed
+== exit 1

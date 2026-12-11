@@ -1,0 +1,1705 @@
+{
+ "tool": "portscout verify",
+ "project": "paho.mqtt.c",
+ "root": "~/src/qnx/_clones/verify-set-2/paho.mqtt.c",
+ "commit": "2150ba2",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "CMake configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ cmake -S ~/src/qnx/_clones/verify-set-2/paho.mqtt.c -B /tmp/portscout-verify-60ugyg6m/build-qnx -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPAHO_ENABLE_TESTING=OFF -DCMAKE_TOOLCHAIN_FILE=/tmp/portscout-verify-60ugyg6m/qnx-x86_64.toolchain.cmake",
+  "-- Detecting C compile features",
+  "-- Detecting C compile features - done",
+  "-- CMake version: 4.2.3",
+  "-- CMake system name: QNX",
+  "-- Timestamp is 2026-11-13T23:08:24Z",
+  "-- Configuring done (0.1s)",
+  "-- Generating done (0.0s)",
+  "-- Build files have been written to: /tmp/portscout-verify-60ugyg6m/build-qnx",
+  "CMake Deprecation Warning at CMakeLists.txt:18 (cmake_minimum_required):",
+  "  Compatibility with CMake < 3.10 will be removed from a future version of",
+  "  CMake.",
+  "",
+  "  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax",
+  "  to tell CMake that the project requires at least <min> but has been updated",
+  "  to work with policies introduced by <max> or earlier.",
+  "$ cmake -S ~/src/qnx/_clones/verify-set-2/paho.mqtt.c -B /tmp/portscout-verify-60ugyg6m/build-host -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DPAHO_ENABLE_TESTING=OFF",
+  "-- Detecting C compile features",
+  "-- Detecting C compile features - done",
+  "-- CMake version: 4.2.3",
+  "-- CMake system name: Linux",
+  "-- Timestamp is 2026-11-13T23:08:24Z",
+  "-- Configuring done (0.2s)",
+  "-- Generating done (0.0s)",
+  "-- Build files have been written to: /tmp/portscout-verify-60ugyg6m/build-host",
+  "CMake Deprecation Warning at CMakeLists.txt:18 (cmake_minimum_required):",
+  "  Compatibility with CMake < 3.10 will be removed from a future version of",
+  "  CMake.",
+  "",
+  "  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax",
+  "  to tell CMake that the project requires at least <min> but has been updated",
+  "  to work with policies introduced by <max> or earlier."
+ ],
+ "build_links": [
+  "c",
+  "paho-mqtt3a",
+  "paho-mqtt3c"
+ ],
+ "units": [
+  {
+   "source": "src/MQTTTime.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/MQTTProtocolClient.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/Clients.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/utf-8.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/MQTTPacket.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/MQTTPacketOut.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/Messages.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/Tree.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/Socket.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/Log.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/MQTTPersistence.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/Thread.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/MQTTProtocolOut.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/MQTTPersistenceDefault.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/SocketBuffer.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/LinkedList.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/MQTTProperties.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/MQTTReasonCodes.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/Base64.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/SHA1.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  },
+  {
+   "source": "src/WebSocket.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/Proxy.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/StackTrace.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/Heap.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/MQTTVersion.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "src/MQTTClient.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/MQTTAsync.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  },
+  {
+   "source": "src/MQTTAsyncUtils.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 1
+  }
+ ],
+ "summary": {
+  "units": 28,
+  "qcc_ok": 14,
+  "host_ok": 28,
+  "findings": 66,
+  "confirmed": 1,
+  "not confirmed": 0,
+  "not compiled": 0,
+  "not checkable": 65,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 1,
+  "groups_judged": 1,
+  "precision": 1.0,
+  "judged": 1,
+  "confirmed_main": 1,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 10,
+  "found": 7,
+  "missed": 3,
+  "recall": 0.7,
+  "root_errors": 10,
+  "root_found": 7,
+  "root_recall": 0.7,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.7,
+   "confirmed": 1
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 61,
+   "findings_unconfigured": 71,
+   "findings_configured": 66,
+   "unconfigured_not_confirmed": 0,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "compiler_errors": [
+  {
+   "path": "src/MQTTPacket.h",
+   "line": 31,
+   "kind": "compile",
+   "symbol": "",
+   "message": "two or more data types in declaration specifiers",
+   "libs": [],
+   "unit": "src/MQTTProtocolClient.c",
+   "via": [
+    [
+     "src/Socket.h",
+     50
+    ],
+    [
+     "src/MQTTPacket.h",
+     24
+    ],
+    [
+     "src/MQTTProtocolClient.h",
+     25
+    ],
+    [
+     "src/MQTTProtocolClient.c",
+     35
+    ],
+    [
+     "src/MQTTPacket.c",
+     28
+    ],
+    [
+     "src/MQTTPacketOut.h",
+     23
+    ],
+    [
+     "src/MQTTPacketOut.c",
+     30
+    ],
+    [
+     "src/Log.c",
+     27
+    ],
+    [
+     "src/Clients.h",
+     36
+    ],
+    [
+     "src/MQTTPersistence.h",
+     27
+    ],
+    [
+     "src/MQTTPersistence.c",
+     29
+    ],
+    [
+     "src/MQTTProtocolOut.h",
+     26
+    ],
+    [
+     "src/MQTTProtocolOut.c",
+     38
+    ],
+    [
+     "src/MQTTProperties.c",
+     19
+    ],
+    [
+     "src/MQTTReasonCodes.c",
+     19
+    ],
+    [
+     "src/WebSocket.h",
+     21
+    ],
+    [
+     "src/WebSocket.c",
+     24
+    ],
+    [
+     "src/Proxy.c",
+     34
+    ],
+    [
+     "src/MQTTClient.c",
+     59
+    ],
+    [
+     "src/MQTTAsync.c",
+     53
+    ],
+    [
+     "src/MQTTAsyncUtils.c",
+     25
+    ]
+   ],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/SHA1.c",
+   "line": 109,
+   "kind": "compile",
+   "symbol": "be32toh",
+   "message": "implicit declaration of function 'be32toh' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/SHA1.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/SHA1.c",
+   "line": 156,
+   "kind": "compile",
+   "symbol": "htobe32",
+   "message": "implicit declaration of function 'htobe32' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "src/SHA1.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": []
+  },
+  {
+   "path": "src/Socket.c",
+   "line": 1273,
+   "kind": "link-needs-lib",
+   "symbol": "connect",
+   "message": "undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/Socket.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/Socket.c",
+   "line": 1230,
+   "kind": "link-needs-lib",
+   "symbol": "freeaddrinfo",
+   "message": "undefined reference to 'freeaddrinfo': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/Socket.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/Socket.c",
+   "line": 1191,
+   "kind": "link-needs-lib",
+   "symbol": "getaddrinfo",
+   "message": "undefined reference to 'getaddrinfo': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/Socket.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/Socket.c",
+   "line": 1641,
+   "kind": "link-needs-lib",
+   "symbol": "getpeername",
+   "message": "undefined reference to 'getpeername': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/Socket.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/Socket.c",
+   "line": 688,
+   "kind": "link-needs-lib",
+   "symbol": "recv",
+   "message": "undefined reference to 'recv': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/Socket.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/Socket.c",
+   "line": 818,
+   "kind": "link-needs-lib",
+   "symbol": "shutdown",
+   "message": "undefined reference to 'shutdown': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/Socket.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  },
+  {
+   "path": "src/Socket.c",
+   "line": 1242,
+   "kind": "link-needs-lib",
+   "symbol": "socket",
+   "message": "undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc",
+   "libs": [
+    "libsocket.so"
+   ],
+   "unit": "src/Socket.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS604"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS610",
+   "severity": "note",
+   "path": "Makefile",
+   "line": 182,
+   "column": 10,
+   "end_line": 182,
+   "snippet": "GAI_LIB = -lanl",
+   "message": "`-lanl`: systemd, udev, libcap, libnuma, libaio and glibc's libanl are Linux libraries with no QNX build.",
+   "symbol": "-lanl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Wrap the library and the code that needs it in if(NOT QNX), or make the feature optional at configure time.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "src/CMakeLists.txt",
+   "line": 65,
+   "column": 6,
+   "end_line": 65,
+   "snippet": "if(CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+   "message": "`CMAKE_SYSTEM_NAME MATCHES \"Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME MATCHES \"Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "src/MQTTAsyncUtils.c",
+   "line": 2909,
+   "column": 1,
+   "end_line": 2909,
+   "snippet": "if ((rc = getsockopt(m->c->net.socket, SOL_SOCKET, SO_ERROR, (char*)&error, &len)) == 0)",
+   "message": "Sources call `getsockopt`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "getsockopt",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "confirmed",
+   "compiler": "undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc"
+  },
+  {
+   "rule": "PS506",
+   "severity": "note",
+   "path": "src/MQTTPacket.c",
+   "line": 953,
+   "column": 8,
+   "end_line": 953,
+   "snippet": "char buf[buflen];",
+   "message": "`buf[buflen]` is sized at run time on the stack; a large size overruns a QNX thread's fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.",
+   "symbol": "buf[buflen]",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS506",
+   "severity": "note",
+   "path": "src/MQTTProtocolClient.c",
+   "line": 342,
+   "column": 8,
+   "end_line": 342,
+   "snippet": "char buf[buflen];",
+   "message": "`buf[buflen]` is sized at run time on the stack; a large size overruns a QNX thread's fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.",
+   "symbol": "buf[buflen]",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/SHA1.c",
+   "line": 56,
+   "column": 1,
+   "end_line": 64,
+   "snippet": "#if defined(__linux__) || defined(__CYGWIN__)",
+   "message": "This #if enables code for __CYGWIN__ || __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__CYGWIN__ || __linux__",
+   "guard": [
+    "!defined(OPENSSL)",
+    "!(defined(_WIN32) || defined(_WIN64))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/SHA1.c",
+   "line": 62,
+   "column": 1,
+   "end_line": 64,
+   "snippet": "#elif defined(__FreeBSD__) || defined(__NetBSD__)",
+   "message": "This #if enables code for __FreeBSD__ || __NetBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __NetBSD__",
+   "guard": [
+    "!defined(OPENSSL)",
+    "!(defined(_WIN32) || defined(_WIN64))",
+    "!(defined(__linux__) || defined(__CYGWIN__))",
+    "!(defined(__APPLE__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/Thread.c",
+   "line": 292,
+   "column": 4,
+   "end_line": 292,
+   "snippet": "usleep(interval); /* microseconds - .1 of a second */",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32) || defined(_WIN64))",
+    "!(defined(OSX))",
+    "defined(USE_TRYWAIT)"
+   ],
+   "feature_guarded": true,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/WebSocket.c",
+   "line": 38,
+   "column": 1,
+   "end_line": 85,
+   "snippet": "#if defined(__linux__)",
+   "message": "This #if enables code for __linux__ but not QNX; QNX takes the other branch.",
+   "symbol": "__linux__",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "src/WebSocket.c",
+   "line": 48,
+   "column": 1,
+   "end_line": 84,
+   "snippet": "#elif defined(__FreeBSD__) || defined(__NetBSD__)",
+   "message": "This #if enables code for __FreeBSD__ || __NetBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __NetBSD__",
+   "guard": [
+    "!(defined(__linux__))",
+    "!(defined(__APPLE__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/samples/MQTTAsync_publish_time.c",
+   "line": 182,
+   "column": 4,
+   "end_line": 182,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/samples/MQTTAsync_publish_time.c",
+   "line": 211,
+   "column": 4,
+   "end_line": 211,
+   "snippet": "usleep(SAMPLE_PERIOD * 1000);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/samples/MQTTAsync_subscribe.c",
+   "line": 198,
+   "column": 4,
+   "end_line": 198,
+   "snippet": "usleep(10000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "src/samples/MQTTClient_publish_async.c",
+   "line": 115,
+   "column": 5,
+   "end_line": 115,
+   "snippet": "usleep(10000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS601",
+   "severity": "warning",
+   "path": "test/CMakeLists.txt",
+   "line": 14,
+   "column": 5,
+   "end_line": 14,
+   "snippet": "if(CMAKE_SYSTEM_NAME MATCHES \"Linux\")",
+   "message": "`CMAKE_SYSTEM_NAME MATCHES \"Linux`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path.",
+   "symbol": "CMAKE_SYSTEM_NAME MATCHES \"Linux",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add an explicit QNX branch (CMAKE_SYSTEM_NAME is \"QNX\", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test1.c",
+   "line": 494,
+   "column": 4,
+   "end_line": 494,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test1.c",
+   "line": 504,
+   "column": 5,
+   "end_line": 504,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test1.c",
+   "line": 523,
+   "column": 5,
+   "end_line": 523,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test1.c",
+   "line": 1031,
+   "column": 4,
+   "end_line": 1031,
+   "snippet": "sleep(1);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test1.c",
+   "line": 1139,
+   "column": 4,
+   "end_line": 1139,
+   "snippet": "sleep(1);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 465,
+   "column": 3,
+   "end_line": 465,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 511,
+   "column": 3,
+   "end_line": 511,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 527,
+   "column": 3,
+   "end_line": 527,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 554,
+   "column": 3,
+   "end_line": 554,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 574,
+   "column": 3,
+   "end_line": 574,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 586,
+   "column": 3,
+   "end_line": 586,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 729,
+   "column": 3,
+   "end_line": 729,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 871,
+   "column": 3,
+   "end_line": 871,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 998,
+   "column": 3,
+   "end_line": 998,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 1225,
+   "column": 3,
+   "end_line": 1225,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 1247,
+   "column": 3,
+   "end_line": 1247,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 1268,
+   "column": 3,
+   "end_line": 1268,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 1453,
+   "column": 3,
+   "end_line": 1453,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 1474,
+   "column": 3,
+   "end_line": 1474,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 1624,
+   "column": 3,
+   "end_line": 1624,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test10.c",
+   "line": 1791,
+   "column": 4,
+   "end_line": 1791,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test15.c",
+   "line": 612,
+   "column": 4,
+   "end_line": 612,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test15.c",
+   "line": 622,
+   "column": 5,
+   "end_line": 622,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test15.c",
+   "line": 641,
+   "column": 5,
+   "end_line": 641,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test15.c",
+   "line": 1268,
+   "column": 4,
+   "end_line": 1268,
+   "snippet": "sleep(1);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test15.c",
+   "line": 1384,
+   "column": 4,
+   "end_line": 1384,
+   "snippet": "sleep(1);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test2.c",
+   "line": 386,
+   "column": 4,
+   "end_line": 386,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test2.c",
+   "line": 396,
+   "column": 5,
+   "end_line": 396,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test2.c",
+   "line": 484,
+   "column": 4,
+   "end_line": 484,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test2.c",
+   "line": 578,
+   "column": 4,
+   "end_line": 578,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test2.c",
+   "line": 588,
+   "column": 5,
+   "end_line": 588,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test2.c",
+   "line": 607,
+   "column": 5,
+   "end_line": 607,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test3.c",
+   "line": 538,
+   "column": 4,
+   "end_line": 538,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test3.c",
+   "line": 548,
+   "column": 5,
+   "end_line": 548,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test3.c",
+   "line": 567,
+   "column": 5,
+   "end_line": 567,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS506",
+   "severity": "note",
+   "path": "test/test4.c",
+   "line": 673,
+   "column": 14,
+   "end_line": 673,
+   "snippet": "client_data clientdata[num_clients];",
+   "message": "`clientdata[num_clients]` is sized at run time on the stack; a large size overruns a QNX thread's fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.",
+   "symbol": "clientdata[num_clients]",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test4.c",
+   "line": 720,
+   "column": 4,
+   "end_line": 720,
+   "snippet": "usleep(10000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS506",
+   "severity": "note",
+   "path": "test/test45.c",
+   "line": 833,
+   "column": 14,
+   "end_line": 833,
+   "snippet": "client_data clientdata[num_clients];",
+   "message": "`clientdata[num_clients]` is sized at run time on the stack; a large size overruns a QNX thread's fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.",
+   "symbol": "clientdata[num_clients]",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test5.c",
+   "line": 441,
+   "column": 3,
+   "end_line": 441,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test5.c",
+   "line": 452,
+   "column": 4,
+   "end_line": 452,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test5.c",
+   "line": 473,
+   "column": 4,
+   "end_line": 473,
+   "snippet": "usleep(1000000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test5.c",
+   "line": 1155,
+   "column": 4,
+   "end_line": 1155,
+   "snippet": "usleep(10000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS506",
+   "severity": "note",
+   "path": "test/test5.c",
+   "line": 2006,
+   "column": 18,
+   "end_line": 2006,
+   "snippet": "AsyncTestClient tc[num_clients];",
+   "message": "`tc[num_clients]` is sized at run time on the stack; a large size overruns a QNX thread's fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.",
+   "symbol": "tc[num_clients]",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test5.c",
+   "line": 2070,
+   "column": 3,
+   "end_line": 2070,
+   "snippet": "usleep(10000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test8.c",
+   "line": 689,
+   "column": 4,
+   "end_line": 689,
+   "snippet": "usleep(10000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test8.c",
+   "line": 1325,
+   "column": 4,
+   "end_line": 1325,
+   "snippet": "usleep(10000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test8.c",
+   "line": 1345,
+   "column": 4,
+   "end_line": 1345,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test8.c",
+   "line": 1361,
+   "column": 4,
+   "end_line": 1361,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "test/test8.c",
+   "line": 1375,
+   "column": 4,
+   "end_line": 1375,
+   "snippet": "usleep(100000L);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [
+    "!(defined(_WIN32))"
+   ],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS503",
+   "severity": "error",
+   "path": "test/test9.c",
+   "line": 2012,
+   "column": 7,
+   "end_line": 2012,
+   "snippet": "char buf[5000000];",
+   "message": "Local array of 4.8 MiB on the stack; QNX 8.0 gives new threads a 256 KB stack by default, far less than Linux's usual 8 MB.",
+   "symbol": "4.8 MiB",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Move the buffer to the heap, or size the stacks explicitly: qcc -N <size> sets the main thread's stack, pthread_attr_setstacksize() sets other threads'. A linker -Wl,-z,stack-size=... flag is the fallback for non-qcc builds.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS503",
+   "severity": "error",
+   "path": "test/test95.c",
+   "line": 2172,
+   "column": 7,
+   "end_line": 2172,
+   "snippet": "char buf[5000000];",
+   "message": "Local array of 4.8 MiB on the stack; QNX 8.0 gives new threads a 256 KB stack by default, far less than Linux's usual 8 MB.",
+   "symbol": "4.8 MiB",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Move the buffer to the heap, or size the stacks explicitly: qcc -N <size> sets the main thread's stack, pthread_attr_setstacksize() sets other threads'. A linker -Wl,-z,stack-size=... flag is the fallback for non-qcc builds.",
+   "status": "not checkable"
+  }
+ ]
+}

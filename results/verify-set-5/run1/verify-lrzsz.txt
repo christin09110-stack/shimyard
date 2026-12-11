@@ -1,0 +1,35 @@
+portscout verify: lrzsz-0.12.20   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 46 from each file on its own (autotools configure failed for QNX and the host); qcc compiled 14, host gcc 16
+configure: configure.in:0 can only configure for one host and one target at a time  [fails on the host too: not a QNX error]
+configure: the QNX autotools configure stopped at its first error; checks after it were never run; the host configure failed too, so units are guessed per file
+WARNING: host gcc compiled only 16 of 46 units (35%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 54  confirmed 5  not confirmed 47  not compiled 0  runtime (not checkable by compiling) 0  not checkable 2
+configured scan (qcc's own macros for 61 files): 66 -> 54 findings; not confirmed 58 -> 47
+  error: intl/bindtextdom.c:bcopy  (1 error)  [found by PS236]
+      intl/bindtextdom.c:37  implicit declaration of function 'bcopy' [-Werror=implicit-function-declaration]
+  error: intl/dcgettext.c:index  (1 error)  [MISSED]
+      intl/dcgettext.c:70  implicit declaration of function 'index' [-Werror=implicit-function-declaration]
+  error: intl/dcgettext.c:stpcpy  (1 error)  [MISSED]
+      intl/dcgettext.c:103  static declaration of 'stpcpy' follows non-static declaration
+  error: intl/finddomain.c:bcopy  (1 error)  [found by PS236]
+      intl/finddomain.c:43  implicit declaration of function 'bcopy' [-Werror=implicit-function-declaration]
+  error: intl/l10nflist.c:bcopy  (1 error)  [found by PS236]
+      intl/l10nflist.c:32  implicit declaration of function 'bcopy' [-Werror=implicit-function-declaration]
+  error: intl/l10nflist.c:index  (1 error)  [MISSED]
+      intl/l10nflist.c:37  implicit declaration of function 'index' [-Werror=implicit-function-declaration]
+  error: intl/l10nflist.c:stpcpy  (1 error)  [MISSED]
+      intl/l10nflist.c:71  static declaration of 'stpcpy' follows non-static declaration
+  error: intl/localealias.c:bcopy  (1 error)  [found by PS236]
+      intl/localealias.c:63  implicit declaration of function 'bcopy' [-Werror=implicit-function-declaration]
+  error: intl/localealias.c:index  (1 error)  [MISSED]
+      intl/localealias.c:68  implicit declaration of function 'index' [-Werror=implicit-function-declaration]
+  error: intl/textdomain.c:bcopy  (1 error)  [found by PS236]
+      intl/textdomain.c:32  implicit declaration of function 'bcopy' [-Werror=implicit-function-declaration]
+  error: lib/getopt.c:strcmp  (1 error)  [MISSED]
+      lib/getopt.c:422  implicit declaration of function 'strcmp' [-Werror=implicit-function-declaration]
+  error: lib/getopt.c:strlen  (1 error)  [MISSED]
+      lib/getopt.c:505  implicit declaration of function 'strlen' [-Werror=implicit-function-declaration]
+  error: lib/getopt.c:strncmp  (1 error)  [MISSED]
+      lib/getopt.c:503  implicit declaration of function 'strncmp' [-Werror=implicit-function-declaration]
+  error: lib/xstrtol.c:index  (1 error)  [MISSED]
+      lib/xstrtol.c:33  implicit declaration of function 'index' [-Werror=implicit-function-declaration]

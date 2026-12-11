@@ -1,0 +1,93 @@
+# 2026-12-10T08:48:17Z qcc -Vgcc_ntox86_64 (gcc 12.2.0) -O2 -Wall -Wextra -Werror, ssh port 2265
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== epoll_test
+PASS pipes
+PASS epoll_create1
+PASS ctl add a
+PASS add twice -> EEXIST
+PASS EPOLLET -> EINVAL
+PASS ctl add b oneshot
+PASS nothing ready -> 0
+PASS a readable, data.u64 kept
+PASS level-triggered: still readable
+PASS b readable
+PASS oneshot: disarmed after one report
+PASS MOD re-arms
+PASS DEL removes
+PASS DEL again -> ENOENT
+PASS pwait: SIGUSR1 blocked and pending before the wait
+     pwait: n=-1 errno=4 handler=1 0.000 s
+PASS pwait: mask applied, pending signal interrupts the wait
+PASS pwait: caller's mask restored after the wait
+PASS pwait: second pending signal also delivered
+PASS pwait NULL mask: plain timeout
+PASS blocks until another thread writes
+PASS EPOLLOUT on pipe write end
+     after close: n=1 events=0x1
+PASS writer closed -> read end reported (HUP or EOF), closed write end dropped from the set
+PASS DEL of a closed fd -> -1 (EBADF)
+PASS second set independent
+PASS reused epfd number starts empty
+PASS reused number: new pipe got fd 8 (old 8)
+PASS reused number: stale entry not reported for the new file (n=0)
+PASS reused number: ADD of the new file succeeds
+PASS reused number: new entry reported with its own data
+PASS socketpair
+PASS rdhup: nothing before the shutdown
+PASS rdhup: data alone is EPOLLIN only (0x1)
+PASS rdhup: peer SHUT_WR -> EPOLLIN|EPOLLRDHUP (0x2001)
+ALL PASS: 0 failed
+== timerfd_wrap
+PASS 105 ms of a 10 ms periodic timer: readable
+PASS first read returns the summed count: r=8 value=10 (Linux: 10)
+PASS second read at once: EAGAIN (r=-1, Resource temporarily unavailable)
+PASS no spurious readiness after the read
+PASS 4-byte read: EINVAL (r=-1)
+PASS re-arm drops unread expiries (r=-1)
+PASS blocking read of a 20 ms one-shot: value=1 after 20.9 ms
+PASS 10 ms timer, reader every 35 ms: 201 expiries in 56 reads over 2016 ms (expected 202)
+PASS plain pipe read through the same call: 3 bytes
+ALL PASS: 0 failed
+== timerfd_api
+PASS 105 ms of a 10 ms periodic timer: readable
+PASS first read returns the summed count: r=8 value=10 (Linux: 10)
+PASS second read at once: EAGAIN (r=-1, Resource temporarily unavailable)
+PASS no spurious readiness after the read
+PASS 4-byte read: EINVAL (r=-1)
+PASS re-arm drops unread expiries (r=-1)
+PASS blocking read of a 20 ms one-shot: value=1 after 20.9 ms
+PASS 10 ms timer, reader every 35 ms: 201 expiries in 56 reads over 2016 ms (expected 202)
+PASS plain pipe read through the same call: 3 bytes
+ALL PASS: 0 failed
+== timerfd_cxx
+PASS 105 ms of a 10 ms periodic timer: readable
+PASS first read returns the summed count: r=8 value=10 (Linux: 10)
+PASS second read at once: EAGAIN (r=-1, Resource temporarily unavailable)
+PASS no spurious readiness after the read
+PASS 4-byte read: EINVAL (r=-1)
+PASS re-arm drops unread expiries (r=-1)
+PASS blocking read of a 20 ms one-shot: value=1 after 20.9 ms
+PASS 10 ms timer, reader every 35 ms: 201 expiries in 56 reads over 2015 ms (expected 202)
+PASS plain pipe read through the same call: 3 bytes
+ALL PASS: 0 failed
+== multi_wrap
+PASS  create in main.c, arm in arm.c
+PASS  one-shot 20 ms fires, read from arm.c
+PASS  gettime after the one-shot: disarmed
+PASS  two threads x 40 creates: all ok=1, fds distinct=1, 80/80 fired
+PASS  300 create/arm/close() cycles: 300 done (errno -)
+PASS  a timer still works after them
+PASS  reused fd 3 (was 3): settime fails with EBADF/EINVAL (rc -1, Bad file descriptor)
+PASS  400 timers at once: 400 created, 400 fired
+ALL PASS
+== multi_nowrap
+PASS  create in main.c, arm in arm.c
+PASS  one-shot 20 ms fires, read from arm.c
+PASS  gettime after the one-shot: disarmed
+PASS  two threads x 40 creates: all ok=1, fds distinct=1, 80/80 fired
+PASS  300 create/arm/close() cycles: 300 done (errno -)
+PASS  a timer still works after them
+PASS  reused fd 3 (was 3): settime fails with EBADF/EINVAL (rc -1, Bad file descriptor)
+PASS  400 timers at once: 400 created, 400 fired
+ALL PASS
+== target exit 0

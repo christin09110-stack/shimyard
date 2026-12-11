@@ -1,0 +1,12 @@
+portscout verify: iperf-3.17.1   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 26 from autotools configured for QNX 8.0 (x86_64); qcc compiled 11, host gcc 26
+recall per root cause 100.0% (1 of 1 causes)  <- headline: project-wide causes counted once
+  per error 100.0% (1 of 1); line level only 100.0% (1 of 1: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 15 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 25.0% per rule+file (1 of 4 groups, strict matching, likely-optional findings excluded)
+  per finding 20.0% (1 of 5); likely-optional bucket: 0 of 0 confirmed
+  the old +-2 line matching would give recall 100.0% and 1 confirmed findings (strict: 1)
+findings: 22  confirmed 1  not confirmed 4  not compiled 3  runtime (not checkable by compiling) 0  not checkable 14
+configured scan (qcc's own macros for 42 files): 40 -> 22 findings; not confirmed 10 -> 4
+  header: endian.h  (1 error)  [found by PS205]
+      src/portable_endian.h:137  endian.h: No such file or directory

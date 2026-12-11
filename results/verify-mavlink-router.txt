@@ -1,0 +1,50 @@
+portscout verify: mavlink-router 5e38c7a  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 21 from Meson configured for the host (the QNX configure failed); qcc compiled 5, host gcc 18
+configure: the QNX Meson configure stopped at its first error; checks after it were never run
+precision 100.0% per rule+file (15 of 15 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 95.0% (38 of 40); likely-optional bucket: 0 of 0 confirmed
+recall 32.2% (37 of 115 QNX-only errors); root causes 19/57 = 33.3% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 37.4% and 38 confirmed findings (strict: 38)
+findings: 42  confirmed 38  not confirmed 2  not compiled 0  runtime (not checkable by compiling) 0  not checkable 2
+configured scan (qcc's own macros for 360 files): 43 -> 42 findings; not confirmed 2 -> 2
+  examples/arm-authorizer.cpp:84  undefined reference to 'sendto': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  examples/arm-authorizer.cpp:287  undefined reference to 'recvfrom': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  examples/arm-authorizer.cpp:294  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  examples/arm-authorizer.cpp:364  undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  examples/heartbeat-print.cpp:82  'strchrnul' was not declared in this scope; did you mean 'strchr'?  [found by PS202]
+  examples/heartbeat-print.cpp:89  'bzero' was not declared in this scope  [MISSED]
+  examples/px4-offboard-mode.cpp:47  sys/timerfd.h: No such file or directory  [found by PS104]
+      examples/px4-offboard-mode.cpp:630  'timerfd_create' was not declared in this scope; did you mean 'timer_create'?  [found by PS104]
+      examples/px4-offboard-mode.cpp:641  'timerfd_settime' was not declared in this scope; did you mean 'timer_settime'?  [found by PS104]
+  examples/px4-offboard-mode.cpp:654  'strchrnul' was not declared in this scope; did you mean 'strchr'?  [found by PS202]
+  meson.build:27  C++ shared or static library 'rt' not found  [found by PS613]
+  src/comm.h:21  asm/termbits.h: No such file or directory  [found by PS111]
+      src/endpoint.h:310  'speed_t' has not been declared  [MISSED]
+  src/common/util.h:69  asm/ioctls.h: No such file or directory  [found by PS111]
+  src/common/xtermios.cpp:32  static assertion failed: Unknown termios struct with different size  [MISSED]
+  src/common/xtermios.cpp:49  'ECHOPRT' was not declared in this scope  [MISSED]
+  src/endpoint.cpp:30  linux/serial.h: No such file or directory  [found by PS111]
+      src/endpoint.cpp:928  'ASYNC_LOW_LATENCY' was not declared in this scope  [found by PS124]
+  src/endpoint.cpp:37  sys/epoll.h: No such file or directory  [found by PS101]
+      src/endpoint.cpp:843  'TCGETS2' was not declared in this scope; did you mean 'TCGETS'?  [found by PS124]
+      src/endpoint.cpp:854  'TCSETS2' was not declared in this scope; did you mean 'TCSETS'?  [found by PS124]
+      src/endpoint.cpp:922  'TIOCGSERIAL' was not declared in this scope; did you mean 'TIOCSETA'?  [found by PS124]
+      src/endpoint.cpp:930  'TIOCSSERIAL' was not declared in this scope; did you mean 'TIOCSETA'?  [found by PS124]
+      src/endpoint.cpp:1513  'EPOLLIN' was not declared in this scope  [MISSED]
+  src/endpoint.cpp:745  cannot convert 'std::__2::vector<unsigned int>' to 'const int&'  [MISSED]
+  src/endpoint.cpp:799  'int UartEndpoint::set_speed' is not a static data member of 'class UartEndpoint'  [MISSED]
+  src/endpoint.cpp:836  aggregate 'UartEndpoint::set_flow_control(bool)::termios2 tc' has incomplete type and cannot be defi  [found by PS124]
+  src/endpoint.cpp:842  'bzero' was not declared in this scope  [MISSED]
+  src/endpoint.cpp:866  aggregate 'UartEndpoint::open(const char*)::termios2 tc' has incomplete type and cannot be defined  [found by PS124]
+  src/endpoint.cpp:920  aggregate 'UartEndpoint::open(const char*)::serial_struct serial_ctl' has incomplete type and cannot  [found by PS124]
+  src/endpoint.cpp:1032  template argument 1 is invalid  [MISSED]
+  src/endpoint.cpp:1034  request for member 'empty' in 'bauds', which is of non-class type 'const int'  [MISSED]
+  src/endpoint.cpp:1038  no match for 'operator=' in '((UartEndpoint*)this)->UartEndpoint::_baudrates = bauds' (operand types  [MISSED]
+  src/endpoint.cpp:1159  'IPV6_ADD_MEMBERSHIP' was not declared in this scope; did you mean 'IP_ADD_MEMBERSHIP'?  [MISSED]
+  src/endpoint.cpp:1255  'FASYNC' was not declared in this scope; did you mean 'O_ASYNC'?  [MISSED]
+  src/endpoint.h:312  template argument 1 is invalid  [MISSED]
+  src/endpoints_test.cpp:55  expected constructor, destructor, or type conversion before '(' token  [MISSED]
+  src/endpoints_test.cpp:598  '::testing' has not been declared  [MISSED]
+  src/endpoints_test.cpp:598  expected '{' before 'TestWithParam'  [MISSED]
+  src/endpoints_test.cpp:598  expected initializer before '<' token  [MISSED]
+  ... 75 more in the JSON/HTML report

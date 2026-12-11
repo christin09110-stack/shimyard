@@ -1,0 +1,2 @@
+77 compile units (each file on its own (autotools configure failed for QNX and the host))
+qcc compiled 2/77; host gcc 0/77

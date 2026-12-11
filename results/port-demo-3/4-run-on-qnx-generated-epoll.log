@@ -1,0 +1,471 @@
+== target: QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== ldd mavlink-routerd
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x19ca5e9000)
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x19ca607000)
+	libc++.so.2 => /system/lib/libc++.so.2 (0x19ca656000)
+	libm.so.3 => /proc/boot/libm.so.3 (0x19ca797000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x19ca7d0000)
+
+== 1. UDP -> UDP: 500 HEARTBEATs (sysid 42) into 127.0.0.1:14550, receiver on 14560
+udp-send: 500 HEARTBEAT frames (sysid 42) to 127.0.0.1:14550
+udp-recv: 500 MAVLink frames parsed with good CRC, 0 dropped/bad; sysid 42: 500 HEARTBEAT
+-- router log (stats come from the -r report timer, a timerfd on QNX):
+mavlink-router version 5e38c7a
+Could not open conf file '/etc/mavlink-router/main.conf' (No such file or directory)
+Opened UDP Client [4]CLI: 127.0.0.1:14560
+Opened UDP Server [7]CLI: 127.0.0.1:14550
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 91 1KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 91 1KB
+		Total: 91
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 181 3KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 181 3KB
+		Total: 181
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 272 5KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 272 5KB
+		Total: 272
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 363 7KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 363 7KB
+		Total: 363
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 454 9KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 454 9KB
+		Total: 454
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 500 10KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 500 10KB
+		Total: 500
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 500 10KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 500 10KB
+		Total: 500
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 500 10KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 500 10KB
+		Total: 500
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 500 10KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 500 10KB
+		Total: 500
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+-- pulse-thread check while running: pidin threads of mavlink-routerd
+     pid tid name               prio STATE         
+ 1052694   1 mavlink-routerd     10r SIGWAITINFO   
+ 1052694   2 mavlink-routerd     10r RECEIVE       
+
+== 2. UART (pty /dev/ttyp0 at 921600) -> UDP: 300 HEARTBEATs (sysid 7) written to /dev/ptyp0
+dev-info /dev/ttyp0: ispeed 921600 ospeed 921600, hardware flow control off
+dev-send: 300 HEARTBEAT frames (sysid 7) into /dev/ptyp0
+udp-recv: 300 MAVLink frames parsed with good CRC, 0 dropped/bad; sysid 7: 300 HEARTBEAT
+-- router log:
+mavlink-router version 5e38c7a
+Could not open conf file '/etc/mavlink-router/main.conf' (No such file or directory)
+Opened UART [4]CLI: /dev/ttyp0
+UART [4]CLI: speed = 921600
+Opened UDP Client [5]CLI: 127.0.0.1:14561
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 47 0KB
+		Total: 47
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 47 0KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 138 2KB
+		Total: 138
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 138 2KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 228 4KB
+		Total: 228
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 228 4KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 300 6KB
+		Total: 300
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 300 6KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 300 6KB
+		Total: 300
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 300 6KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 300 6KB
+		Total: 300
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 300 6KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 300 6KB
+		Total: 300
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 300 6KB
+	}
+}

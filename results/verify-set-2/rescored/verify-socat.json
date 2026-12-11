@@ -1,0 +1,1340 @@
+{
+ "tool": "portscout verify",
+ "project": "socat-1.8.0.3",
+ "root": "~/src/qnx/_clones/verify-set-2/socat-1.8.0.3",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "checking for _res.nsaddr_list... yes",
+  "checking whether to include libwrap support... yes",
+  "checking for components of libwrap... configure: checked for tcpd.h... no",
+  "checking for hosts_allow_table... no",
+  "checking for declaration of environ... yes",
+  "checking for var environ... yes",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating config.h",
+  "configure: WARNING: include file linux/vm_sockets.h not found, disabling vsock",
+  "configure: WARNING: no suitable version of readline found; perhaps you need to install a newer version",
+  "configure: WARNING: not all components of OpenSSL found, disabling it",
+  "configure: WARNING: include file linux/if_tun.h not found",
+  "configure: WARNING: include file linux/if_packet.h not found, disabling interface",
+  "configure: WARNING: not all components of tcp wrappers found, disabling it",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "checking for /proc/*/path... no",
+  "checking for d_type in struct dirent... yes",
+  "checking for _res.retrans... yes",
+  "checking for _res.retry... yes",
+  "checking for _res.nsaddr_list... yes",
+  "checking whether to include libwrap support... yes",
+  "checking for components of libwrap... configure: checked for tcpd.h... no",
+  "checking for hosts_allow_table... no",
+  "checking for declaration of environ... yes",
+  "checking for var environ... yes",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating config.h",
+  "configure: WARNING: no suitable version of readline found; perhaps you need to install a newer version",
+  "configure: WARNING: not all components of tcp wrappers found, disabling it",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k",
+  "$ make -k -j4"
+ ],
+ "build_links": [
+  "rt",
+  "socket"
+ ],
+ "units": [
+  {
+   "source": "socat.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "xioinitialize.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xiohelp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xioparam.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xiodiag.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xioopen.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xioopts.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "xiosignal.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xiosigchld.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xioread.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xiowrite.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xiolayer.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xioshutdown.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xioclose.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xioexit.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-process.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-fd.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-fdnum.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-stdio.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-pipe.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-socketpair.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-gopen.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-creat.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-file.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-named.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-socket.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-interface.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-listen.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-unix.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-vsock.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-ip.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-ip4.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-ip6.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-ipapp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-tcp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-sctp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-dccp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-rawip.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-posixmq.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-socks.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-socks5.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-proxy.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-udp.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-udplite.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-progcall.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-exec.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-system.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-shell.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-termios.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "xio-readline.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-pty.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-openssl.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-streams.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-namespaces.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-ascii.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xiolockfile.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-tcpwrap.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-fs.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "xio-tun.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "error.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "dalan.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "procan.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "procan-cdefs.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "hostan.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "fdname.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "sysutils.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "utils.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "nestlex.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "vsnprintf_r.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "snprinterr.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "filan.c",
+   "qcc_ok": true,
+   "host_ok": false,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "sycls.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  },
+  {
+   "source": "sslcls.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "procan_main.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "filan_main.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 0
+  }
+ ],
+ "missing_dependencies": [],
+ "rescored": "revised scorer on the frozen findings and errors; scan not re-run",
+ "frozen_summary": {
+  "units": 75,
+  "qcc_ok": 72,
+  "host_ok": 74,
+  "findings": 31,
+  "confirmed": 1,
+  "not confirmed": 22,
+  "not compiled": 0,
+  "not checkable": 8,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.143,
+  "groups_confirmed": 1,
+  "groups_judged": 7,
+  "precision": 0.143,
+  "judged": 7,
+  "confirmed_main": 1,
+  "optional": {
+   "judged": 16,
+   "confirmed": 0,
+   "precision": 0.0,
+   "groups": 4,
+   "groups_confirmed": 0,
+   "group_precision": 0.0
+  },
+  "qnx_only_errors": 5,
+  "found": 2,
+  "missed": 3,
+  "recall": 0.4,
+  "root_errors": 5,
+  "root_found": 2,
+  "root_recall": 0.4,
+  "host_baseline": 0.987,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.4,
+   "confirmed": 1
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 144,
+   "findings_unconfigured": 54,
+   "findings_configured": 31,
+   "unconfigured_not_confirmed": 48,
+   "configured_not_confirmed": 22
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "summary": {
+  "units": 75,
+  "qcc_ok": 72,
+  "host_ok": 74,
+  "findings": 31,
+  "confirmed": 1,
+  "not confirmed": 22,
+  "not compiled": 0,
+  "not checkable": 8,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 0.143,
+  "groups_confirmed": 1,
+  "groups_judged": 7,
+  "precision": 0.143,
+  "judged": 7,
+  "confirmed_main": 1,
+  "optional": {
+   "judged": 16,
+   "confirmed": 0,
+   "precision": 0.0,
+   "groups": 4,
+   "groups_confirmed": 0,
+   "group_precision": 0.0
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 4,
+  "causes_found": 1,
+  "cause_recall": 0.25,
+  "qnx_only_errors": 5,
+  "found": 2,
+  "missed": 3,
+  "recall": 0.4,
+  "line_found": 1,
+  "line_recall": 0.2,
+  "root_errors": 5,
+  "root_found": 2,
+  "root_recall": 0.4,
+  "host_baseline": 0.987,
+  "scored": true,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 3,
+   "errors_cleared": 0,
+   "frozen_errors_reproduced": [
+    3,
+    3
+   ]
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "socat.c",
+   "line": 396,
+   "kind": "compile",
+   "symbol": "act",
+   "message": "'act' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "socat.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [],
+   "credit": {},
+   "cleared_by_qnx_source": false,
+   "cause": "error: socat.c:act"
+  },
+  {
+   "path": "xioopts.c",
+   "line": 2313,
+   "kind": "compile",
+   "symbol": "Strtol",
+   "message": "implicit declaration of function 'Strtol'; did you mean 'strtol'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "xioopts.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [],
+   "credit": {},
+   "cleared_by_qnx_source": false,
+   "cause": "error: xioopts.c:Strtol"
+  },
+  {
+   "path": "xio-termios.c",
+   "line": 233,
+   "kind": "compile",
+   "symbol": "FLUSHO",
+   "message": "'FLUSHO' undeclared here (not in a function); did you mean 'OPT_FLUSHO'?",
+   "libs": [],
+   "unit": "xio-termios.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [],
+   "credit": {},
+   "cleared_by_qnx_source": false,
+   "cause": "error: xio-termios.c:FLUSHO"
+  },
+  {
+   "path": "sysutils.c",
+   "line": 513,
+   "kind": "link-needs-lib",
+   "symbol": "regcomp",
+   "message": "undefined reference to 'regcomp': on QNX 8.0 it is in libregex.so, not libc",
+   "libs": [
+    "libregex.so"
+   ],
+   "unit": "sysutils.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS605"
+   ],
+   "credit": {
+    "PS605": "library"
+   },
+   "cleared_by_qnx_source": false,
+   "cause": "library: libregex"
+  },
+  {
+   "path": "sysutils.c",
+   "line": 517,
+   "kind": "link-needs-lib",
+   "symbol": "regexec",
+   "message": "undefined reference to 'regexec': on QNX 8.0 it is in libregex.so, not libc",
+   "libs": [
+    "libregex.so"
+   ],
+   "unit": "sysutils.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS605"
+   ],
+   "credit": {
+    "PS605": "line"
+   },
+   "cleared_by_qnx_source": false,
+   "cause": "library: libregex"
+  }
+ ],
+ "findings": [
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "compat.h",
+   "line": 21,
+   "column": 1,
+   "end_line": 25,
+   "snippet": "#if __FreeBSD__ || __APPLE__ || _AIX || __hpux__ || __osf__",
+   "message": "This #if enables code for _AIX || __APPLE__ || __FreeBSD__ || __osf__ but not QNX; QNX takes the other branch.",
+   "symbol": "_AIX || __APPLE__ || __FreeBSD__ || __osf__",
+   "guard": [
+    "!defined(__compat_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "compat.h",
+   "line": 34,
+   "column": 1,
+   "end_line": 36,
+   "snippet": "#if defined(__sun) || defined(__sun__) || defined(__SunOS)",
+   "message": "This #if enables code for __sun || __sun__ but not QNX; QNX takes the other branch.",
+   "symbol": "__sun || __sun__",
+   "guard": [
+    "!defined(__compat_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "compat.h",
+   "line": 839,
+   "column": 1,
+   "end_line": 843,
+   "snippet": "#if __FreeBSD__ || __OpenBSD__",
+   "message": "This #if enables code for __FreeBSD__ || __OpenBSD__ but not QNX; QNX takes the other branch.",
+   "symbol": "__FreeBSD__ || __OpenBSD__",
+   "guard": [
+    "!defined(__compat_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS210",
+   "severity": "warning",
+   "path": "error.h",
+   "line": 247,
+   "column": 10,
+   "end_line": 247,
+   "snippet": "fd_set *exceptfds, struct timeval *timeout);",
+   "message": "`fd_set` is used but this file never includes <sys/select.h>; glibc pulls it in indirectly, QNX does not. (and 2 more uses in this file)",
+   "symbol": "fd_set",
+   "guard": [
+    "!defined(__error_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/select.h> (fakeroot and p11-kit ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "error.h",
+   "line": 247,
+   "column": 36,
+   "end_line": 247,
+   "snippet": "fd_set *exceptfds, struct timeval *timeout);",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 3 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!defined(__error_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "filan.c",
+   "line": 928,
+   "column": 30,
+   "end_line": 928,
+   "snippet": "sockoptan(fd, optname, SOL_TCP, outfile);",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "filan.c",
+   "line": 946,
+   "column": 28,
+   "end_line": 946,
+   "snippet": "result = Getsockopt(fd, SOL_TCP, TCP_INFO, &tcpinfo, &tcpinfolen);",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP && defined(TCP_INFO)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS401",
+   "severity": "warning",
+   "path": "procan.c",
+   "line": 134,
+   "column": 31,
+   "end_line": 134,
+   "snippet": "const char procpath[] = \"/proc/self/stat\";",
+   "message": "`/proc/self/stat` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/<pid>/as) and different files.",
+   "symbol": "/proc/self/stat",
+   "guard": [
+    "HAVE_PROC_DIR"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "sycls.h",
+   "line": 88,
+   "column": 12,
+   "end_line": 88,
+   "snippet": "struct timeval *timeout);",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 3 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!defined(__sycls_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS210",
+   "severity": "warning",
+   "path": "sycls.h",
+   "line": 89,
+   "column": 55,
+   "end_line": 89,
+   "snippet": "int Pselect(int n, fd_set *readfds, fd_set *writefds, fd_set *exceptfds,",
+   "message": "`fd_set` is used but this file never includes <sys/select.h>; glibc pulls it in indirectly, QNX does not. (and 5 more uses in this file)",
+   "symbol": "fd_set",
+   "guard": [
+    "!defined(__sycls_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/select.h> (fakeroot and p11-kit ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS301",
+   "severity": "warning",
+   "path": "sysincludes.h",
+   "line": 9,
+   "column": 1,
+   "end_line": 11,
+   "snippet": "#if defined(__sun) || defined(__sun__) || defined(__SunOS)",
+   "message": "This #if enables code for __sun || __sun__ but not QNX; QNX takes the other branch.",
+   "symbol": "__sun || __sun__",
+   "guard": [
+    "!defined(__sysincludes_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS605",
+   "severity": "warning",
+   "path": "sysutils.c",
+   "line": 541,
+   "column": 1,
+   "end_line": 541,
+   "snippet": "if (regexec(&preg, address, 0, NULL, 0) == 0) {",
+   "message": "Sources call `regexec`, but no build file links libregex; on QNX regex is a separate library.",
+   "symbol": "regexec",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add -lregex on QNX (bash port).",
+   "status": "confirmed",
+   "compiler": "undefined reference to 'regcomp': on QNX 8.0 it is in libregex.so, not libc"
+  },
+  {
+   "rule": "PS112",
+   "severity": "warning",
+   "path": "sysutils.h",
+   "line": 34,
+   "column": 11,
+   "end_line": 34,
+   "snippet": "struct sockaddr_ll ll;",
+   "message": "`sockaddr_ll` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "sockaddr_ll",
+   "guard": [
+    "!defined(__sysutils_h_included)",
+    "_WITH_SOCKET",
+    "_WITH_INTERFACE"
+   ],
+   "feature_guarded": true,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "sysutils.h",
+   "line": 120,
+   "column": 52,
+   "end_line": 120,
+   "snippet": "extern int xio_opensnifffile(const char *a, struct timeval *tv);",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 5 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!defined(__sysutils_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS506",
+   "severity": "note",
+   "path": "vsnprintf_r.c",
+   "line": 387,
+   "column": 8,
+   "end_line": 387,
+   "snippet": "char field[num_buff_len];\t/* result of number conversion */",
+   "message": "`field[num_buff_len]` is sized at run time on the stack; a large size overruns a QNX thread's fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.",
+   "symbol": "field[num_buff_len]",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS112",
+   "severity": "warning",
+   "path": "xio-interface.c",
+   "line": 69,
+   "column": 11,
+   "end_line": 69,
+   "snippet": "struct sockaddr_ll sall = { 0 };",
+   "message": "`sockaddr_ll` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "sockaddr_ll",
+   "guard": [
+    "_WITH_INTERFACE"
+   ],
+   "feature_guarded": true,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS112",
+   "severity": "warning",
+   "path": "xio-interface.c",
+   "line": 99,
+   "column": 31,
+   "end_line": 99,
+   "snippet": "us.ll.sll_protocol = htons(ETH_P_ALL);",
+   "message": "`ETH_P_ALL` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "ETH_P_ALL",
+   "guard": [
+    "_WITH_INTERFACE"
+   ],
+   "feature_guarded": true,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS401",
+   "severity": "warning",
+   "path": "xio-posixmq.c",
+   "line": 126,
+   "column": 37,
+   "end_line": 126,
+   "snippet": "const static char *PROC_MAXMSG  = \"/proc/sys/fs/mqueue/msg_default\";",
+   "message": "`/proc/sys/fs/mqueue/msg_default` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/<pid>/as) and different files.",
+   "symbol": "/proc/sys/fs/mqueue/msg_default",
+   "guard": [
+    "WITH_POSIXMQ"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS401",
+   "severity": "warning",
+   "path": "xio-posixmq.c",
+   "line": 127,
+   "column": 37,
+   "end_line": 127,
+   "snippet": "const static char *PROC_MSGSIZE = \"/proc/sys/fs/mqueue/msgsize_default\";",
+   "message": "`/proc/sys/fs/mqueue/msgsize_default` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/<pid>/as) and different files.",
+   "symbol": "/proc/sys/fs/mqueue/msgsize_default",
+   "guard": [
+    "WITH_POSIXMQ"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 43,
+   "column": 141,
+   "end_line": 43,
+   "snippet": "const struct optdesc opt_tcp_nodelay = { \"tcp-nodelay\",   \"nodelay\", OPT_TCP_NODELAY, GROUP_IP_TCP, PH_PASTSOCKET, TYPE_INT,\tOFUNC_SOCKOPT, SOL_TCP, TCP_NODELAY };",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_NODELAY)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 46,
+   "column": 137,
+   "end_line": 46,
+   "snippet": "const struct optdesc opt_tcp_maxseg  = { \"tcp-maxseg\",    \"mss\",  OPT_TCP_MAXSEG,  GROUP_IP_TCP, PH_PASTSOCKET,TYPE_INT, OFUNC_SOCKOPT, SOL_TCP, TCP_MAXSEG };",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_MAXSEG)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 47,
+   "column": 142,
+   "end_line": 47,
+   "snippet": "const struct optdesc opt_tcp_maxseg_late={\"tcp-maxseg-late\",\"mss-late\",OPT_TCP_MAXSEG_LATE,GROUP_IP_TCP,PH_CONNECTED,TYPE_INT,OFUNC_SOCKOPT, SOL_TCP, TCP_MAXSEG};",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_MAXSEG)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 59,
+   "column": 142,
+   "end_line": 59,
+   "snippet": "const struct optdesc opt_tcp_keepidle={ \"tcp-keepidle\", \"keepidle\",OPT_TCP_KEEPIDLE,GROUP_IP_TCP, PH_PASTSOCKET,    TYPE_INT, OFUNC_SOCKOPT, SOL_TCP,TCP_KEEPIDLE};",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_KEEPIDLE)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 62,
+   "column": 143,
+   "end_line": 62,
+   "snippet": "const struct optdesc opt_tcp_keepintvl={\"tcp-keepintvl\",\"keepintvl\",OPT_TCP_KEEPINTVL,GROUP_IP_TCP,PH_PASTSOCKET,    TYPE_INT, OFUNC_SOCKOPT, SOL_TCP,TCP_KEEPINTVL};",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_KEEPINTVL)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 65,
+   "column": 143,
+   "end_line": 65,
+   "snippet": "const struct optdesc opt_tcp_keepcnt= { \"tcp-keepcnt\",  \"keepcnt\",  OPT_TCP_KEEPCNT, GROUP_IP_TCP, PH_PASTSOCKET,    TYPE_INT, OFUNC_SOCKOPT, SOL_TCP, TCP_KEEPCNT };",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_KEEPCNT)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 80,
+   "column": 136,
+   "end_line": 80,
+   "snippet": "const struct optdesc opt_tcp_info   = { \"tcp-info\",     \"info\", OPT_TCP_INFO,    GROUP_IP_TCP, PH_PASTSOCKET, TYPE_INT, OFUNC_SOCKOPT, SOL_TCP, TCP_INFO };",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_INFO)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 86,
+   "column": 136,
+   "end_line": 86,
+   "snippet": "const struct optdesc opt_tcp_noopt  = { \"tcp-noopt\",   \"noopt\",  OPT_TCP_NOOPT,  GROUP_IP_TCP, PH_PASTSOCKET, TYPE_INT,\tOFUNC_SOCKOPT, SOL_TCP, TCP_NOOPT };",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_NOOPT)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 89,
+   "column": 136,
+   "end_line": 89,
+   "snippet": "const struct optdesc opt_tcp_nopush = { \"tcp-nopush\",  \"nopush\", OPT_TCP_NOPUSH, GROUP_IP_TCP, PH_PASTSOCKET, TYPE_INT,\tOFUNC_SOCKOPT, SOL_TCP, TCP_NOPUSH };",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_NOPUSH)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 92,
+   "column": 137,
+   "end_line": 92,
+   "snippet": "const struct optdesc opt_tcp_md5sig = { \"tcp-md5sig\",   \"md5sig\", OPT_TCP_MD5SIG, GROUP_IP_TCP, PH_PASTSOCKET, TYPE_INT, OFUNC_SOCKOPT, SOL_TCP, TCP_MD5SIG };",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_MD5SIG)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS115",
+   "severity": "warning",
+   "path": "xio-tcp.c",
+   "line": 107,
+   "column": 143,
+   "end_line": 107,
+   "snippet": "const struct optdesc opt_tcp_keepinit = { \"tcp-keepinit\", \"keepinit\", OPT_TCP_KEEPINIT, GROUP_IP_TCP, PH_PASTSOCKET, TYPE_INT, OFUNC_SOCKOPT, SOL_TCP, TCP_KEEPINIT };",
+   "message": "`SOL_TCP` is not defined on QNX 8.0.",
+   "symbol": "SOL_TCP",
+   "guard": [
+    "WITH_TCP",
+    "defined(TCP_KEEPINIT)"
+   ],
+   "feature_guarded": true,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS211",
+   "severity": "warning",
+   "path": "xio.h",
+   "line": 427,
+   "column": 11,
+   "end_line": 427,
+   "snippet": "struct timeval u_timeval;",
+   "message": "`timeval` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there. (and 13 more uses in this file)",
+   "symbol": "timeval",
+   "guard": [
+    "!defined(__xio_h_included)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Add #include <sys/time.h> (valkey, emacs, libssh2 ports).",
+   "status": "not confirmed"
+  }
+ ]
+}

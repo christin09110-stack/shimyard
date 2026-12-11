@@ -1,0 +1,17 @@
+portscout verify: libmpdclient-2.22   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 57 from Meson configured for QNX 8.0 (x86_64); qcc compiled 42, host gcc 57
+recall per root cause 100.0% (2 of 2 causes)  <- headline: project-wide causes counted once
+  per error 100.0% (18 of 18); line level only 0.0% (0 of 18: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 15 failing units recompiled, 15 errors cleared (only those count for PS227)
+precision 50.0% per rule+file (2 of 4 groups, strict matching, likely-optional findings excluded)
+  per finding 50.0% (2 of 4); likely-optional bucket: 0 of 0 confirmed
+findings: 5  confirmed 2  not confirmed 2  not compiled 0  runtime (not checkable by compiling) 0  not checkable 1
+  setting: strict ISO feature-test macros (-D_QNX_SOURCE clears these)  (15 errors)  [found by PS227]
+      src/directory.c:42  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara
+      src/fd_util.c:32  implicit declaration of function 'fcntl' [-Werror=implicit-function-declaration]
+      src/ierror.c:30  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara
+      ... 12 more of this cause
+  library: libsocket  (3 errors)  [found by PS604]
+      src/async.c:179  undefined reference to 'recv': on QNX 8.0 it is in libsocket.so, not libc
+      src/async.c:216  undefined reference to 'send': on QNX 8.0 it is in libsocket.so, not libc
+      src/resolver.c:109  undefined reference to 'gethostbyname': on QNX 8.0 it is in libsocket.so, not libc

@@ -1,0 +1,519 @@
+
+== 1. mavlink-router at 5e38c7a (with its mavlink C library submodule)
+5e38c7a Merge pull request #503 from Igor-Misic/ci-fix-cross-gtest
+
+== 2. portscout scan (summary)
+portscout 0.2.0: $SHIMYARD_VM/work/port1/mavlink-router
+516 files (512 C/C++, 4 build). 49 errors, 5 warnings, 0 notes, plus 1 likely optional (inside HAVE_/WITH_ tests or Linux backend files, listed last); 14 rules with work to do. Porting estimate: 37.2 points.
+Hint: this project chooses code with HAVE_/USE_ macros (or #error chains). For the branches a QNX build really compiles, run `portscout scan --qnx-macros --config-header <its config.h>` (or -D the macros), or `portscout verify`, which does it from the real build.
+
+== 3. portscout shims -> $SHIMYARD_VM/work/port1/gen
+wrote $SHIMYARD_VM/work/port1/gen/qnx_compat.h
+wrote $SHIMYARD_VM/work/port1/gen/qnx_include/sys/epoll.h  (add -I for its directory)
+wrote $SHIMYARD_VM/work/port1/gen/qnx_epoll.c  (compile once and link it)
+wrote $SHIMYARD_VM/work/port1/gen/qnx_timerfd.h
+wrote $SHIMYARD_VM/work/port1/gen/qnx_timerfd.c  (compile once and link it; -Wl,--wrap=close makes plain close() free timers)
+wrote $SHIMYARD_VM/work/port1/gen/qnx_serial.h
+# Libraries QNX keeps outside libc for the APIs this project uses: socket
+# (eventfd is a qnx-ports shim library, github.com/qnx-ports; socket, regex and fsnotify ship with QNX 8.0; epoll and timerfd come as generated sources instead)
+# CMake:
+if(QNX)
+  target_link_libraries(<target> PRIVATE socket)
+endif()
+# Meson:
+#   link_args : host_machine.system() == 'qnx' ? ['-lsocket'] : []
+# Make / autotools:
+#   LIBS += -lsocket
+
+
+== 4. the manual changes (results/port-demo-2/manual.patch, CHANGES.md lists all 18)
+ 8 files changed, 105 insertions(+), 4 deletions(-)
+
+== 5. compile the generated shims with qcc
+total 16
+-rw-rw-r-- 1 user user 6168 Dec 10 05:43 qnx_epoll.o
+-rw-rw-r-- 1 user user 7808 Dec 10 05:43 qnx_timerfd.o
+
+== 6. Meson cross build for x86_64 QNX 8.0
+Generating targets:   0%|          | 0/8 eta ?                                              Writing build.ninja:   0%|          | 0/81 eta ?                                                    systemdsystemunitdir: no
+
+Found ninja-1.13.2 at /usr/bin/ninja
+[18/19] Compiling C++ object src/mavlink-routerd.p/endpoint.cpp.o
+[19/19] Linking target src/mavlink-routerd
+$SHIMYARD_VM/work/port1/build/src/mavlink-routerd: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=61b4d92384bd6cdb213be69e49107e66, with debug_info, not stripped
+
+== 7. mavtest (real MAVLink v2 HEARTBEATs, packed with the project's own C library)
+$SHIMYARD_VM/work/port1/mavtest: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=526bb44f6cf3f3c4098fff1bc763848f, with debug_info, not stripped
+
+== 8. run on the QNX 8.0 target (ssh port 2245)
+== target: QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== ldd mavlink-routerd
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x2cc199a000)
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x2cc19b8000)
+	libc++.so.2 => /system/lib/libc++.so.2 (0x2cc1a07000)
+	libm.so.3 => /proc/boot/libm.so.3 (0x2cc1b48000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x2cc1b81000)
+
+== 1. UDP -> UDP: 500 HEARTBEATs (sysid 42) into 127.0.0.1:14550, receiver on 14560
+udp-send: 500 HEARTBEAT frames (sysid 42) to 127.0.0.1:14550
+udp-recv: 500 MAVLink frames parsed with good CRC, 0 dropped/bad; sysid 42: 500 HEARTBEAT
+-- router log (stats come from the -r report timer, a timerfd on QNX):
+mavlink-router version v4-19-g5e38c7a+
+Could not open conf file '/etc/mavlink-router/main.conf' (No such file or directory)
+Opened UDP Client [4]CLI: 127.0.0.1:14560
+Opened UDP Server [7]CLI: 127.0.0.1:14550
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 91 1KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 91 1KB
+		Total: 91
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 182 3KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 182 3KB
+		Total: 182
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 273 5KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 273 5KB
+		Total: 273
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 364 7KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 364 7KB
+		Total: 364
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 455 9KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 455 9KB
+		Total: 455
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 500 10KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 500 10KB
+		Total: 500
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 500 10KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 500 10KB
+		Total: 500
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 500 10KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 500 10KB
+		Total: 500
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 500 10KB
+	}
+}
+UDP Endpoint [7]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 500 10KB
+		Total: 500
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+-- pulse-thread check while running: pidin threads of mavlink-routerd
+     pid tid name               prio STATE         
+  843798   1 mavlink-routerd     10r SIGWAITINFO   
+  843798   2 mavlink-routerd     10r RECEIVE       
+
+== 2. UART (pty /dev/ttyp0 at 921600) -> UDP: 300 HEARTBEATs (sysid 7) written to /dev/ptyp0
+dev-info /dev/ttyp0: ispeed 921600 ospeed 921600, hardware flow control off
+dev-send: 300 HEARTBEAT frames (sysid 7) into /dev/ptyp0
+udp-recv: 300 MAVLink frames parsed with good CRC, 0 dropped/bad; sysid 7: 300 HEARTBEAT
+-- router log:
+mavlink-router version v4-19-g5e38c7a+
+Could not open conf file '/etc/mavlink-router/main.conf' (No such file or directory)
+Opened UART [4]CLI: /dev/ttyp0
+UART [4]CLI: speed = 921600
+Opened UDP Client [5]CLI: 127.0.0.1:14561
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 46 0KB
+		Total: 46
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 46 0KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 137 2KB
+		Total: 137
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 137 2KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 228 4KB
+		Total: 228
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 228 4KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 300 6KB
+		Total: 300
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 300 6KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 300 6KB
+		Total: 300
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 300 6KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 300 6KB
+		Total: 300
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 300 6KB
+	}
+}
+UART Endpoint [4]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 300 6KB
+		Total: 300
+	}
+	Transmitted messages {
+		Total: 0 0KB
+	}
+}
+UDP Endpoint [5]CLI {
+	Received messages {
+		CRC error: 0 0% 0KB
+		Sequence lost: 0 0%
+		Handled: 0 0KB
+		Total: 0
+	}
+	Transmitted messages {
+		Total: 300 6KB
+	}
+}

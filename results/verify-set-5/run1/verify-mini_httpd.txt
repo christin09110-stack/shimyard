@@ -1,0 +1,9 @@
+portscout verify: mini_httpd-1.30   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 4 from each file on its own (no usable build system; include paths guessed); qcc compiled 3, host gcc 3
+WARNING: host gcc compiled only 3 of 4 units (75%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 15  confirmed 0  not confirmed 3  not compiled 0  runtime (not checkable by compiling) 0  not checkable 12
+configured scan (qcc's own macros for 10 files): 14 -> 15 findings; not confirmed 3 -> 3
+  error: mini_httpd.c:int64_t  (1 error)  [MISSED]
+      mini_httpd.c:102  conflicting types for 'int64_t'; have 'long long int'
+  error: mini_httpd.c:my_sendfile  (1 error)  [MISSED]
+      mini_httpd.c:2812  implicit declaration of function 'my_sendfile'; did you mean 'sendfile'? [-Werror=implicit-function-

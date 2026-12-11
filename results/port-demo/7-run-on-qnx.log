@@ -1,0 +1,73 @@
+# microcom 2023.09.0, built for QNX 8.0 by 6-build-qnx.log, run on the SDP 8.0 QEMU target (x86_64, KVM), 2026-11-13
+# host side of part 2: tools-free python TCP server on 127.0.0.1:2337 (reached from the guest as 10.0.2.2)
+$ ldd /tmp/microcom
+	libedit.so.0 => /system/lib/libedit.so.0 (0x39ec622000)
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x39ec679000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x39ec6c8000)
+	libregex.so.1 => /proc/boot/libregex.so.1 (0x39ec77b000)
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x39ec78e000)
+$ cat pty2.sh
+#!/bin/sh
+cd /tmp
+echo "=== 1. serial path: microcom on /dev/ttyp0 at 230400 baud, the pty master plays the device"
+rm -f mc.log mc.out
+exec 3<>/dev/ptyp0
+/tmp/microcom -f -o -p /dev/ttyp0 -s 230400 -l /tmp/mc.log > /tmp/mc.out 2>&1 &
+MC=$!
+sleep 1
+echo "--- stty -a < /dev/ttyp0 while microcom holds it:"
+stty -a < /dev/ttyp0 2>&1 | head -6
+echo "device: hello from the other end of /dev/ptyp0" >&3
+echo "device: line two" >&3
+sleep 1
+kill $MC; sleep 1
+echo "--- what microcom printed:"; cat /tmp/mc.out
+echo "--- microcom -l logfile:"; cat /tmp/mc.log
+exec 3>&-
+echo
+echo "=== 2. telnet (RFC 2217) path over io-sock: microcom -t 10.0.2.2:2337 (the Linux host)"
+/tmp/microcom -o -t 10.0.2.2:2337 > /tmp/mt.out 2>&1 &
+MT=$!
+sleep 3
+kill $MT; sleep 1
+cat /tmp/mt.out
+$ sh pty2.sh
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+=== 1. serial path: microcom on /dev/ttyp0 at 230400 baud, the pty master plays the device
+--- stty -a < /dev/ttyp0 while microcom holds it:
+Name:  /dev/ttyp0
+Type:  pseudo
+Opens: 2
+-parenb -parodd -parstk -cstopb -inpck +hupcl +cread +clocal +isig -icanon
++iexten -echo +echoe -echok +echoke -echonl -echoctl -noflsh -flusho +ignbrk
++brkint -ignpar -parmrk -istrip -inlcr -igncr -icrnl +imaxbel +opost -onlcr
+--- what microcom printed:
+device: hello from the other end of /dev/ptyp0
+device: line two
+--- microcom -l logfile:
+device: hello from the other end of /dev/ptyp0
+device: line two
+
+=== 2. telnet (RFC 2217) path over io-sock: microcom -t 10.0.2.2:2337 (the Linux host)
+host: telnet-mode banner from the Linux host, via QEMU user networking
+host: second line
+--- host server:
+host server received from microcom: b'\xff\xfb,\xff\xfd\x00\xff\xfb\x00\xff\xfa,\x01\x00\x01\xc2\x00\xff\xf0\xff\xfa,\x05\x01\xff\xf0'
+# bytes ff fa 2c 01 00 01 c2 00 ff f0 = RFC 2217 SET-BAUDRATE 115200: microcom's telnet-mode serial control over io-sock
+
+=== 3. the baud rate and flow control microcom set, read back from the pty while it runs
+$ microcom -f -o -p /dev/ttyp1 -s 230400 & stty -a < /dev/ttyp1
+Name:  /dev/ttyp1
+Type:  pseudo
+Opens: 2
+-parenb -parodd -parstk -cstopb -inpck +hupcl +cread +clocal +isig -icanon
++iexten -echo +echoe -echok +echoke -echonl -echoctl -noflsh -flusho +ignbrk
++brkint -ignpar -parmrk -istrip -inlcr -igncr -icrnl +imaxbel +opost -onlcr
+-isflow -osflow -ihflow -ohflow
+ intr=^C  quit=^\ erase=^?  kill=^U   eof=^D   eol=^-  eol2=^- swtch=^- 
+start=^Q  stop=^S  susp=^Z dsusp=^- reprint=^- discard=^- werase=^- lnext=^V 
+  min=01  time=00   fwd=^- login=^-   pr1=^[   pr2=5B   pr3=^-   pr4=^- 
+  sf1=^-   sf2=^-   sf3=^-   sf4=^-  left=44 right=43    up=41  down=42 
+  ins=40   del=50   rub=^-   can=^-  home=48   end=59 
+par=none bits=8 stopb=1 baud=230400 rows=0,0
+# baud=230400 although QNX <termios.h> has no B230400 (qnx_compat.h: B230400 is 230400L); -ihflow -ohflow is microcom clearing CRTSCTS, which qnx_compat.h maps to IHFLOW|OHFLOW

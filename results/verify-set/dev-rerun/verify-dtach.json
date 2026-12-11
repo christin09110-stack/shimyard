@@ -1,0 +1,177 @@
+{
+ "tool": "portscout verify",
+ "project": "dtach-0.9",
+ "root": "~/src/qnx/_clones/verify-set/dtach-0.9",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "autotools configured for QNX 8.0 (x86_64)",
+ "configure": {},
+ "configure_log": [
+  "$ ~/src/qnx/_clones/verify-set/dtach-0.9/configure --host=x86_64-pc-nto-qnx8.0.0 CC=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc CXX=~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-g++ AR=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ar RANLIB=~/qnx800/host/linux/x86_64/usr/bin/ntox86_64-ranlib",
+  "checking return type of signal handlers... void",
+  "checking for atexit... yes",
+  "checking for dup2... yes",
+  "checking for memset... yes",
+  "checking for select... yes",
+  "checking for socket... yes",
+  "checking for strerror... yes",
+  "checking for openpty... yes",
+  "checking for forkpty... yes",
+  "checking for ptsname... yes",
+  "checking for grantpt... yes",
+  "checking for unlockpt... yes",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating config.h",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k",
+  "$ make -k -j4",
+  "$ ~/src/qnx/_clones/verify-set/dtach-0.9/configure CC=/usr/bin/gcc CXX=/usr/bin/g++",
+  "checking return type of signal handlers... void",
+  "checking for atexit... yes",
+  "checking for dup2... yes",
+  "checking for memset... yes",
+  "checking for select... yes",
+  "checking for socket... yes",
+  "checking for strerror... yes",
+  "checking for openpty... yes",
+  "checking for forkpty... yes",
+  "checking for ptsname... yes",
+  "checking for grantpt... yes",
+  "checking for unlockpt... yes",
+  "configure: creating ./config.status",
+  "config.status: creating Makefile",
+  "config.status: creating config.h",
+  "$ make -n -w -k all-am",
+  "$ make -n -w -k",
+  "$ make -k -j4"
+ ],
+ "build_links": [
+  "socket"
+ ],
+ "units": [
+  {
+   "source": "attach.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "master.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "host configure",
+   "qcc_errors": 1
+  },
+  {
+   "source": "main.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "summary": {
+  "units": 3,
+  "qcc_ok": 2,
+  "host_ok": 3,
+  "findings": 2,
+  "confirmed": 2,
+  "not confirmed": 0,
+  "not compiled": 0,
+  "not checkable": 0,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 1,
+  "groups_judged": 1,
+  "precision": 1.0,
+  "judged": 2,
+  "confirmed_main": 2,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "qnx_only_errors": 1,
+  "found": 1,
+  "missed": 0,
+  "recall": 1.0,
+  "root_errors": 1,
+  "root_found": 1,
+  "root_recall": 1.0,
+  "host_baseline": 1.0,
+  "scored": true,
+  "with_proximity": {
+   "recall": 1.0,
+   "confirmed": 2
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 4,
+   "findings_unconfigured": 3,
+   "findings_configured": 2,
+   "unconfigured_not_confirmed": 3,
+   "configured_not_confirmed": 0
+  },
+  "errors_in_skipped_files_dropped": 0
+ },
+ "compiler_errors": [
+  {
+   "path": "master.c",
+   "line": 118,
+   "kind": "compile",
+   "symbol": "forkpty",
+   "message": "implicit declaration of function 'forkpty'; did you mean 'fork'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "master.c",
+   "via": [],
+   "cascade_of": "",
+   "found_by": [
+    "PS212"
+   ]
+  }
+ ],
+ "missing_dependencies": [],
+ "findings": [
+  {
+   "rule": "PS212",
+   "severity": "error",
+   "path": "master.c",
+   "line": 118,
+   "column": 17,
+   "end_line": 118,
+   "snippet": "the_pty.pid = forkpty(&the_pty.fd, NULL, &the_pty.term, NULL);",
+   "message": "`forkpty` exists on QNX but is declared in <unix.h>, not <pty.h>/<util.h>.",
+   "symbol": "forkpty",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Under #ifdef __QNX__ include <unix.h> (openssh, neovim, tmux and dhcpcd ports).",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'forkpty'; did you mean 'fork'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS212",
+   "severity": "error",
+   "path": "master.c",
+   "line": 120,
+   "column": 17,
+   "end_line": 120,
+   "snippet": "the_pty.pid = forkpty(&the_pty.fd, NULL, NULL, NULL);",
+   "message": "`forkpty` exists on QNX but is declared in <unix.h>, not <pty.h>/<util.h>.",
+   "symbol": "forkpty",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Under #ifdef __QNX__ include <unix.h> (openssh, neovim, tmux and dhcpcd ports).",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'forkpty'; did you mean 'fork'? [-Werror=implicit-function-declaration]"
+  }
+ ]
+}

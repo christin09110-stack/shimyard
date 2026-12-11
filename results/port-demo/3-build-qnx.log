@@ -1,0 +1,134 @@
+$ ~/src/qnx/_clones/port-demo/microcom-2023.09.0/configure --host=x86_64-pc-nto-qnx8.0.0 CC=x86_64-pc-nto-qnx8.0.0-gcc --disable-can CFLAGS='-O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h' LIBS=-lsocket
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+$ make
+make  all-am
+make[1]: Entering directory '~/src/qnx/_clones/port-demo/build-qnx'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc -DHAVE_CONFIG_H -I. -I~/src/qnx/_clones/port-demo/microcom-2023.09.0     -O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h -MT commands.o -MD -MP -MF .deps/commands.Tpo -c -o commands.o ~/src/qnx/_clones/port-demo/microcom-2023.09.0/commands.c
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/commands.c:12:
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:104: warning: "min" redefined
+  104 | #define min(x, y) ({                            \
+      | 
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/commands.c:11:
+~/qnx800/target/qnx/usr/include/stdlib.h:248: note: this is the location of the previous definition
+  248 | #  define min(a,b) (((a) < (b)) ? (a) : (b))
+      | 
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:110: warning: "max" redefined
+  110 | #define max(x, y) ({                            \
+      | 
+~/qnx800/target/qnx/usr/include/stdlib.h:242: note: this is the location of the previous definition
+  242 | #  define max(a,b) (((a) > (b)) ? (a) : (b))
+      | 
+mv -f .deps/commands.Tpo .deps/commands.Po
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc -DHAVE_CONFIG_H -I. -I~/src/qnx/_clones/port-demo/microcom-2023.09.0     -O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h -MT commands_fsl_imx.o -MD -MP -MF .deps/commands_fsl_imx.Tpo -c -o commands_fsl_imx.o ~/src/qnx/_clones/port-demo/microcom-2023.09.0/commands_fsl_imx.c
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/commands_fsl_imx.c:15:
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:104: warning: "min" redefined
+  104 | #define min(x, y) ({                            \
+      | 
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:28:
+~/qnx800/target/qnx/usr/include/stdlib.h:248: note: this is the location of the previous definition
+  248 | #  define min(a,b) (((a) < (b)) ? (a) : (b))
+      | 
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:110: warning: "max" redefined
+  110 | #define max(x, y) ({                            \
+      | 
+~/qnx800/target/qnx/usr/include/stdlib.h:242: note: this is the location of the previous definition
+  242 | #  define max(a,b) (((a) > (b)) ? (a) : (b))
+      | 
+mv -f .deps/commands_fsl_imx.Tpo .deps/commands_fsl_imx.Po
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc -DHAVE_CONFIG_H -I. -I~/src/qnx/_clones/port-demo/microcom-2023.09.0     -O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h -MT microcom.o -MD -MP -MF .deps/microcom.Tpo -c -o microcom.o ~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.c
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.c:23:
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:104: warning: "min" redefined
+  104 | #define min(x, y) ({                            \
+      | 
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:28:
+~/qnx800/target/qnx/usr/include/stdlib.h:248: note: this is the location of the previous definition
+  248 | #  define min(a,b) (((a) < (b)) ? (a) : (b))
+      | 
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:110: warning: "max" redefined
+  110 | #define max(x, y) ({                            \
+      | 
+~/qnx800/target/qnx/usr/include/stdlib.h:242: note: this is the location of the previous definition
+  242 | #  define max(a,b) (((a) > (b)) ? (a) : (b))
+      | 
+mv -f .deps/microcom.Tpo .deps/microcom.Po
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc -DHAVE_CONFIG_H -I. -I~/src/qnx/_clones/port-demo/microcom-2023.09.0     -O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h -MT mux.o -MD -MP -MF .deps/mux.Tpo -c -o mux.o ~/src/qnx/_clones/port-demo/microcom-2023.09.0/mux.c
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/mux.c:22:
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:104: warning: "min" redefined
+  104 | #define min(x, y) ({                            \
+      | 
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:28:
+~/qnx800/target/qnx/usr/include/stdlib.h:248: note: this is the location of the previous definition
+  248 | #  define min(a,b) (((a) < (b)) ? (a) : (b))
+      | 
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:110: warning: "max" redefined
+  110 | #define max(x, y) ({                            \
+      | 
+~/qnx800/target/qnx/usr/include/stdlib.h:242: note: this is the location of the previous definition
+  242 | #  define max(a,b) (((a) > (b)) ? (a) : (b))
+      | 
+mv -f .deps/mux.Tpo .deps/mux.Po
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc -DHAVE_CONFIG_H -I. -I~/src/qnx/_clones/port-demo/microcom-2023.09.0     -O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h -MT parser.o -MD -MP -MF .deps/parser.Tpo -c -o parser.o ~/src/qnx/_clones/port-demo/microcom-2023.09.0/parser.c
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/parser.c:14:
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:104: warning: "min" redefined
+  104 | #define min(x, y) ({                            \
+      | 
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:28:
+~/qnx800/target/qnx/usr/include/stdlib.h:248: note: this is the location of the previous definition
+  248 | #  define min(a,b) (((a) < (b)) ? (a) : (b))
+      | 
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:110: warning: "max" redefined
+  110 | #define max(x, y) ({                            \
+      | 
+~/qnx800/target/qnx/usr/include/stdlib.h:242: note: this is the location of the previous definition
+  242 | #  define max(a,b) (((a) > (b)) ? (a) : (b))
+      | 
+mv -f .deps/parser.Tpo .deps/parser.Po
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc -DHAVE_CONFIG_H -I. -I~/src/qnx/_clones/port-demo/microcom-2023.09.0     -O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h -MT serial.o -MD -MP -MF .deps/serial.Tpo -c -o serial.o ~/src/qnx/_clones/port-demo/microcom-2023.09.0/serial.c
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/serial.c:29:
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:104: warning: "min" redefined
+  104 | #define min(x, y) ({                            \
+      | 
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:28:
+~/qnx800/target/qnx/usr/include/stdlib.h:248: note: this is the location of the previous definition
+  248 | #  define min(a,b) (((a) < (b)) ? (a) : (b))
+      | 
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:110: warning: "max" redefined
+  110 | #define max(x, y) ({                            \
+      | 
+~/qnx800/target/qnx/usr/include/stdlib.h:242: note: this is the location of the previous definition
+  242 | #  define max(a,b) (((a) > (b)) ? (a) : (b))
+      | 
+mv -f .deps/serial.Tpo .deps/serial.Po
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc -DHAVE_CONFIG_H -I. -I~/src/qnx/_clones/port-demo/microcom-2023.09.0     -O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h -MT telnet.o -MD -MP -MF .deps/telnet.Tpo -c -o telnet.o ~/src/qnx/_clones/port-demo/microcom-2023.09.0/telnet.c
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/telnet.c:30:
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:104: warning: "min" redefined
+  104 | #define min(x, y) ({                            \
+      | 
+In file included from ~/src/qnx/_clones/port-demo/microcom-2023.09.0/telnet.c:20:
+~/qnx800/target/qnx/usr/include/stdlib.h:248: note: this is the location of the previous definition
+  248 | #  define min(a,b) (((a) < (b)) ? (a) : (b))
+      | 
+~/src/qnx/_clones/port-demo/microcom-2023.09.0/microcom.h:110: warning: "max" redefined
+  110 | #define max(x, y) ({                            \
+      | 
+~/qnx800/target/qnx/usr/include/stdlib.h:242: note: this is the location of the previous definition
+  242 | #  define max(a,b) (((a) > (b)) ? (a) : (b))
+      | 
+mv -f .deps/telnet.Tpo .deps/telnet.Po
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-gcc  -O2 -include ~/src/qnx/_clones/port-demo/microcom-2023.09.0/qnx_compat.h   -o microcom commands.o commands_fsl_imx.o microcom.o mux.o parser.o serial.o telnet.o   -lreadline -lsocket
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: telnet.o: in function `telnet_init':
+telnet.c:(.text+0x126d): undefined reference to `rpl_malloc'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: commands_fsl_imx.o: in function `md':
+commands_fsl_imx.c:(.text+0x58a): undefined reference to `rpl_malloc'
+~/qnx800/host/linux/x86_64/usr/bin/x86_64-pc-nto-qnx8.0.0-ld: serial.o: in function `serial_init':
+serial.c:(.text+0x2da): undefined reference to `rpl_malloc'
+collect2: error: ld returned 1 exit status
+make[1]: *** [Makefile:435: microcom] Error 1
+make[1]: Leaving directory '~/src/qnx/_clones/port-demo/build-qnx'
+make: *** [Makefile:338: all] Error 2
+exit 2
+microcom: cannot open `microcom' (No such file or directory)

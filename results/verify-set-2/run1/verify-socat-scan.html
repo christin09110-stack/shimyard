@@ -1,0 +1,92 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>portscout: ~/src/qnx/_clones/verify-set-2/socat-1.8.0.3</title>
+<style>
+:root{--paper:#f5f1e8;--ink:#1d1b16;--rule:#cfc6b4;--err:#b3261e;--warn:#a15c00;--note:#3d5a80;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 Charter,"Bitstream Charter",Georgia,serif;margin:0}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font:600 30px/1.2 var(--mono);letter-spacing:-.5px;margin:0 0 6px}
+.sub{color:#6b6355;margin:0 0 26px;font-family:var(--mono);font-size:13px}
+.stats{display:flex;gap:34px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0;margin-bottom:14px}
+.stats div b{display:block;font:600 34px/1 var(--mono)} .stats div span{font-size:13px;color:#6b6355}
+.sup{font-size:13px;color:#4a443a;margin:0 0 22px;max-width:90ch}
+.start{border:1px solid var(--rule);padding:12px 18px;margin:0 0 32px} .start h3{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:1px;margin:0 0 6px}
+.start ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:14px} .start li{break-inside:avoid;display:flex;justify-content:space-between;gap:10px}
+.start li span{font:12px var(--mono);color:#6b6355} .start a{color:var(--ink);text-decoration:none}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--note)}
+.dot.error{background:var(--err)} .dot.warning{background:var(--warn)}
+.issue{border-left:4px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 30px}
+.issue.error{border-color:var(--err)} .issue.warning{border-color:var(--warn)} .issue.note{border-color:var(--note)}
+.issue header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.issue h2{font-size:19px;margin:0} .sev{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1px}
+.error .sev{color:var(--err)} .warning .sev{color:var(--warn)} .note .sev{color:var(--note)}
+.id,.pts{font:12px var(--mono);color:#6b6355} .pts{margin-left:auto}
+.msg{margin:6px 0 2px;max-width:78ch;color:#4a443a} .opt{margin:2px 0;font:12px var(--mono);color:var(--note)}
+.fix{margin:6px 0 8px;max-width:78ch} .fix:not(.per)::before{content:"Fix: ";font-weight:600} .fix.per{margin:2px 0 4px 16px;font-size:14px} .fix.per code{font-family:var(--mono);font-size:12px;color:var(--note)}
+table.locs{border-collapse:collapse;width:100%;font-size:13px} .locs th{text-align:left;font:600 11px var(--mono);color:#6b6355;border-bottom:1px solid var(--rule);padding:3px 8px 3px 0}
+.locs td{padding:3px 10px 3px 0;border-top:1px dotted var(--rule);vertical-align:top}
+.path,.ln,.snip,.n{font-family:var(--mono)} .n{text-align:right} .snip{color:#4a443a} .ln a{color:var(--note)}
+.guard{display:block;font:12px var(--mono);color:var(--note)} .more{color:#6b6355}
+footer{font-size:12px;color:#6b6355;margin-top:6px} a{color:var(--note)}
+</style><main>
+<h1>portscout</h1><p class=sub>~/src/qnx/_clones/verify-set-2/socat-1.8.0.3 · 147 files · QNX 8.0 pre-flight</p>
+<div class=stats><div><b>0</b><span>errors</span></div><div><b>30</b><span>warnings</span></div>
+<div><b>1</b><span>notes</span></div><div><b>16</b><span>likely optional</span></div><div><b>7.8</b><span>porting points</span></div></div>
+<p class=sup><b>Not reported, by design:</b> 60 inside a branch QNX never compiles; 30 inside a feature test for the same name.</p>
+<nav class=start><h3>Start here: biggest jobs first</h3><ol><li><a href="#PS401"><span class="dot warning"></span>Linux /proc layout</a><span>3.5</span></li><li><a href="#PS301"><span class="dot warning"></span>OS list in a conditional that leaves QNX out</a><span>1.5</span></li><li><a href="#PS211"><span class="dot warning"></span>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</a><span>1.2</span></li><li><a href="#PS210"><span class="dot warning"></span>select()/fd_set used without &lt;sys/select.h&gt;</a><span>0.8</span></li><li><a href="#PS605"><span class="dot warning"></span>regcomp() but no libregex on the link line</a><span>0.5</span></li><li><a href="#PS506"><span class="dot note"></span>Variable-length array on the stack</a><span>0.2</span></li><li><a href="#PS112"><span class="dot warning"></span>AF_PACKET and netlink sockets are Linux-only</a><span>0</span></li><li><a href="#PS115"><span class="dot warning"></span>Socket constants QNX does not define</a><span>0</span></li></ol></nav>
+<section class="issue warning" id="PS401">
+<header><span class=sev>warning</span><h2>Linux /proc layout</h2><span class=id>PS401</span>
+<span class=pts>3.5 pts</span></header>
+<p class=msg>`/proc/self/stat` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/&lt;pid&gt;/as) and different files.</p><p class=msg>`/proc/sys/fs/mqueue/msg_default` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/&lt;pid&gt;/as) and different files.</p><p class=fix>Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors: there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>xio-posixmq.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-posixmq.c">126</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-posixmq.c">127</a></td><td class=snip>const static char *PROC_MAXMSG  = &quot;/proc/sys/fs/mqueue/msg_default&quot;;<span class=guard>inside WITH_POSIXMQ</span></td></tr><tr><td class=path>procan.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/procan.c">134</a></td><td class=snip>const char procpath[] = &quot;/proc/self/stat&quot;;<span class=guard>inside HAVE_PROC_DIR</span></td></tr></tbody></table>
+<footer>3 findings in 2 files · /proc, /sys and device paths · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS301">
+<header><span class=sev>warning</span><h2>OS list in a conditional that leaves QNX out</h2><span class=id>PS301</span>
+<span class=pts>1.5 pts</span></header>
+<p class=msg>This #if enables code for _AIX || __APPLE__ || __FreeBSD__ || __osf__ but not QNX; QNX takes the other branch.</p><p class=msg>This #if enables code for __sun || __sun__ but not QNX; QNX takes the other branch.</p><p class=fix>Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)` (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>compat.h</td><td class=n>3</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/compat.h">21</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/compat.h">34</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/compat.h">839</a></td><td class=snip>#if __FreeBSD__ || __APPLE__ || _AIX || __hpux__ || __osf__<span class=guard>inside !defined(__compat_h_included)</span></td></tr><tr><td class=path>sysincludes.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/sysincludes.h">9</a></td><td class=snip>#if defined(__sun) || defined(__sun__) || defined(__SunOS)<span class=guard>inside !defined(__sysincludes_h_included)</span></td></tr></tbody></table>
+<footer>4 findings in 2 files · Platform conditionals · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS211">
+<header><span class=sev>warning</span><h2>struct timeval / gettimeofday used without &lt;sys/time.h&gt;</h2><span class=id>PS211</span>
+<span class=pts>1.2 pts</span></header>
+<p class=msg>`timeval` is used but &lt;sys/time.h&gt; is never included; on QNX struct timeval is only declared there.</p><p class=fix>Add #include &lt;sys/time.h&gt; (valkey, emacs, libssh2 ports).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>error.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/error.h">247</a></td><td class=snip>fd_set *exceptfds, struct timeval *timeout);<span class=guard>inside !defined(__error_h_included)</span></td></tr><tr><td class=path>sycls.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/sycls.h">88</a></td><td class=snip>struct timeval *timeout);<span class=guard>inside !defined(__sycls_h_included)</span></td></tr><tr><td class=path>sysutils.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/sysutils.h">120</a></td><td class=snip>extern int xio_opensnifffile(const char *a, struct timeval *tv);<span class=guard>inside !defined(__sysutils_h_included)</span></td></tr><tr><td class=path>xio.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio.h">427</a></td><td class=snip>struct timeval u_timeval;<span class=guard>inside !defined(__xio_h_included)</span></td></tr></tbody></table>
+<footer>4 findings in 4 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS210">
+<header><span class=sev>warning</span><h2>select()/fd_set used without &lt;sys/select.h&gt;</h2><span class=id>PS210</span>
+<span class=pts>0.8 pts</span></header>
+<p class=msg>`fd_set` is used but this file never includes &lt;sys/select.h&gt;; glibc pulls it in indirectly, QNX does not.</p><p class=fix>Add #include &lt;sys/select.h&gt; (fakeroot and p11-kit ports).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>error.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/error.h">247</a></td><td class=snip>fd_set *exceptfds, struct timeval *timeout);<span class=guard>inside !defined(__error_h_included)</span></td></tr><tr><td class=path>sycls.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/sycls.h">89</a></td><td class=snip>int Pselect(int n, fd_set *readfds, fd_set *writefds, fd_set *exceptfds,<span class=guard>inside !defined(__sycls_h_included)</span></td></tr></tbody></table>
+<footer>2 findings in 2 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/select.html">select.html</a></footer></section><section class="issue warning" id="PS605">
+<header><span class=sev>warning</span><h2>regcomp() but no libregex on the link line</h2><span class=id>PS605</span>
+<span class=pts>0.5 pts</span></header>
+<p class=msg>Sources call `regexec`, but no build file links libregex; on QNX regex is a separate library.</p><p class=fix>Add -lregex on QNX (bash port).</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>sysutils.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/sysutils.c">541</a></td><td class=snip>if (regexec(&amp;preg, address, 0, NULL, 0) == 0) {</td></tr></tbody></table>
+<footer>1 findings in 1 files · Build system · basis: corpus
+ · docs <a href="https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md">SKILL.md</a></footer></section><section class="issue note" id="PS506">
+<header><span class=sev>note</span><h2>Variable-length array on the stack</h2><span class=id>PS506</span>
+<span class=pts>0.2 pts</span></header>
+<p class=msg>`field[num_buff_len]` is sized at run time on the stack; a large size overruns a QNX thread&#x27;s fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM.</p><p class=fix>Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>vsnprintf_r.c</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/vsnprintf_r.c">387</a></td><td class=snip>char field[num_buff_len];	/* result of number conversion */</td></tr></tbody></table>
+<footer>1 findings in 1 files · Real-time readiness · basis: doc
+ · docs <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_attr_init.html">pthread_attr_init.html</a> <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/kernel.html">kernel.html</a></footer></section><section class="issue warning" id="PS112">
+<header><span class=sev>warning</span><h2>AF_PACKET and netlink sockets are Linux-only</h2><span class=id>PS112</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`sockaddr_ll` needs Linux&#x27;s packet or netlink socket families. The SDP 8.0 &lt;sys/socket.h&gt; defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.</p><p class=msg>`ETH_P_ALL` needs Linux&#x27;s packet or netlink socket families. The SDP 8.0 &lt;sys/socket.h&gt; defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>xio-interface.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-interface.c">69</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-interface.c">99</a></td><td class=snip>struct sockaddr_ll sall = { 0 };<span class=guard>inside _WITH_INTERFACE</span></td></tr><tr><td class=path>sysutils.h</td><td class=n>1</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/sysutils.h">34</a></td><td class=snip>struct sockaddr_ll ll;<span class=guard>inside !defined(__sysutils_h_included) &amp;&amp; _WITH_SOCKET &amp;&amp; _WITH_INTERFACE</span></td></tr></tbody></table>
+<footer>3 findings in 2 files · Linux kernel interfaces · basis: sdk
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section><section class="issue warning" id="PS115">
+<header><span class=sev>warning</span><h2>Socket constants QNX does not define</h2><span class=id>PS115</span>
+<span class=pts>0 pts</span></header>
+<p class=msg>`SOL_TCP` is not defined on QNX 8.0.</p><p class=opt>All inside HAVE_/WITH_ feature tests or Linux backend files: likely optional.</p><p class=fix>SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface&#x27;s address instead.</p>
+<table class=locs><thead><tr><th>file</th><th>uses</th><th>lines</th><th>first use</th></tr></thead>
+<tbody><tr><td class=path>xio-tcp.c</td><td class=n>11</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">43</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">46</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">47</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">59</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">62</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">65</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">80</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">86</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">89</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">92</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/xio-tcp.c">107</a></td><td class=snip>const struct optdesc opt_tcp_nodelay = { &quot;tcp-nodelay&quot;,   &quot;nodelay&quot;, OPT_TCP_NODELAY, GROUP_IP_TCP, PH_PASTSOC<span class=guard>inside WITH_TCP &amp;&amp; defined(TCP_NODELAY)</span></td></tr><tr><td class=path>filan.c</td><td class=n>2</td><td class=ln><a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/filan.c">928</a> <a href="file://~/src/qnx/_clones/verify-set-2/socat-1.8.0.3/filan.c">946</a></td><td class=snip>sockoptan(fd, optname, SOL_TCP, outfile);<span class=guard>inside WITH_TCP</span></td></tr></tbody></table>
+<footer>13 findings in 2 files · QNX libc differences · basis: corpus
+ · docs <a href="https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html">porting_Deep_analysis.html</a></footer></section>
+</main></html>

@@ -1,0 +1,31 @@
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+== tfd_wrap
+PASS  create in main.c, arm in arm.c
+PASS  one-shot 20 ms fires, read from arm.c
+PASS  gettime after the one-shot: disarmed
+PASS  two threads x 40 creates: all ok=1, fds distinct=1, 80/80 fired
+PASS  300 create/arm/close() cycles: 300 done (errno -)
+PASS  a timer still works after them
+PASS  reused fd 3 (was 3): settime fails with EBADF/EINVAL (rc -1, Bad file descriptor)
+PASS  400 timers at once: 400 created, 400 fired
+ALL PASS
+== tfd_nowrap
+PASS  create in main.c, arm in arm.c
+PASS  one-shot 20 ms fires, read from arm.c
+PASS  gettime after the one-shot: disarmed
+PASS  two threads x 40 creates: all ok=1, fds distinct=1, 80/80 fired
+PASS  300 create/arm/close() cycles: 300 done (errno -)
+PASS  a timer still works after them
+PASS  reused fd 3 (was 3): settime fails with EBADF/EINVAL (rc -1, Bad file descriptor)
+PASS  400 timers at once: 400 created, 400 fired
+ALL PASS
+== tfd_cxx
+PASS  create in main.c, arm in arm.c
+PASS  one-shot 20 ms fires, read from arm.c
+PASS  gettime after the one-shot: disarmed
+PASS  two threads x 40 creates: all ok=1, fds distinct=1, 80/80 fired
+PASS  300 create/arm/close() cycles: 300 done (errno -)
+PASS  a timer still works after them
+PASS  reused fd 3 (was 3): settime fails with EBADF/EINVAL (rc -1, Bad file descriptor)
+PASS  400 timers at once: 400 created, 400 fired
+ALL PASS

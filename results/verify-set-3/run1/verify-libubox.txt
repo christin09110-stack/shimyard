@@ -1,0 +1,22 @@
+portscout verify: libubox a396f38  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 42 from each file on its own (CMake configure failed for QNX and the host); qcc compiled 5, host gcc 33
+configure: the QNX CMake configure stopped at its first error; checks after it were never run
+WARNING: host gcc compiled only 33 of 42 units (79%); below 80% the comparison says more about the guessed build than about QNX, so no precision or recall is given.
+findings: 17  confirmed 11  not confirmed 1  not compiled 1  runtime (not checkable by compiling) 0  not checkable 4
+configured scan (qcc's own macros for 63 files): 17 -> 17 findings; not confirmed 1 -> 1
+  header: sys/epoll.h  (15 errors)  [found by PS101,PS102]
+      uloop.c:41  sys/epoll.h: No such file or directory
+      uloop-epoll.c:31  implicit declaration of function 'epoll_create' [-Werror=implicit-function-declaration]
+      uloop-epoll.c:42  'EPOLL_CTL_MOD' undeclared (first use in this function)
+      ... 12 more of this cause
+  header: sys/timerfd.h  (6 errors)  [found by PS104]
+      uloop.c:42  sys/timerfd.h: No such file or directory
+      uloop-epoll.c:133  implicit declaration of function 'timerfd_create'; did you mean 'timer_create'? [-Werror=implicit-fu
+      uloop-epoll.c:133  'TFD_CLOEXEC' undeclared (first use in this function); did you mean 'FD_CLOEXEC'?
+      ... 3 more of this cause
+  error: uloop-epoll.c:ev  (1 error)  [MISSED]
+      uloop-epoll.c:41  storage size of 'ev' isn't known
+  header: machine/endian.h  (1 error)  [MISSED]
+      utils.h:88  machine/endian.h: No such file or directory
+  library: libsocket  (1 error)  [found by PS604]
+      examples/ustream-example.c:95  undefined reference to 'accept': on QNX 8.0 it is in libsocket.so, not libc

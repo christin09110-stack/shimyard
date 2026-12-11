@@ -1,0 +1,28 @@
+# video step 4 (cut-v9), recorded 2026-12-11 21:56 UTC on a fresh boot: ionotify epoll backend, build-qnx.sh flags as reproduce.sh
+host:port$ scp -q -P 2265 -i $SHIMYARD_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR WebServer/WebServer/WebServer root@127.0.0.1:/tmp/WebServer && scp -q -P 2265 -i $SHIMYARD_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR webbench-qnx root@127.0.0.1:/tmp/webbench && echo copied
+copied
+root@qnx8:/tmp# uname -a
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+root@qnx8:/tmp# ldd ./WebServer
+	libsocket.so.4 => /proc/boot/libsocket.so.4 (0x3adc1fa000)
+	libc++.so.2 => /system/lib/libc++.so.2 (0x3adc249000)
+	libm.so.3 => /proc/boot/libm.so.3 (0x3adc38a000)
+	libc.so.6 => /proc/boot/libc.so.6 (0x3adc3c3000)
+	libgcc_s.so.1 => /proc/boot/libgcc_s.so.1 (0x3adc476000)
+root@qnx8:/tmp# nohup ./WebServer -t 4 -p 8080 -l /tmp/ws.log > /dev/null 2>&1 < /dev/null & sleep 1; pidin -p WebServer -F "%a %b %h %p %J"
+     pid tid thread name          prio STATE         
+  860181   1 1                     10r RECEIVE       
+  860181   2 EventLoopThread       10r RECEIVE       
+  860181   3 EventLoopThread       10r RECEIVE       
+  860181   4 EventLoopThread       10r RECEIVE       
+  860181   5 EventLoopThread       10r RECEIVE       
+root@qnx8:/tmp# curl -s -i -m 1 http://127.0.0.1:8080/hello; echo
+HTTP/1.1 200 OK
+Content-type: text/plain
+
+Hello World
+root@qnx8:/tmp# ./webbench -k -c 100 -t 10 http://127.0.0.1:8080/hello | tail -2
+Webbench - Simple Web Benchmark 1.5
+Copyright (c) Radim Kolar 1997-2004, GPL Open Source Software.
+Speed=1767552 pages/min, 1649704 bytes/sec.
+Requests: 294592 susceed, 0 failed.

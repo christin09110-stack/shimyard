@@ -1,0 +1,7088 @@
+{
+ "tool": "portscout verify",
+ "project": "linuxptp-4.4",
+ "root": "~/src/qnx/_clones/verify-set-4/linuxptp-4.4",
+ "commit": "",
+ "qcc": "12.2.0,gcc_ntox86_64",
+ "target": "x86_64 (gcc_ntox86_64)",
+ "host_compiler": "15.2.0",
+ "units_from": "each file on its own (no usable build system; include paths guessed)",
+ "configure": {},
+ "configure_log": [],
+ "build_links": [],
+ "units": [
+  {
+   "source": "bmc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "clock.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 27
+  },
+  {
+   "source": "clockadj.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 27
+  },
+  {
+   "source": "clockcheck.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "config.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 9
+  },
+  {
+   "source": "designated_fsm.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "e2e_tc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "fault.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "filter.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  },
+  {
+   "source": "fsm.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "hash.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "hwstamp_ctl.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 34
+  },
+  {
+   "source": "interface.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "linreg.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "lstab.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "mave.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  },
+  {
+   "source": "mmedian.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 2
+  },
+  {
+   "source": "monitor.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "msg.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "nmea.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "nsm.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "ntpshm.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 12
+  },
+  {
+   "source": "nullf.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "p2p_tc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "phc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 18
+  },
+  {
+   "source": "phc2sys.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 24
+  },
+  {
+   "source": "phc_ctl.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 22
+  },
+  {
+   "source": "pi.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "pmc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "pmc_agent.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "pmc_common.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "port.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 21
+  },
+  {
+   "source": "port_signaling.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "pqueue.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "print.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "ptp4l.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "raw.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 43
+  },
+  {
+   "source": "refclock_sock.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "rtnl.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 69
+  },
+  {
+   "source": "sad.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "sad_gnupg.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 26
+  },
+  {
+   "source": "sad_gnutls.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 27
+  },
+  {
+   "source": "sad_nettle.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 18
+  },
+  {
+   "source": "sad_openssl.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 11
+  },
+  {
+   "source": "serial.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 11
+  },
+  {
+   "source": "servo.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "sk.c",
+   "qcc_ok": false,
+   "host_ok": false,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 45
+  },
+  {
+   "source": "sock.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "stats.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "sysoff.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 21
+  },
+  {
+   "source": "tc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "telecom.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "timemaster.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 14
+  },
+  {
+   "source": "tlv.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 9
+  },
+  {
+   "source": "transport.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 8
+  },
+  {
+   "source": "ts2phc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 19
+  },
+  {
+   "source": "ts2phc_generic_pps_source.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 23
+  },
+  {
+   "source": "ts2phc_nmea_pps_source.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 20
+  },
+  {
+   "source": "ts2phc_phc_pps_source.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 21
+  },
+  {
+   "source": "ts2phc_pps_sink.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 26
+  },
+  {
+   "source": "ts2phc_pps_source.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "tsproc.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "tz2alt.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "udp.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 9
+  },
+  {
+   "source": "udp6.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 10
+  },
+  {
+   "source": "uds.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "unicast_client.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 7
+  },
+  {
+   "source": "unicast_fsm.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  },
+  {
+   "source": "unicast_service.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 21
+  },
+  {
+   "source": "util.c",
+   "qcc_ok": false,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 21
+  },
+  {
+   "source": "version.c",
+   "qcc_ok": true,
+   "host_ok": true,
+   "host_baseline": "QNX flags",
+   "qcc_errors": 0
+  }
+ ],
+ "summary": {
+  "units": 71,
+  "qcc_ok": 9,
+  "host_ok": 63,
+  "findings": 105,
+  "confirmed": 91,
+  "not confirmed": 6,
+  "not compiled": 1,
+  "not checkable": 7,
+  "runtime": 0,
+  "headline": "group_precision (per rule+file, strict matching, likely-optional findings excluded)",
+  "group_precision": 1.0,
+  "groups_confirmed": 41,
+  "groups_judged": 41,
+  "precision": 0.938,
+  "judged": 97,
+  "confirmed_main": 91,
+  "optional": {
+   "judged": 0,
+   "confirmed": 0,
+   "precision": null,
+   "groups": 0,
+   "groups_confirmed": 0,
+   "group_precision": null
+  },
+  "recall_headline": "cause_recall (each project-wide cause counted once)",
+  "causes": 68,
+  "causes_found": 42,
+  "cause_recall": 0.618,
+  "qnx_only_errors": 225,
+  "found": 81,
+  "missed": 144,
+  "recall": 0.36,
+  "line_found": 81,
+  "line_recall": 0.36,
+  "root_errors": 82,
+  "root_found": 58,
+  "root_recall": 0.707,
+  "host_baseline": 0.887,
+  "scored": true,
+  "with_proximity": {
+   "recall": 0.409,
+   "confirmed": 93
+  },
+  "configured_scan": {
+   "files_with_qcc_macros": 148,
+   "findings_unconfigured": 107,
+   "findings_configured": 105,
+   "unconfigured_not_confirmed": 8,
+   "configured_not_confirmed": 6
+  },
+  "errors_in_skipped_files_dropped": 0,
+  "knock_on_folded": 0,
+  "define_probe": {
+   "define": "_QNX_SOURCE",
+   "units_recompiled": 62,
+   "errors_cleared": 0
+  }
+ },
+ "compiler_errors": [
+  {
+   "path": "tmv.h",
+   "line": 23,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "bmc.c",
+   "via": [
+    [
+     "filter.h",
+     23
+    ],
+    [
+     "ds.h",
+     25
+    ],
+    [
+     "clock.h",
+     24
+    ],
+    [
+     "bmc.h",
+     23
+    ],
+    [
+     "bmc.c",
+     21
+    ],
+    [
+     "clock.c",
+     29
+    ],
+    [
+     "tlv.h",
+     26
+    ],
+    [
+     "msg.h",
+     30
+    ],
+    [
+     "transport.h",
+     27
+    ],
+    [
+     "util.h",
+     31
+    ],
+    [
+     "foreign.h",
+     25
+    ],
+    [
+     "port.h",
+     24
+    ],
+    [
+     "e2e_tc.c",
+     21
+    ],
+    [
+     "filter_private.h",
+     22
+    ],
+    [
+     "filter.c",
+     20
+    ],
+    [
+     "sk.h",
+     25
+    ],
+    [
+     "mave.h",
+     23
+    ],
+    [
+     "mave.c",
+     22
+    ],
+    [
+     "mmedian.h",
+     23
+    ],
+    [
+     "mmedian.c",
+     22
+    ],
+    [
+     "config.h",
+     26
+    ],
+    [
+     "monitor.h",
+     9
+    ],
+    [
+     "monitor.c",
+     10
+    ],
+    [
+     "nsm.c",
+     29
+    ],
+    [
+     "ntpshm.c",
+     25
+    ],
+    [
+     "p2p_tc.c",
+     21
+    ],
+    [
+     "pi.c",
+     23
+    ],
+    [
+     "pmc.c",
+     29
+    ],
+    [
+     "pmc_common.h",
+     24
+    ],
+    [
+     "pmc_agent.h",
+     28
+    ],
+    [
+     "pmc_agent.c",
+     26
+    ],
+    [
+     "port.c",
+     28
+    ],
+    [
+     "port_signaling.c",
+     20
+    ],
+    [
+     "ptp4l.c",
+     26
+    ],
+    [
+     "raw.c",
+     40
+    ],
+    [
+     "refclock_sock.c",
+     26
+    ],
+    [
+     "sad.c",
+     11
+    ],
+    [
+     "servo.c",
+     22
+    ],
+    [
+     "tc.c",
+     21
+    ],
+    [
+     "telecom.c",
+     23
+    ],
+    [
+     "tlv.c",
+     25
+    ],
+    [
+     "ts2phc.c",
+     16
+    ],
+    [
+     "ts2phc_nmea_pps_source.c",
+     14
+    ],
+    [
+     "ts2phc.h",
+     14
+    ],
+    [
+     "ts2phc_pps_source.c",
+     6
+    ],
+    [
+     "tsproc.h",
+     23
+    ],
+    [
+     "tsproc.c",
+     23
+    ],
+    [
+     "tz2alt.c",
+     14
+    ],
+    [
+     "udp.c",
+     32
+    ],
+    [
+     "udp6.c",
+     32
+    ],
+    [
+     "print.h",
+     25
+    ],
+    [
+     "uds.c",
+     30
+    ],
+    [
+     "unicast_client.c",
+     22
+    ],
+    [
+     "unicast_service.c",
+     25
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "address.h",
+   "line": 24,
+   "kind": "header",
+   "symbol": "netpacket/packet.h",
+   "message": "netpacket/packet.h: No such file or directory",
+   "libs": [],
+   "unit": "bmc.c",
+   "via": [
+    [
+     "sk.h",
+     24
+    ],
+    [
+     "interface.h",
+     12
+    ],
+    [
+     "config.h",
+     29
+    ],
+    [
+     "clock.h",
+     25
+    ],
+    [
+     "clock.c",
+     28
+    ],
+    [
+     "util.h",
+     27
+    ],
+    [
+     "print.h",
+     25
+    ],
+    [
+     "clockcheck.c",
+     24
+    ],
+    [
+     "msg.h",
+     28
+    ],
+    [
+     "transport.h",
+     27
+    ],
+    [
+     "port.h",
+     27
+    ],
+    [
+     "interface.c",
+     9
+    ],
+    [
+     "linreg.c",
+     24
+    ],
+    [
+     "monitor.c",
+     9
+    ],
+    [
+     "msg.c",
+     27
+    ],
+    [
+     "nmea.c",
+     12
+    ],
+    [
+     "nullf.c",
+     24
+    ],
+    [
+     "pmc_common.h",
+     24
+    ],
+    [
+     "pmc.c",
+     32
+    ],
+    [
+     "pmc_common.c",
+     27
+    ],
+    [
+     "print.c",
+     25
+    ],
+    [
+     "sad_gnupg.c",
+     12
+    ],
+    [
+     "sad_gnutls.c",
+     12
+    ],
+    [
+     "sad_nettle.c",
+     14
+    ],
+    [
+     "sad_openssl.c",
+     13
+    ],
+    [
+     "serial.c",
+     11
+    ],
+    [
+     "sk.c",
+     34
+    ],
+    [
+     "sock.c",
+     11
+    ],
+    [
+     "sysoff.c",
+     26
+    ],
+    [
+     "timemaster.c",
+     41
+    ],
+    [
+     "transport.c",
+     22
+    ],
+    [
+     "tsproc.c",
+     25
+    ],
+    [
+     "udp.c",
+     31
+    ],
+    [
+     "udp6.c",
+     31
+    ],
+    [
+     "uds.c",
+     28
+    ],
+    [
+     "unicast_service.c",
+     24
+    ],
+    [
+     "util.c",
+     28
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "header: netpacket/packet.h",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "msg.h",
+   "line": 26,
+   "kind": "header",
+   "symbol": "asm/byteorder.h",
+   "message": "asm/byteorder.h: No such file or directory",
+   "libs": [],
+   "unit": "bmc.c",
+   "via": [
+    [
+     "transport.h",
+     27
+    ],
+    [
+     "sk.h",
+     25
+    ],
+    [
+     "interface.h",
+     12
+    ],
+    [
+     "config.h",
+     29
+    ],
+    [
+     "clock.h",
+     25
+    ],
+    [
+     "util.h",
+     31
+    ],
+    [
+     "port.h",
+     27
+    ],
+    [
+     "msg.c",
+     27
+    ],
+    [
+     "transport.c",
+     22
+    ],
+    [
+     "print.h",
+     25
+    ],
+    [
+     "uds.c",
+     30
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: asm/byteorder.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "tmv.h",
+   "line": 171,
+   "kind": "compile",
+   "symbol": "pct",
+   "message": "parameter 1 ('pct') has incomplete type",
+   "libs": [],
+   "unit": "bmc.c",
+   "via": [
+    [
+     "filter.h",
+     23
+    ],
+    [
+     "ds.h",
+     25
+    ],
+    [
+     "tlv.h",
+     26
+    ],
+    [
+     "msg.h",
+     30
+    ],
+    [
+     "transport.h",
+     27
+    ],
+    [
+     "util.h",
+     31
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: tmv.h:pct",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "address.h",
+   "line": 33,
+   "kind": "compile",
+   "symbol": "sll",
+   "message": "field 'sll' has incomplete type",
+   "libs": [],
+   "unit": "bmc.c",
+   "via": [
+    [
+     "sk.h",
+     24
+    ],
+    [
+     "interface.h",
+     12
+    ],
+    [
+     "config.h",
+     29
+    ],
+    [
+     "clock.h",
+     25
+    ],
+    [
+     "clock.c",
+     28
+    ],
+    [
+     "util.h",
+     27
+    ],
+    [
+     "print.h",
+     25
+    ],
+    [
+     "clockcheck.c",
+     24
+    ],
+    [
+     "msg.h",
+     28
+    ],
+    [
+     "transport.h",
+     27
+    ],
+    [
+     "port.h",
+     27
+    ],
+    [
+     "interface.c",
+     9
+    ],
+    [
+     "linreg.c",
+     24
+    ],
+    [
+     "monitor.c",
+     9
+    ],
+    [
+     "msg.c",
+     27
+    ],
+    [
+     "nmea.c",
+     12
+    ],
+    [
+     "nullf.c",
+     24
+    ],
+    [
+     "pmc_common.h",
+     24
+    ],
+    [
+     "pmc.c",
+     32
+    ],
+    [
+     "pmc_common.c",
+     27
+    ],
+    [
+     "print.c",
+     25
+    ],
+    [
+     "raw.c",
+     39
+    ],
+    [
+     "sad_gnupg.c",
+     12
+    ],
+    [
+     "sad_gnutls.c",
+     12
+    ],
+    [
+     "sad_nettle.c",
+     14
+    ],
+    [
+     "sad_openssl.c",
+     13
+    ],
+    [
+     "serial.c",
+     11
+    ],
+    [
+     "sk.c",
+     34
+    ],
+    [
+     "sock.c",
+     11
+    ],
+    [
+     "sysoff.c",
+     26
+    ],
+    [
+     "timemaster.c",
+     41
+    ],
+    [
+     "transport.c",
+     22
+    ],
+    [
+     "tsproc.c",
+     25
+    ],
+    [
+     "udp.c",
+     31
+    ],
+    [
+     "udp6.c",
+     31
+    ],
+    [
+     "uds.c",
+     28
+    ],
+    [
+     "unicast_service.c",
+     24
+    ],
+    [
+     "util.c",
+     28
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "error: address.h:sll",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "msg.h",
+   "line": 485,
+   "kind": "compile",
+   "symbol": "__cpu_to_be64",
+   "message": "implicit declaration of function '__cpu_to_be64'; did you mean '__net_be64'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "bmc.c",
+   "via": [],
+   "cascade_of": "asm/byteorder.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: asm/byteorder.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "msg.h",
+   "line": 493,
+   "kind": "compile",
+   "symbol": "__be64_to_cpu",
+   "message": "implicit declaration of function '__be64_to_cpu' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "bmc.c",
+   "via": [],
+   "cascade_of": "asm/byteorder.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: asm/byteorder.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clock.c",
+   "line": 21,
+   "kind": "header",
+   "symbol": "linux/net_tstamp.h",
+   "message": "linux/net_tstamp.h: No such file or directory",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "missing.h",
+   "line": 27,
+   "kind": "header",
+   "symbol": "linux/version.h",
+   "message": "linux/version.h: No such file or directory",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [
+    [
+     "clockadj.c",
+     27
+    ],
+    [
+     "hwstamp_ctl.c",
+     33
+    ],
+    [
+     "phc.h",
+     22
+    ],
+    [
+     "phc.c",
+     29
+    ],
+    [
+     "phc2sys.c",
+     45
+    ],
+    [
+     "phc_ctl.c",
+     43
+    ],
+    [
+     "rtnl.c",
+     36
+    ],
+    [
+     "sk.c",
+     36
+    ],
+    [
+     "ts2phc_generic_pps_source.c",
+     10
+    ],
+    [
+     "util.c",
+     29
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/version.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "missing.h",
+   "line": 28,
+   "kind": "header",
+   "symbol": "sys/syscall.h",
+   "message": "sys/syscall.h: No such file or directory",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [
+    [
+     "clockadj.c",
+     27
+    ],
+    [
+     "hwstamp_ctl.c",
+     33
+    ],
+    [
+     "phc.h",
+     22
+    ],
+    [
+     "phc.c",
+     29
+    ],
+    [
+     "phc2sys.c",
+     45
+    ],
+    [
+     "phc_ctl.c",
+     43
+    ],
+    [
+     "rtnl.c",
+     36
+    ],
+    [
+     "sk.c",
+     36
+    ],
+    [
+     "ts2phc_generic_pps_source.c",
+     10
+    ],
+    [
+     "util.c",
+     29
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS113": "line"
+   },
+   "cause": "header: sys/syscall.h",
+   "folded_into": "",
+   "found_by": [
+    "PS113"
+   ]
+  },
+  {
+   "path": "missing.h",
+   "line": 29,
+   "kind": "header",
+   "symbol": "sys/timex.h",
+   "message": "sys/timex.h: No such file or directory",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [
+    [
+     "clockadj.c",
+     27
+    ],
+    [
+     "hwstamp_ctl.c",
+     33
+    ],
+    [
+     "phc.h",
+     22
+    ],
+    [
+     "phc.c",
+     29
+    ],
+    [
+     "phc2sys.c",
+     45
+    ],
+    [
+     "phc_ctl.c",
+     43
+    ],
+    [
+     "rtnl.c",
+     36
+    ],
+    [
+     "sk.c",
+     36
+    ],
+    [
+     "ts2phc_generic_pps_source.c",
+     10
+    ],
+    [
+     "util.c",
+     29
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 521,
+   "kind": "header",
+   "symbol": "sys/timerfd.h",
+   "message": "sys/timerfd.h: No such file or directory",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "folded_into": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "missing.h",
+   "line": 140,
+   "kind": "compile",
+   "symbol": "",
+   "message": "missing binary operator before token \"(\"",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [
+    [
+     "clockadj.c",
+     27
+    ],
+    [
+     "hwstamp_ctl.c",
+     33
+    ],
+    [
+     "phc.h",
+     22
+    ],
+    [
+     "phc.c",
+     29
+    ],
+    [
+     "phc2sys.c",
+     45
+    ],
+    [
+     "phc_ctl.c",
+     43
+    ],
+    [
+     "rtnl.c",
+     36
+    ],
+    [
+     "sk.c",
+     36
+    ],
+    [
+     "ts2phc_generic_pps_source.c",
+     10
+    ],
+    [
+     "util.c",
+     29
+    ]
+   ],
+   "cascade_of": "?",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: missing.h:140",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 178,
+   "kind": "compile",
+   "symbol": "",
+   "message": "missing binary operator before token \"(\"",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "?",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: missing.h:178",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 230,
+   "kind": "compile",
+   "symbol": "ptp_clock_time",
+   "message": "array type has incomplete element type 'struct ptp_clock_time'",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 241,
+   "kind": "compile",
+   "symbol": "device",
+   "message": "field 'device' has incomplete type",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 242,
+   "kind": "compile",
+   "symbol": "sys_realtime",
+   "message": "field 'sys_realtime' has incomplete type",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 243,
+   "kind": "compile",
+   "symbol": "sys_monoraw",
+   "message": "field 'sys_monoraw' has incomplete type",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 320,
+   "kind": "compile",
+   "symbol": "syscall",
+   "message": "implicit declaration of function 'syscall' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "sys/syscall.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS113": "line"
+   },
+   "cause": "header: sys/syscall.h",
+   "folded_into": "",
+   "found_by": [
+    "PS113"
+   ]
+  },
+  {
+   "path": "missing.h",
+   "line": 320,
+   "kind": "compile",
+   "symbol": "__NR_clock_adjtime",
+   "message": "'__NR_clock_adjtime' undeclared (first use in this function); did you mean 'clock_adjtime'?",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "sys/syscall.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS113": "line"
+   },
+   "cause": "header: sys/syscall.h",
+   "folded_into": "",
+   "found_by": [
+    "PS113"
+   ]
+  },
+  {
+   "path": "clock.c",
+   "line": 1058,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_TX_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_TX_SOFTWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clock.c",
+   "line": 1059,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RX_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_RX_SOFTWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clock.c",
+   "line": 1060,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_SOFTWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "clock.c",
+   "line": 1063,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_TX_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "clock.c",
+   "line": 1064,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RX_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_RX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "clock.c",
+   "line": 1065,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_SYS_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_SYS_HARDWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clock.c",
+   "line": 1072,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RAW_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_RAW_HARDWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clock.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "missing.h",
+   "line": 26,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [
+    [
+     "clockadj.c",
+     27
+    ],
+    [
+     "hwstamp_ctl.c",
+     33
+    ],
+    [
+     "rtnl.c",
+     36
+    ],
+    [
+     "sk.c",
+     36
+    ],
+    [
+     "ts2phc_generic_pps_source.c",
+     10
+    ],
+    [
+     "phc.h",
+     22
+    ],
+    [
+     "util.c",
+     29
+    ]
+   ],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "clockadj.c",
+   "line": 53,
+   "kind": "compile",
+   "symbol": "tx",
+   "message": "storage size of 'tx' isn't known",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: clockadj.c:tx",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clockadj.c",
+   "line": 58,
+   "kind": "compile",
+   "symbol": "ADJ_TICK",
+   "message": "'ADJ_TICK' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clockadj.c",
+   "line": 63,
+   "kind": "compile",
+   "symbol": "ADJ_FREQUENCY",
+   "message": "'ADJ_FREQUENCY' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clockadj.c",
+   "line": 93,
+   "kind": "compile",
+   "symbol": "ADJ_OFFSET",
+   "message": "'ADJ_OFFSET' undeclared (first use in this function); did you mean 'ADJ_SETOFFSET'?",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clockadj.c",
+   "line": 190,
+   "kind": "compile",
+   "symbol": "ADJ_STATUS",
+   "message": "'ADJ_STATUS' undeclared (first use in this function); did you mean 'ADJ_TAI'?",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clockadj.c",
+   "line": 193,
+   "kind": "compile",
+   "symbol": "STA_DEL",
+   "message": "'STA_DEL' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clockadj.c",
+   "line": 197,
+   "kind": "compile",
+   "symbol": "STA_INS",
+   "message": "'STA_INS' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "clockadj.c",
+   "line": 234,
+   "kind": "compile",
+   "symbol": "ADJ_MAXERROR",
+   "message": "'ADJ_MAXERROR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "clockadj.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "config.c",
+   "line": 22,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "config.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "config.c",
+   "line": 198,
+   "kind": "compile",
+   "symbol": "PTP_RISING_EDGE",
+   "message": "'PTP_RISING_EDGE' undeclared here (not in a function)",
+   "libs": [],
+   "unit": "config.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "config.c",
+   "line": 199,
+   "kind": "compile",
+   "symbol": "PTP_FALLING_EDGE",
+   "message": "'PTP_FALLING_EDGE' undeclared here (not in a function)",
+   "libs": [],
+   "unit": "config.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 28,
+   "kind": "header",
+   "symbol": "linux/net_tstamp.h",
+   "message": "linux/net_tstamp.h: No such file or directory",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 29,
+   "kind": "header",
+   "symbol": "linux/sockios.h",
+   "message": "linux/sockios.h: No such file or directory",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/sockios.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 62,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_NONE",
+   "message": "'HWTSTAMP_FILTER_NONE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 62,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_DELAY_REQ",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_DELAY_REQ' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 64,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_ALL",
+   "message": "'HWTSTAMP_FILTER_ALL' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 65,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_SOME",
+   "message": "'HWTSTAMP_FILTER_SOME' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 66,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V1_L4_EVENT",
+   "message": "'HWTSTAMP_FILTER_PTP_V1_L4_EVENT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 67,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V1_L4_SYNC",
+   "message": "'HWTSTAMP_FILTER_PTP_V1_L4_SYNC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 68,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ",
+   "message": "'HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 69,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_L4_EVENT",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_L4_EVENT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 70,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_L4_SYNC",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_L4_SYNC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 71,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_L4_DELAY_REQ",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_L4_DELAY_REQ' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 72,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_L2_EVENT",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_L2_EVENT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 73,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_L2_SYNC",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_L2_SYNC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 74,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_L2_DELAY_REQ",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_L2_DELAY_REQ' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 75,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_EVENT",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_EVENT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 76,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_SYNC",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_SYNC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 78,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_TX_OFF",
+   "message": "'HWTSTAMP_TX_OFF' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 79,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_TX_ON",
+   "message": "'HWTSTAMP_TX_ON' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 85,
+   "kind": "compile",
+   "symbol": "cfg",
+   "message": "storage size of 'cfg' isn't known",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: hwstamp_ctl.c:cfg",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "hwstamp_ctl.c",
+   "line": 176,
+   "kind": "compile",
+   "symbol": "SIOCSHWTSTAMP",
+   "message": "'SIOCSHWTSTAMP' undeclared (first use in this function); did you mean 'SIOCGHWTSTAMP'?",
+   "libs": [],
+   "unit": "hwstamp_ctl.c",
+   "via": [],
+   "cascade_of": "linux/sockios.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/sockios.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ntpshm.c",
+   "line": 23,
+   "kind": "header",
+   "symbol": "sys/shm.h",
+   "message": "sys/shm.h: No such file or directory",
+   "libs": [],
+   "unit": "ntpshm.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS123": "line"
+   },
+   "cause": "header: sys/shm.h",
+   "folded_into": "",
+   "found_by": [
+    "PS123"
+   ]
+  },
+  {
+   "path": "ntpshm.c",
+   "line": 75,
+   "kind": "compile",
+   "symbol": "shmdt",
+   "message": "implicit declaration of function 'shmdt' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "ntpshm.c",
+   "via": [],
+   "cascade_of": "sys/shm.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS123": "line"
+   },
+   "cause": "header: sys/shm.h",
+   "folded_into": "",
+   "found_by": [
+    "PS123"
+   ]
+  },
+  {
+   "path": "ntpshm.c",
+   "line": 152,
+   "kind": "compile",
+   "symbol": "shmget",
+   "message": "implicit declaration of function 'shmget' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "ntpshm.c",
+   "via": [],
+   "cascade_of": "sys/shm.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS123": "line"
+   },
+   "cause": "header: sys/shm.h",
+   "folded_into": "",
+   "found_by": [
+    "PS123"
+   ]
+  },
+  {
+   "path": "ntpshm.c",
+   "line": 153,
+   "kind": "compile",
+   "symbol": "IPC_CREAT",
+   "message": "'IPC_CREAT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "ntpshm.c",
+   "via": [],
+   "cascade_of": "sys/shm.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/shm.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ntpshm.c",
+   "line": 160,
+   "kind": "compile",
+   "symbol": "shmat",
+   "message": "implicit declaration of function 'shmat' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "ntpshm.c",
+   "via": [],
+   "cascade_of": "sys/shm.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS123": "line"
+   },
+   "cause": "header: sys/shm.h",
+   "folded_into": "",
+   "found_by": [
+    "PS123"
+   ]
+  },
+  {
+   "path": "phc.c",
+   "line": 21,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "phc.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "phc.c",
+   "line": 46,
+   "kind": "compile",
+   "symbol": "tx",
+   "message": "storage size of 'tx' isn't known",
+   "libs": [],
+   "unit": "phc.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: phc.c:tx",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc.c",
+   "line": 77,
+   "kind": "compile",
+   "symbol": "phc_get_caps",
+   "message": "conflicting types for 'phc_get_caps'; have 'int(clockid_t,  struct ptp_clock_caps *)' {aka 'int(int,  struct ptp_clock_caps *)'}",
+   "libs": [],
+   "unit": "phc.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: phc.c:phc_get_caps",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc.c",
+   "line": 81,
+   "kind": "compile",
+   "symbol": "PTP_CLOCK_GETCAPS",
+   "message": "'PTP_CLOCK_GETCAPS' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "phc.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc.c",
+   "line": 90,
+   "kind": "compile",
+   "symbol": "caps",
+   "message": "storage size of 'caps' isn't known",
+   "libs": [],
+   "unit": "phc.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: phc.c:caps",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 291,
+   "kind": "compile",
+   "symbol": "PTP_CLK_MAGIC",
+   "message": "'PTP_CLK_MAGIC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "phc.c",
+   "via": [
+    [
+     "ts2phc_pps_sink.c",
+     13
+    ]
+   ],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc2sys.c",
+   "line": 37,
+   "kind": "header",
+   "symbol": "linux/pps.h",
+   "message": "linux/pps.h: No such file or directory",
+   "libs": [],
+   "unit": "phc2sys.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/pps.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "phc2sys.c",
+   "line": 38,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "phc2sys.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "phc2sys.c",
+   "line": 655,
+   "kind": "compile",
+   "symbol": "PTP_ENABLE_PPS",
+   "message": "'PTP_ENABLE_PPS' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "phc2sys.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc2sys.c",
+   "line": 661,
+   "kind": "compile",
+   "symbol": "pfd",
+   "message": "storage size of 'pfd' isn't known",
+   "libs": [],
+   "unit": "phc2sys.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: phc2sys.c:pfd",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc2sys.c",
+   "line": 665,
+   "kind": "compile",
+   "symbol": "PPS_TIME_INVALID",
+   "message": "'PPS_TIME_INVALID' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "phc2sys.c",
+   "via": [],
+   "cascade_of": "linux/pps.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/pps.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc2sys.c",
+   "line": 666,
+   "kind": "compile",
+   "symbol": "PPS_FETCH",
+   "message": "'PPS_FETCH' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "phc2sys.c",
+   "via": [],
+   "cascade_of": "linux/pps.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/pps.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc_ctl.c",
+   "line": 39,
+   "kind": "header",
+   "symbol": "linux/pps.h",
+   "message": "linux/pps.h: No such file or directory",
+   "libs": [],
+   "unit": "phc_ctl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/pps.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "phc_ctl.c",
+   "line": 40,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "phc_ctl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "phc_ctl.c",
+   "line": 322,
+   "kind": "compile",
+   "symbol": "caps",
+   "message": "storage size of 'caps' isn't known",
+   "libs": [],
+   "unit": "phc_ctl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: phc_ctl.c:caps",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "phc_ctl.c",
+   "line": 329,
+   "kind": "compile",
+   "symbol": "PTP_CLOCK_GETCAPS",
+   "message": "'PTP_CLOCK_GETCAPS' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "phc_ctl.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "port.c",
+   "line": 258,
+   "kind": "compile",
+   "symbol": "timerfd_settime",
+   "message": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "port.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "folded_into": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "port.c",
+   "line": 2056,
+   "kind": "compile",
+   "symbol": "timerfd_create",
+   "message": "implicit declaration of function 'timerfd_create'; did you mean 'timer_create'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "port.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "folded_into": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 21,
+   "kind": "header",
+   "symbol": "linux/filter.h",
+   "message": "linux/filter.h: No such file or directory",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/filter.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 22,
+   "kind": "header",
+   "symbol": "linux/if_ether.h",
+   "message": "linux/if_ether.h: No such file or directory",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/if_ether.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 25,
+   "kind": "header",
+   "symbol": "netpacket/packet.h",
+   "message": "netpacket/packet.h: No such file or directory",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "header: netpacket/packet.h",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 35,
+   "kind": "header",
+   "symbol": "linux/errqueue.h",
+   "message": "linux/errqueue.h: No such file or directory",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/errqueue.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 36,
+   "kind": "header",
+   "symbol": "linux/net_tstamp.h",
+   "message": "linux/net_tstamp.h: No such file or directory",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 37,
+   "kind": "header",
+   "symbol": "linux/sockios.h",
+   "message": "linux/sockios.h: No such file or directory",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/sockios.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 84,
+   "kind": "compile",
+   "symbol": "sock_filter",
+   "message": "array type has incomplete element type 'struct sock_filter'",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "linux/filter.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/filter.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 159,
+   "kind": "compile",
+   "symbol": "mreq",
+   "message": "storage size of 'mreq' isn't known",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: raw.c:mreq",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 160,
+   "kind": "compile",
+   "symbol": "prg",
+   "message": "storage size of 'prg' isn't known",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: raw.c:prg",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 184,
+   "kind": "compile",
+   "symbol": "SO_ATTACH_FILTER",
+   "message": "'SO_ATTACH_FILTER' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: raw.c:SO_ATTACH_FILTER",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 189,
+   "kind": "compile",
+   "symbol": "PACKET_ADD_MEMBERSHIP",
+   "message": "'PACKET_ADD_MEMBERSHIP' undeclared (first use in this function); did you mean 'IP_ADD_MEMBERSHIP'?",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "netpacket/packet.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: netpacket/packet.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 189,
+   "kind": "compile",
+   "symbol": "PACKET_DROP_MEMBERSHIP",
+   "message": "'PACKET_DROP_MEMBERSHIP' undeclared (first use in this function); did you mean 'IP_DROP_MEMBERSHIP'?",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "netpacket/packet.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: netpacket/packet.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 193,
+   "kind": "compile",
+   "symbol": "PACKET_MR_MULTICAST",
+   "message": "'PACKET_MR_MULTICAST' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "netpacket/packet.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: netpacket/packet.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 197,
+   "kind": "compile",
+   "symbol": "SOL_PACKET",
+   "message": "'SOL_PACKET' undeclared (first use in this function); did you mean 'SOL_SOCKET'?",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: raw.c:SOL_PACKET",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 211,
+   "kind": "compile",
+   "symbol": "PACKET_MR_ALLMULTI",
+   "message": "'PACKET_MR_ALLMULTI' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "netpacket/packet.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: netpacket/packet.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 219,
+   "kind": "compile",
+   "symbol": "PACKET_MR_PROMISC",
+   "message": "'PACKET_MR_PROMISC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "netpacket/packet.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: netpacket/packet.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 241,
+   "kind": "compile",
+   "symbol": "addr",
+   "message": "storage size of 'addr' isn't known",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "error: raw.c:addr",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 244,
+   "kind": "compile",
+   "symbol": "PF_PACKET",
+   "message": "'PF_PACKET' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "error: raw.c:PF_PACKET",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 244,
+   "kind": "compile",
+   "symbol": "ETH_P_ALL",
+   "message": "'ETH_P_ALL' undeclared (first use in this function); did you mean 'ETH_P_PRP'?",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [
+    [
+     "raw.c",
+     24
+    ]
+   ],
+   "cascade_of": "linux/if_ether.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "header: linux/if_ether.h",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 255,
+   "kind": "compile",
+   "symbol": "AF_PACKET",
+   "message": "'AF_PACKET' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "error: raw.c:AF_PACKET",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 261,
+   "kind": "compile",
+   "symbol": "SO_BINDTODEVICE",
+   "message": "'SO_BINDTODEVICE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS115": "line"
+   },
+   "cause": "error: raw.c:SO_BINDTODEVICE",
+   "folded_into": "",
+   "found_by": [
+    "PS115"
+   ]
+  },
+  {
+   "path": "raw.c",
+   "line": 267,
+   "kind": "compile",
+   "symbol": "SO_PRIORITY",
+   "message": "'SO_PRIORITY' undeclared (first use in this function); did you mean 'MID_PRIORITY2'?",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: raw.c:SO_PRIORITY",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 435,
+   "kind": "compile",
+   "symbol": "ETH_P_1588",
+   "message": "'ETH_P_1588' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "linux/if_ether.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/if_ether.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 440,
+   "kind": "compile",
+   "symbol": "ETH_P_8021Q",
+   "message": "'ETH_P_8021Q' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "linux/if_ether.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/if_ether.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "raw.c",
+   "line": 489,
+   "kind": "compile",
+   "symbol": "MSG_ERRQUEUE",
+   "message": "'MSG_ERRQUEUE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "raw.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "error: raw.c:MSG_ERRQUEUE",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "rtnl.c",
+   "line": 19,
+   "kind": "header",
+   "symbol": "asm/types.h",
+   "message": "asm/types.h: No such file or directory",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: asm/types.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "rtnl.c",
+   "line": 21,
+   "kind": "header",
+   "symbol": "linux/netlink.h",
+   "message": "linux/netlink.h: No such file or directory",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "rtnl.c",
+   "line": 25,
+   "kind": "header",
+   "symbol": "linux/rtnetlink.h",
+   "message": "linux/rtnetlink.h: No such file or directory",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "rtnl.c",
+   "line": 26,
+   "kind": "header",
+   "symbol": "linux/genetlink.h",
+   "message": "linux/genetlink.h: No such file or directory",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/genetlink.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "rtnl.c",
+   "line": 55,
+   "kind": "compile",
+   "symbol": "sa",
+   "message": "storage size of 'sa' isn't known",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "error: rtnl.c:sa",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "rtnl.c",
+   "line": 59,
+   "kind": "compile",
+   "symbol": "RTNLGRP_LINK",
+   "message": "'RTNLGRP_LINK' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 86,
+   "kind": "compile",
+   "symbol": "NETLINK_ROUTE",
+   "message": "'NETLINK_ROUTE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "rtnl.c",
+   "line": 128,
+   "kind": "compile",
+   "symbol": "hdr",
+   "message": "field 'hdr' has incomplete type",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: rtnl.c:hdr",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 129,
+   "kind": "compile",
+   "symbol": "ifm",
+   "message": "field 'ifm' has incomplete type",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: rtnl.c:ifm",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 136,
+   "kind": "compile",
+   "symbol": "NLMSG_LENGTH",
+   "message": "implicit declaration of function 'NLMSG_LENGTH' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 137,
+   "kind": "compile",
+   "symbol": "RTM_GETLINK",
+   "message": "'RTM_GETLINK' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 138,
+   "kind": "compile",
+   "symbol": "NLM_F_REQUEST",
+   "message": "'NLM_F_REQUEST' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 162,
+   "kind": "compile",
+   "symbol": "__u8",
+   "message": "unknown type name '__u8'",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "asm/types.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: asm/types.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 164,
+   "kind": "compile",
+   "symbol": ")",
+   "message": "expected expression before ')' token",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: rtnl.c:)",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 167,
+   "kind": "compile",
+   "symbol": "__u16",
+   "message": "unknown type name '__u16'",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "asm/types.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: asm/types.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 172,
+   "kind": "compile",
+   "symbol": "__u32",
+   "message": "unknown type name '__u32'",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "asm/types.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: asm/types.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 179,
+   "kind": "compile",
+   "symbol": "RTA_DATA",
+   "message": "implicit declaration of function 'RTA_DATA' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 187,
+   "kind": "compile",
+   "symbol": "RTA_OK",
+   "message": "implicit declaration of function 'RTA_OK'; did you mean 'R_OK'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 188,
+   "kind": "compile",
+   "symbol": "rtattr",
+   "message": "invalid use of undefined type 'struct rtattr'",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 191,
+   "kind": "compile",
+   "symbol": "RTA_NEXT",
+   "message": "implicit declaration of function 'RTA_NEXT'; did you mean 'TAILQ_NEXT'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 203,
+   "kind": "compile",
+   "symbol": "RTA_PAYLOAD",
+   "message": "implicit declaration of function 'RTA_PAYLOAD' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 208,
+   "kind": "compile",
+   "symbol": "IFLA_INFO_MAX",
+   "message": "'IFLA_INFO_MAX' undeclared (first use in this function); did you mean 'IFLA_BOND_MAX'?",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 216,
+   "kind": "compile",
+   "symbol": "IFLA_INFO_KIND",
+   "message": "'IFLA_INFO_KIND' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 220,
+   "kind": "compile",
+   "symbol": "IFLA_INFO_DATA",
+   "message": "'IFLA_INFO_DATA' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 237,
+   "kind": "compile",
+   "symbol": "IFLA_MAX",
+   "message": "'IFLA_MAX' undeclared (first use in this function); did you mean 'AF_MAX'?",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 288,
+   "kind": "compile",
+   "symbol": "NLMSG_OK",
+   "message": "implicit declaration of function 'NLMSG_OK' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 288,
+   "kind": "compile",
+   "symbol": "NLMSG_NEXT",
+   "message": "implicit declaration of function 'NLMSG_NEXT'; did you mean 'SLIST_NEXT'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 289,
+   "kind": "compile",
+   "symbol": "nlmsghdr",
+   "message": "invalid use of undefined type 'struct nlmsghdr'",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 289,
+   "kind": "compile",
+   "symbol": "RTM_NEWLINK",
+   "message": "'RTM_NEWLINK' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 292,
+   "kind": "compile",
+   "symbol": "NLMSG_DATA",
+   "message": "implicit declaration of function 'NLMSG_DATA'; did you mean 'CMSG_DATA'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 293,
+   "kind": "compile",
+   "symbol": "ifinfomsg",
+   "message": "invalid use of undefined type 'struct ifinfomsg'",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 300,
+   "kind": "compile",
+   "symbol": "IFLA_RTA",
+   "message": "implicit declaration of function 'IFLA_RTA' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 301,
+   "kind": "compile",
+   "symbol": "IFLA_PAYLOAD",
+   "message": "implicit declaration of function 'IFLA_PAYLOAD' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 303,
+   "kind": "compile",
+   "symbol": "IFLA_LINKINFO",
+   "message": "'IFLA_LINKINFO' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 316,
+   "kind": "compile",
+   "symbol": "daddr",
+   "message": "storage size of 'daddr' isn't known",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "error: rtnl.c:daddr",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "rtnl.c",
+   "line": 327,
+   "kind": "compile",
+   "symbol": "GENL_HDRLEN",
+   "message": "'GENL_HDRLEN' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/genetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/genetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 332,
+   "kind": "compile",
+   "symbol": "genlmsghdr",
+   "message": "invalid use of undefined type 'struct genlmsghdr'",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/genetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/genetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 338,
+   "kind": "compile",
+   "symbol": "RTA_LENGTH",
+   "message": "implicit declaration of function 'RTA_LENGTH' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/rtnetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/rtnetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 339,
+   "kind": "compile",
+   "symbol": "NLMSG_ALIGN",
+   "message": "implicit declaration of function 'NLMSG_ALIGN' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 352,
+   "kind": "compile",
+   "symbol": "CTRL_ATTR_MAX",
+   "message": "'CTRL_ATTR_MAX' undeclared (first use in this function); did you mean 'TEAM_ATTR_MAX'?",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/genetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/genetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 358,
+   "kind": "compile",
+   "symbol": "GENL_ID_CTRL",
+   "message": "'GENL_ID_CTRL' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/genetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/genetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 358,
+   "kind": "compile",
+   "symbol": "CTRL_CMD_GETFAMILY",
+   "message": "'CTRL_CMD_GETFAMILY' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/genetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/genetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 359,
+   "kind": "compile",
+   "symbol": "CTRL_ATTR_FAMILY_NAME",
+   "message": "'CTRL_ATTR_FAMILY_NAME' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/genetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/genetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 369,
+   "kind": "compile",
+   "symbol": "NLMSG_ERROR",
+   "message": "'NLMSG_ERROR' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 373,
+   "kind": "compile",
+   "symbol": "NLMSG_PAYLOAD",
+   "message": "implicit declaration of function 'NLMSG_PAYLOAD' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 375,
+   "kind": "compile",
+   "symbol": "CTRL_ATTR_FAMILY_ID",
+   "message": "'CTRL_ATTR_FAMILY_ID' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/genetlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/genetlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 423,
+   "kind": "compile",
+   "symbol": "NETLINK_GENERIC",
+   "message": "'NETLINK_GENERIC' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 478,
+   "kind": "compile",
+   "symbol": "__s32",
+   "message": "'__s32' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "asm/types.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: asm/types.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 494,
+   "kind": "compile",
+   "symbol": "attr",
+   "message": "field 'attr' has incomplete type",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "rtnl.c",
+   "line": 516,
+   "kind": "compile",
+   "symbol": "NLA_F_NESTED",
+   "message": "'NLA_F_NESTED' undeclared (first use in this function); did you mean 'NLA_NESTED'?",
+   "libs": [],
+   "unit": "rtnl.c",
+   "via": [],
+   "cascade_of": "linux/netlink.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/netlink.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sad_nettle.c",
+   "line": 60,
+   "kind": "compile",
+   "symbol": "const struct nettle_mac",
+   "message": "invalid use of undefined type 'const struct nettle_mac'",
+   "libs": [],
+   "unit": "sad_nettle.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: sad_nettle.c:const struct nettle_mac",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "serial.c",
+   "line": 45,
+   "kind": "compile",
+   "symbol": "CRTSCTS",
+   "message": "'CRTSCTS' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "serial.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS224": "line"
+   },
+   "cause": "error: serial.c:CRTSCTS",
+   "folded_into": "",
+   "found_by": [
+    "PS224"
+   ]
+  },
+  {
+   "path": "serial.c",
+   "line": 93,
+   "kind": "compile",
+   "symbol": "B230400",
+   "message": "'B230400' undeclared (first use in this function); did you mean 'B2400'?",
+   "libs": [],
+   "unit": "serial.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS228": "line"
+   },
+   "cause": "error: serial.c:B230400",
+   "folded_into": "",
+   "found_by": [
+    "PS228"
+   ]
+  },
+  {
+   "path": "serial.c",
+   "line": 96,
+   "kind": "compile",
+   "symbol": "B460800",
+   "message": "'B460800' undeclared (first use in this function); did you mean 'B76800'?",
+   "libs": [],
+   "unit": "serial.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS228": "line"
+   },
+   "cause": "error: serial.c:B460800",
+   "folded_into": "",
+   "found_by": [
+    "PS228"
+   ]
+  },
+  {
+   "path": "serial.c",
+   "line": 99,
+   "kind": "compile",
+   "symbol": "B921600",
+   "message": "'B921600' undeclared (first use in this function); did you mean 'B9600'?",
+   "libs": [],
+   "unit": "serial.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS228": "line"
+   },
+   "cause": "error: serial.c:B921600",
+   "folded_into": "",
+   "found_by": [
+    "PS228"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 22,
+   "kind": "header",
+   "symbol": "linux/net_tstamp.h",
+   "message": "linux/net_tstamp.h: No such file or directory",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 23,
+   "kind": "header",
+   "symbol": "linux/sockios.h",
+   "message": "linux/sockios.h: No such file or directory",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/sockios.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 24,
+   "kind": "header",
+   "symbol": "linux/ethtool.h",
+   "message": "linux/ethtool.h: No such file or directory",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ethtool.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 52,
+   "kind": "compile",
+   "symbol": "sizeof",
+   "message": "invalid application of 'sizeof' to incomplete type 'struct hwtstamp_config'",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 63,
+   "kind": "compile",
+   "symbol": "cfg",
+   "message": "storage size of 'cfg' isn't known",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: sk.c:cfg",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 95,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_ALL",
+   "message": "'HWTSTAMP_FILTER_ALL' undeclared (first use in this function); did you mean 'HWTS_FILTER_FULL'?",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 96,
+   "kind": "compile",
+   "symbol": "SIOCSHWTSTAMP",
+   "message": "'SIOCSHWTSTAMP' undeclared (first use in this function); did you mean 'SIOCGHWTSTAMP'?",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/sockios.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/sockios.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 119,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_SOME",
+   "message": "'HWTSTAMP_FILTER_SOME' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 162,
+   "kind": "compile",
+   "symbol": "ifreq",
+   "message": "'struct ifreq' has no member named 'ifr_ifindex'",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS230": "line"
+   },
+   "cause": "error: sk.c:ifreq",
+   "folded_into": "",
+   "found_by": [
+    "PS230"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 168,
+   "kind": "compile",
+   "symbol": "SO_TIMESTAMPNS",
+   "message": "'SO_TIMESTAMPNS' undeclared (first use in this function); did you mean 'SO_TIMESTAMP'?",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: sk.c:SO_TIMESTAMPNS",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 352,
+   "kind": "compile",
+   "symbol": "SIOCGIFHWADDR",
+   "message": "'SIOCGIFHWADDR' undeclared (first use in this function); did you mean 'SIOCGIFADDR'?",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/sockios.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/sockios.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 377,
+   "kind": "compile",
+   "symbol": "AF_PACKET",
+   "message": "'AF_PACKET' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "error: sk.c:AF_PACKET",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 439,
+   "kind": "compile",
+   "symbol": "MSG_ERRQUEUE",
+   "message": "'MSG_ERRQUEUE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "error: sk.c:MSG_ERRQUEUE",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 469,
+   "kind": "compile",
+   "symbol": "SO_TIMESTAMPING",
+   "message": "'SO_TIMESTAMPING' undeclared (first use in this function); did you mean 'SO_TIMESTAMP'?",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "error: sk.c:SO_TIMESTAMPING",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 563,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_TX_ON",
+   "message": "'HWTSTAMP_TX_ON' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 568,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_TX_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_TX_SOFTWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 569,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RX_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_RX_SOFTWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 570,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_SOFTWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 575,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_TX_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 576,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RX_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_RX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 577,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RAW_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_RAW_HARDWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "sk.c",
+   "line": 582,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_SYS_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_SYS_HARDWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 589,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_EVENT",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_EVENT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 592,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_TX_OFF",
+   "message": "'HWTSTAMP_TX_OFF' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 608,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_L4_EVENT",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_L4_EVENT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sk.c",
+   "line": 611,
+   "kind": "compile",
+   "symbol": "HWTSTAMP_FILTER_PTP_V2_L2_EVENT",
+   "message": "'HWTSTAMP_FILTER_PTP_V2_L2_EVENT' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "sk.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "sysoff.c",
+   "line": 24,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "sysoff.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "sysoff.c",
+   "line": 41,
+   "kind": "compile",
+   "symbol": "ptp_clock_time",
+   "message": "invalid use of undefined type 'struct ptp_clock_time'",
+   "libs": [],
+   "unit": "sysoff.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "timemaster.c",
+   "line": 27,
+   "kind": "header",
+   "symbol": "linux/net_tstamp.h",
+   "message": "linux/net_tstamp.h: No such file or directory",
+   "libs": [],
+   "unit": "timemaster.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "timemaster.c",
+   "line": 796,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_TX_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "timemaster.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "timemaster.c",
+   "line": 796,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RX_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_RX_HARDWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "timemaster.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "timemaster.c",
+   "line": 797,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RAW_HARDWARE",
+   "message": "'SOF_TIMESTAMPING_RAW_HARDWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "timemaster.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "timemaster.c",
+   "line": 798,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_TX_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_TX_SOFTWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "timemaster.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "timemaster.c",
+   "line": 798,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_RX_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_RX_SOFTWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "timemaster.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "timemaster.c",
+   "line": 799,
+   "kind": "compile",
+   "symbol": "SOF_TIMESTAMPING_SOFTWARE",
+   "message": "'SOF_TIMESTAMPING_SOFTWARE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "timemaster.c",
+   "via": [],
+   "cascade_of": "linux/net_tstamp.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "header: linux/net_tstamp.h",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "tlv.c",
+   "line": 407,
+   "kind": "compile",
+   "symbol": "__le64_to_cpu",
+   "message": "implicit declaration of function '__le64_to_cpu' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "tlv.c",
+   "via": [],
+   "cascade_of": "asm/byteorder.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: asm/byteorder.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "tlv.c",
+   "line": 624,
+   "kind": "compile",
+   "symbol": "__cpu_to_le64",
+   "message": "implicit declaration of function '__cpu_to_le64' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "tlv.c",
+   "via": [],
+   "cascade_of": "asm/byteorder.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: asm/byteorder.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "transport.c",
+   "line": 76,
+   "kind": "compile",
+   "symbol": "MSG_ERRQUEUE",
+   "message": "'MSG_ERRQUEUE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "transport.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "error: transport.c:MSG_ERRQUEUE",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "ts2phc_generic_pps_source.c",
+   "line": 40,
+   "kind": "compile",
+   "symbol": "sizeof",
+   "message": "invalid application of 'sizeof' to incomplete type 'struct timex'",
+   "libs": [],
+   "unit": "ts2phc_generic_pps_source.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_generic_pps_source.c",
+   "line": 41,
+   "kind": "compile",
+   "symbol": "adjtimex",
+   "message": "implicit declaration of function 'adjtimex' [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "ts2phc_generic_pps_source.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_generic_pps_source.c",
+   "line": 61,
+   "kind": "compile",
+   "symbol": "ntx",
+   "message": "storage size of 'ntx' isn't known",
+   "libs": [],
+   "unit": "ts2phc_generic_pps_source.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: ts2phc_generic_pps_source.c:ntx",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_generic_pps_source.c",
+   "line": 95,
+   "kind": "compile",
+   "symbol": "STA_NANO",
+   "message": "'STA_NANO' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "ts2phc_generic_pps_source.c",
+   "via": [],
+   "cascade_of": "sys/timex.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timex.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_nmea_pps_source.c",
+   "line": 92,
+   "kind": "compile",
+   "symbol": "CLOCK_MONOTONIC_RAW",
+   "message": "'CLOCK_MONOTONIC_RAW' undeclared (first use in this function); did you mean 'CLOCK_MONOTONIC'?",
+   "libs": [],
+   "unit": "ts2phc_nmea_pps_source.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: sys/timerfd.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_phc_pps_source.c",
+   "line": 6,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "ts2phc_phc_pps_source.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "ts2phc_phc_pps_source.c",
+   "line": 29,
+   "kind": "compile",
+   "symbol": "perout_request",
+   "message": "storage size of 'perout_request' isn't known",
+   "libs": [],
+   "unit": "ts2phc_phc_pps_source.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: ts2phc_phc_pps_source.c:perout_request",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 137,
+   "kind": "compile",
+   "symbol": "PTP_PEROUT_REQUEST",
+   "message": "'PTP_PEROUT_REQUEST' undeclared (first use in this function); did you mean 'PTP_PEROUT_REQUEST2'?",
+   "libs": [],
+   "unit": "ts2phc_phc_pps_source.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_pps_sink.c",
+   "line": 8,
+   "kind": "header",
+   "symbol": "linux/ptp_clock.h",
+   "message": "linux/ptp_clock.h: No such file or directory",
+   "libs": [],
+   "unit": "ts2phc_pps_sink.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "ts2phc_pps_sink.c",
+   "line": 122,
+   "kind": "compile",
+   "symbol": "event",
+   "message": "storage size of 'event' isn't known",
+   "libs": [],
+   "unit": "ts2phc_pps_sink.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: ts2phc_pps_sink.c:event",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_pps_sink.c",
+   "line": 153,
+   "kind": "compile",
+   "symbol": "extts",
+   "message": "storage size of 'extts' isn't known",
+   "libs": [],
+   "unit": "ts2phc_pps_sink.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "error: ts2phc_pps_sink.c:extts",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "missing.h",
+   "line": 130,
+   "kind": "compile",
+   "symbol": "PTP_EXTTS_REQUEST",
+   "message": "'PTP_EXTTS_REQUEST' undeclared (first use in this function); did you mean 'PTP_EXTTS_REQUEST2'?",
+   "libs": [],
+   "unit": "ts2phc_pps_sink.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_pps_sink.c",
+   "line": 285,
+   "kind": "compile",
+   "symbol": "PTP_RISING_EDGE",
+   "message": "'PTP_RISING_EDGE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "ts2phc_pps_sink.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_pps_sink.c",
+   "line": 285,
+   "kind": "compile",
+   "symbol": "PTP_FALLING_EDGE",
+   "message": "'PTP_FALLING_EDGE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "ts2phc_pps_sink.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "ts2phc_pps_sink.c",
+   "line": 347,
+   "kind": "compile",
+   "symbol": "PTP_ENABLE_FEATURE",
+   "message": "'PTP_ENABLE_FEATURE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "ts2phc_pps_sink.c",
+   "via": [],
+   "cascade_of": "linux/ptp_clock.h",
+   "cleared_by_qnx_source": false,
+   "credit": {},
+   "cause": "header: linux/ptp_clock.h",
+   "folded_into": "",
+   "found_by": []
+  },
+  {
+   "path": "udp.c",
+   "line": 119,
+   "kind": "compile",
+   "symbol": "SO_BINDTODEVICE",
+   "message": "'SO_BINDTODEVICE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "udp.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS115": "line"
+   },
+   "cause": "error: udp.c:SO_BINDTODEVICE",
+   "folded_into": "",
+   "found_by": [
+    "PS115"
+   ]
+  },
+  {
+   "path": "udp.c",
+   "line": 270,
+   "kind": "compile",
+   "symbol": "MSG_ERRQUEUE",
+   "message": "'MSG_ERRQUEUE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "udp.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "error: udp.c:MSG_ERRQUEUE",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "udp6.c",
+   "line": 80,
+   "kind": "compile",
+   "symbol": "IPV6_ADD_MEMBERSHIP",
+   "message": "'IPV6_ADD_MEMBERSHIP' undeclared (first use in this function); did you mean 'IP_ADD_MEMBERSHIP'?",
+   "libs": [],
+   "unit": "udp6.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS238": "line"
+   },
+   "cause": "error: udp6.c:IPV6_ADD_MEMBERSHIP",
+   "folded_into": "",
+   "found_by": [
+    "PS238"
+   ]
+  },
+  {
+   "path": "udp6.c",
+   "line": 130,
+   "kind": "compile",
+   "symbol": "SO_BINDTODEVICE",
+   "message": "'SO_BINDTODEVICE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "udp6.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS115": "line"
+   },
+   "cause": "error: udp6.c:SO_BINDTODEVICE",
+   "folded_into": "",
+   "found_by": [
+    "PS115"
+   ]
+  },
+  {
+   "path": "udp6.c",
+   "line": 281,
+   "kind": "compile",
+   "symbol": "MSG_ERRQUEUE",
+   "message": "'MSG_ERRQUEUE' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "udp6.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS232": "line"
+   },
+   "cause": "error: udp6.c:MSG_ERRQUEUE",
+   "folded_into": "",
+   "found_by": [
+    "PS232"
+   ]
+  },
+  {
+   "path": "unicast_service.c",
+   "line": 264,
+   "kind": "compile",
+   "symbol": "timerfd_settime",
+   "message": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]",
+   "libs": [],
+   "unit": "unicast_service.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "folded_into": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "unicast_service.c",
+   "line": 264,
+   "kind": "compile",
+   "symbol": "TFD_TIMER_ABSTIME",
+   "message": "'TFD_TIMER_ABSTIME' undeclared (first use in this function); did you mean 'TIMER_ABSTIME'?",
+   "libs": [],
+   "unit": "unicast_service.c",
+   "via": [],
+   "cascade_of": "sys/timerfd.h",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS104": "line"
+   },
+   "cause": "header: sys/timerfd.h",
+   "folded_into": "",
+   "found_by": [
+    "PS104"
+   ]
+  },
+  {
+   "path": "util.c",
+   "line": 21,
+   "kind": "header",
+   "symbol": "linux/limits.h",
+   "message": "linux/limits.h: No such file or directory",
+   "libs": [],
+   "unit": "util.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS111": "line"
+   },
+   "cause": "header: linux/limits.h",
+   "folded_into": "",
+   "found_by": [
+    "PS111"
+   ]
+  },
+  {
+   "path": "util.c",
+   "line": 321,
+   "kind": "compile",
+   "symbol": "AF_PACKET",
+   "message": "'AF_PACKET' undeclared (first use in this function)",
+   "libs": [],
+   "unit": "util.c",
+   "via": [],
+   "cascade_of": "",
+   "cleared_by_qnx_source": false,
+   "credit": {
+    "PS112": "line"
+   },
+   "cause": "error: util.c:AF_PACKET",
+   "folded_into": "",
+   "found_by": [
+    "PS112"
+   ]
+  }
+ ],
+ "missing_dependencies": [
+  "gnutls/crypto.h (libgnutls28-dev on the host)",
+  "nettle/hmac.h (nettle-dev on the host)",
+  "nettle/memops.h (nettle-dev on the host)",
+  "nettle/nettle-meta.h (nettle-dev on the host)"
+ ],
+ "findings": [
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "address.h",
+   "line": 24,
+   "column": 1,
+   "end_line": 25,
+   "snippet": "#include <netpacket/packet.h>",
+   "message": "`netpacket/packet.h` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "netpacket/packet.h",
+   "guard": [
+    "!defined(HAVE_ADDRESS_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "netpacket/packet.h: No such file or directory"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "address.h",
+   "line": 33,
+   "column": 10,
+   "end_line": 33,
+   "snippet": "struct sockaddr_ll sll;",
+   "message": "`sockaddr_ll` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "sockaddr_ll",
+   "guard": [
+    "!defined(HAVE_ADDRESS_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "field 'sll' has incomplete type"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "clock.c",
+   "line": 21,
+   "column": 1,
+   "end_line": 22,
+   "snippet": "#include <linux/net_tstamp.h>",
+   "message": "`<linux/net_tstamp.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/net_tstamp.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/net_tstamp.h: No such file or directory"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "clock.c",
+   "line": 1060,
+   "column": 4,
+   "end_line": 1060,
+   "snippet": "SOF_TIMESTAMPING_SOFTWARE;",
+   "message": "`SOF_TIMESTAMPING_SOFTWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_SOFTWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_SOFTWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "clock.c",
+   "line": 1063,
+   "column": 21,
+   "end_line": 1063,
+   "snippet": "required_modes |= SOF_TIMESTAMPING_TX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_TX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_TX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "clock.c",
+   "line": 1064,
+   "column": 4,
+   "end_line": 1064,
+   "snippet": "SOF_TIMESTAMPING_RX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_RX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_RX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_RX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "clock.c",
+   "line": 1070,
+   "column": 21,
+   "end_line": 1070,
+   "snippet": "required_modes |= SOF_TIMESTAMPING_TX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_TX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_TX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "clock.c",
+   "line": 1071,
+   "column": 4,
+   "end_line": 1071,
+   "snippet": "SOF_TIMESTAMPING_RX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_RX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_RX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_RX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "clock.c",
+   "line": 1072,
+   "column": 4,
+   "end_line": 1072,
+   "snippet": "SOF_TIMESTAMPING_RAW_HARDWARE;",
+   "message": "`SOF_TIMESTAMPING_RAW_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_RAW_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_RAW_HARDWARE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "config.c",
+   "line": 22,
+   "column": 1,
+   "end_line": 23,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS403",
+   "severity": "warning",
+   "path": "config.c",
+   "line": 379,
+   "column": 42,
+   "end_line": 379,
+   "snippet": "GLOB_ITEM_STR(\"ts2phc.nmea_serialport\", \"/dev/ttyS0\"),",
+   "message": "`/dev/ttyS0` is a Linux device name; QNX drivers register their own paths.",
+   "symbol": "/dev/ttyS0",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make the path configurable.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "hwstamp_ctl.c",
+   "line": 28,
+   "column": 1,
+   "end_line": 29,
+   "snippet": "#include <linux/net_tstamp.h>",
+   "message": "`<linux/net_tstamp.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/net_tstamp.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/net_tstamp.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "hwstamp_ctl.c",
+   "line": 29,
+   "column": 1,
+   "end_line": 30,
+   "snippet": "#include <linux/sockios.h>",
+   "message": "`<linux/sockios.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/sockios.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/sockios.h: No such file or directory"
+  },
+  {
+   "rule": "PS604",
+   "severity": "warning",
+   "path": "hwstamp_ctl.c",
+   "line": 138,
+   "column": 1,
+   "end_line": 138,
+   "snippet": "fd = socket(PF_INET, SOCK_DGRAM, IPPROTO_UDP);",
+   "message": "Sources call `socket`, but no build file links libsocket; QNX keeps the sockets API out of libc.",
+   "symbol": "socket",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it on their own.",
+   "status": "not compiled"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "missing.h",
+   "line": 26,
+   "column": 1,
+   "end_line": 27,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [
+    "!defined(HAVE_MISSING_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "missing.h",
+   "line": 27,
+   "column": 1,
+   "end_line": 28,
+   "snippet": "#include <linux/version.h>",
+   "message": "`<linux/version.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/version.h",
+   "guard": [
+    "!defined(HAVE_MISSING_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/version.h: No such file or directory"
+  },
+  {
+   "rule": "PS113",
+   "severity": "error",
+   "path": "missing.h",
+   "line": 28,
+   "column": 1,
+   "end_line": 29,
+   "snippet": "#include <sys/syscall.h>",
+   "message": "`sys/syscall.h` calls into the Linux system-call table, which QNX does not have.",
+   "symbol": "sys/syscall.h",
+   "guard": [
+    "!defined(HAVE_MISSING_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Replace each syscall(SYS_x, ...) with the libc function (gettid() exists on QNX 8.0; getrandom can be read from /dev/urandom). Kernel calls on QNX have their own API (ThreadCtl, MsgSend, ...).",
+   "status": "confirmed",
+   "compiler": "sys/syscall.h: No such file or directory"
+  },
+  {
+   "rule": "PS113",
+   "severity": "error",
+   "path": "missing.h",
+   "line": 320,
+   "column": 9,
+   "end_line": 320,
+   "snippet": "return syscall(__NR_clock_adjtime, id, tx);",
+   "message": "`syscall` calls into the Linux system-call table, which QNX does not have.",
+   "symbol": "syscall",
+   "guard": [
+    "!defined(HAVE_MISSING_H)",
+    "!defined(HAVE_CLOCK_ADJTIME)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Replace each syscall(SYS_x, ...) with the libc function (gettid() exists on QNX 8.0; getrandom can be read from /dev/urandom). Kernel calls on QNX have their own API (ThreadCtl, MsgSend, ...).",
+   "status": "confirmed",
+   "compiler": "sys/syscall.h: No such file or directory"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "missing.h",
+   "line": 521,
+   "column": 1,
+   "end_line": 522,
+   "snippet": "#include <sys/timerfd.h>",
+   "message": "`sys/timerfd.h` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "sys/timerfd.h",
+   "guard": [
+    "!defined(HAVE_MISSING_H)",
+    "!(defined(__UCLIBC__))"
+   ],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `portscout shims` writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once, link with -Wl,--wrap=close; run on the QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library (-ltimerfd) as the foot port does.",
+   "status": "confirmed",
+   "compiler": "sys/timerfd.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "msg.h",
+   "line": 26,
+   "column": 1,
+   "end_line": 27,
+   "snippet": "#include <asm/byteorder.h>",
+   "message": "`<asm/byteorder.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "asm/byteorder.h",
+   "guard": [
+    "!defined(HAVE_MSG_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "asm/byteorder.h: No such file or directory"
+  },
+  {
+   "rule": "PS123",
+   "severity": "error",
+   "path": "ntpshm.c",
+   "line": 23,
+   "column": 1,
+   "end_line": 24,
+   "snippet": "#include <sys/shm.h>",
+   "message": "`sys/shm.h` is System V IPC. QNX 8.0 ships <sys/ipc.h>, <sys/sem.h> and <sys/msg.h> (ftok() is in libc), but no <sys/shm.h> and no library defines the shm*/sem*/msg* calls.",
+   "symbol": "sys/shm.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Move to POSIX shm_open()/sem_open()/mq_open(), or link the qnx-ports libsysv-ipc-shim package, which implements the System V calls on QNX.",
+   "status": "confirmed",
+   "compiler": "sys/shm.h: No such file or directory"
+  },
+  {
+   "rule": "PS123",
+   "severity": "error",
+   "path": "ntpshm.c",
+   "line": 75,
+   "column": 2,
+   "end_line": 75,
+   "snippet": "shmdt(s->shm);",
+   "message": "`shmdt` is System V IPC. QNX 8.0 ships <sys/ipc.h>, <sys/sem.h> and <sys/msg.h> (ftok() is in libc), but no <sys/shm.h> and no library defines the shm*/sem*/msg* calls.",
+   "symbol": "shmdt",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Move to POSIX shm_open()/sem_open()/mq_open(), or link the qnx-ports libsysv-ipc-shim package, which implements the System V calls on QNX.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'shmdt' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS123",
+   "severity": "error",
+   "path": "ntpshm.c",
+   "line": 152,
+   "column": 10,
+   "end_line": 153,
+   "snippet": "shmid = shmget(SHMKEY + ntpshm_segment, sizeof (struct shmTime),",
+   "message": "`shmget` is System V IPC. QNX 8.0 ships <sys/ipc.h>, <sys/sem.h> and <sys/msg.h> (ftok() is in libc), but no <sys/shm.h> and no library defines the shm*/sem*/msg* calls.",
+   "symbol": "shmget",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Move to POSIX shm_open()/sem_open()/mq_open(), or link the qnx-ports libsysv-ipc-shim package, which implements the System V calls on QNX.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'shmget' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS123",
+   "severity": "error",
+   "path": "ntpshm.c",
+   "line": 160,
+   "column": 29,
+   "end_line": 160,
+   "snippet": "s->shm = (struct shmTime *)shmat(shmid, 0, 0);",
+   "message": "`shmat` is System V IPC. QNX 8.0 ships <sys/ipc.h>, <sys/sem.h> and <sys/msg.h> (ftok() is in libc), but no <sys/shm.h> and no library defines the shm*/sem*/msg* calls.",
+   "symbol": "shmat",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Move to POSIX shm_open()/sem_open()/mq_open(), or link the qnx-ports libsysv-ipc-shim package, which implements the System V calls on QNX.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'shmat' [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "phc.c",
+   "line": 21,
+   "column": 1,
+   "end_line": 22,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "phc2sys.c",
+   "line": 37,
+   "column": 1,
+   "end_line": 38,
+   "snippet": "#include <linux/pps.h>",
+   "message": "`<linux/pps.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/pps.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/pps.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "phc2sys.c",
+   "line": 38,
+   "column": 1,
+   "end_line": 39,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "phc_ctl.c",
+   "line": 39,
+   "column": 1,
+   "end_line": 40,
+   "snippet": "#include <linux/pps.h>",
+   "message": "`<linux/pps.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/pps.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/pps.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "phc_ctl.c",
+   "line": 40,
+   "column": 1,
+   "end_line": 41,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "port.c",
+   "line": 258,
+   "column": 9,
+   "end_line": 258,
+   "snippet": "return timerfd_settime(fd, 0, &tmo, NULL);",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `portscout shims` writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once, link with -Wl,--wrap=close; run on the QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library (-ltimerfd) as the foot port does.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "port.c",
+   "line": 268,
+   "column": 9,
+   "end_line": 268,
+   "snippet": "return timerfd_settime(fd, 0, &tmo, NULL);",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `portscout shims` writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once, link with -Wl,--wrap=close; run on the QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library (-ltimerfd) as the foot port does.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "port.c",
+   "line": 291,
+   "column": 9,
+   "end_line": 291,
+   "snippet": "return timerfd_settime(fd, 0, &tmo, NULL);",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `portscout shims` writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once, link with -Wl,--wrap=close; run on the QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library (-ltimerfd) as the foot port does.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "port.c",
+   "line": 783,
+   "column": 9,
+   "end_line": 783,
+   "snippet": "return timerfd_settime(fd, 0, &tmo, NULL);",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `portscout shims` writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once, link with -Wl,--wrap=close; run on the QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library (-ltimerfd) as the foot port does.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "port.c",
+   "line": 2056,
+   "column": 11,
+   "end_line": 2056,
+   "snippet": "fd[i] = timerfd_create(CLOCK_MONOTONIC, 0);",
+   "message": "`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_create",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `portscout shims` writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once, link with -Wl,--wrap=close; run on the QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library (-ltimerfd) as the foot port does.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_create'; did you mean 'timer_create'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "port.c",
+   "line": 3728,
+   "column": 17,
+   "end_line": 3728,
+   "snippet": "p->fault_fd = timerfd_create(CLOCK_MONOTONIC, 0);",
+   "message": "`timerfd_create` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_create",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `portscout shims` writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once, link with -Wl,--wrap=close; run on the QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library (-ltimerfd) as the foot port does.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_create'; did you mean 'timer_create'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 21,
+   "column": 1,
+   "end_line": 22,
+   "snippet": "#include <linux/filter.h>",
+   "message": "`<linux/filter.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/filter.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/filter.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 22,
+   "column": 1,
+   "end_line": 23,
+   "snippet": "#include <linux/if_ether.h>",
+   "message": "`<linux/if_ether.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/if_ether.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/if_ether.h: No such file or directory"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 25,
+   "column": 1,
+   "end_line": 26,
+   "snippet": "#include <netpacket/packet.h>",
+   "message": "`netpacket/packet.h` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "netpacket/packet.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "netpacket/packet.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 35,
+   "column": 1,
+   "end_line": 36,
+   "snippet": "#include <linux/errqueue.h>",
+   "message": "`<linux/errqueue.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/errqueue.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/errqueue.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 36,
+   "column": 1,
+   "end_line": 37,
+   "snippet": "#include <linux/net_tstamp.h>",
+   "message": "`<linux/net_tstamp.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/net_tstamp.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/net_tstamp.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 37,
+   "column": 1,
+   "end_line": 38,
+   "snippet": "#include <linux/sockios.h>",
+   "message": "`<linux/sockios.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/sockios.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/sockios.h: No such file or directory"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 241,
+   "column": 9,
+   "end_line": 241,
+   "snippet": "struct sockaddr_ll addr;",
+   "message": "`sockaddr_ll` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "sockaddr_ll",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "storage size of 'addr' isn't known"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 244,
+   "column": 14,
+   "end_line": 244,
+   "snippet": "fd = socket(PF_PACKET, SOCK_RAW, htons(ETH_P_ALL));",
+   "message": "`PF_PACKET` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "PF_PACKET",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "'PF_PACKET' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 244,
+   "column": 41,
+   "end_line": 244,
+   "snippet": "fd = socket(PF_PACKET, SOCK_RAW, htons(ETH_P_ALL));",
+   "message": "`ETH_P_ALL` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "ETH_P_ALL",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "'PF_PACKET' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 255,
+   "column": 20,
+   "end_line": 255,
+   "snippet": "addr.sll_family = AF_PACKET;",
+   "message": "`AF_PACKET` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "AF_PACKET",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "'AF_PACKET' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 256,
+   "column": 28,
+   "end_line": 256,
+   "snippet": "addr.sll_protocol = htons(ETH_P_ALL);",
+   "message": "`ETH_P_ALL` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "ETH_P_ALL",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "'ETH_P_ALL' undeclared (first use in this function); did you mean 'ETH_P_PRP'?"
+  },
+  {
+   "rule": "PS115",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 261,
+   "column": 33,
+   "end_line": 261,
+   "snippet": "if (setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE, name, strlen(name))) {",
+   "message": "`SO_BINDTODEVICE` is not defined on QNX 8.0.",
+   "symbol": "SO_BINDTODEVICE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "confirmed",
+   "compiler": "'SO_BINDTODEVICE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 285,
+   "column": 25,
+   "end_line": 285,
+   "snippet": "addr->sll.sll_family = AF_PACKET;",
+   "message": "`AF_PACKET` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "AF_PACKET",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "'AF_PACKET' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "raw.c",
+   "line": 489,
+   "column": 69,
+   "end_line": 489,
+   "snippet": "return event == TRANS_EVENT ? sk_receive(fd, pkt, len, NULL, hwts, MSG_ERRQUEUE) : cnt;",
+   "message": "`MSG_ERRQUEUE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "MSG_ERRQUEUE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'MSG_ERRQUEUE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "refclock_sock.c",
+   "line": 152,
+   "column": 4,
+   "end_line": 152,
+   "snippet": "usleep(100000);",
+   "message": "`usleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "usleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 19,
+   "column": 1,
+   "end_line": 20,
+   "snippet": "#include <asm/types.h>",
+   "message": "`<asm/types.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "asm/types.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "asm/types.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 21,
+   "column": 1,
+   "end_line": 22,
+   "snippet": "#include <linux/netlink.h>",
+   "message": "`<linux/netlink.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/netlink.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path. Use getifaddrs() and a routing socket (AF_ROUTE) for interface and route events.",
+   "status": "confirmed",
+   "compiler": "linux/netlink.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 25,
+   "column": 1,
+   "end_line": 26,
+   "snippet": "#include <linux/rtnetlink.h>",
+   "message": "`<linux/rtnetlink.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/rtnetlink.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path. Use getifaddrs() and a routing socket (AF_ROUTE) for interface and route events.",
+   "status": "confirmed",
+   "compiler": "linux/rtnetlink.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 26,
+   "column": 1,
+   "end_line": 27,
+   "snippet": "#include <linux/genetlink.h>",
+   "message": "`<linux/genetlink.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/genetlink.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/genetlink.h: No such file or directory"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 55,
+   "column": 9,
+   "end_line": 55,
+   "snippet": "struct sockaddr_nl sa;",
+   "message": "`sockaddr_nl` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "sockaddr_nl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "storage size of 'sa' isn't known"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 58,
+   "column": 17,
+   "end_line": 58,
+   "snippet": "sa.nl_family = AF_NETLINK;",
+   "message": "`AF_NETLINK` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "AF_NETLINK",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 61,
+   "column": 14,
+   "end_line": 61,
+   "snippet": "fd = socket(AF_NETLINK, SOCK_RAW, family);",
+   "message": "`AF_NETLINK` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "AF_NETLINK",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 86,
+   "column": 17,
+   "end_line": 86,
+   "snippet": "return nl_open(NETLINK_ROUTE);",
+   "message": "`NETLINK_ROUTE` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "NETLINK_ROUTE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "'NETLINK_ROUTE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 122,
+   "column": 9,
+   "end_line": 122,
+   "snippet": "struct sockaddr_nl sa;",
+   "message": "`sockaddr_nl` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "sockaddr_nl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 133,
+   "column": 17,
+   "end_line": 133,
+   "snippet": "sa.nl_family = AF_NETLINK;",
+   "message": "`AF_NETLINK` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "AF_NETLINK",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 240,
+   "column": 9,
+   "end_line": 240,
+   "snippet": "struct sockaddr_nl sa;",
+   "message": "`sockaddr_nl` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "sockaddr_nl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 316,
+   "column": 9,
+   "end_line": 316,
+   "snippet": "struct sockaddr_nl daddr;",
+   "message": "`sockaddr_nl` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "sockaddr_nl",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "storage size of 'daddr' isn't known"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "rtnl.c",
+   "line": 323,
+   "column": 20,
+   "end_line": 323,
+   "snippet": "daddr.nl_family = AF_NETLINK;",
+   "message": "`AF_NETLINK` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "AF_NETLINK",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "not confirmed"
+  },
+  {
+   "rule": "PS224",
+   "severity": "error",
+   "path": "serial.c",
+   "line": 45,
+   "column": 20,
+   "end_line": 45,
+   "snippet": "nterm.c_cflag |= CRTSCTS;",
+   "message": "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW.",
+   "symbol": "CRTSCTS",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `portscout shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'CRTSCTS' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS228",
+   "severity": "error",
+   "path": "serial.c",
+   "line": 93,
+   "column": 10,
+   "end_line": 93,
+   "snippet": "baud = B230400;",
+   "message": "`B230400` is not defined on QNX 8.0: <termios.h> stops at B115200.",
+   "symbol": "B230400",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "QNX's speed_t is the baud rate itself (B115200 is 115200L), so pass the number: cfsetispeed(&t, 230400); cfsetospeed(&t, 230400). In a table of Bxxx constants, put the number itself for QNX, or guard each entry with #ifdef.",
+   "status": "confirmed",
+   "compiler": "'B230400' undeclared (first use in this function); did you mean 'B2400'?"
+  },
+  {
+   "rule": "PS228",
+   "severity": "error",
+   "path": "serial.c",
+   "line": 96,
+   "column": 10,
+   "end_line": 96,
+   "snippet": "baud = B460800;",
+   "message": "`B460800` is not defined on QNX 8.0: <termios.h> stops at B115200.",
+   "symbol": "B460800",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "QNX's speed_t is the baud rate itself (B115200 is 115200L), so pass the number: cfsetispeed(&t, 230400); cfsetospeed(&t, 230400). In a table of Bxxx constants, put the number itself for QNX, or guard each entry with #ifdef.",
+   "status": "confirmed",
+   "compiler": "'B460800' undeclared (first use in this function); did you mean 'B76800'?"
+  },
+  {
+   "rule": "PS228",
+   "severity": "error",
+   "path": "serial.c",
+   "line": 99,
+   "column": 10,
+   "end_line": 99,
+   "snippet": "baud = B921600;",
+   "message": "`B921600` is not defined on QNX 8.0: <termios.h> stops at B115200.",
+   "symbol": "B921600",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "QNX's speed_t is the baud rate itself (B115200 is 115200L), so pass the number: cfsetispeed(&t, 230400); cfsetospeed(&t, 230400). In a table of Bxxx constants, put the number itself for QNX, or guard each entry with #ifdef.",
+   "status": "confirmed",
+   "compiler": "'B921600' undeclared (first use in this function); did you mean 'B9600'?"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 22,
+   "column": 1,
+   "end_line": 23,
+   "snippet": "#include <linux/net_tstamp.h>",
+   "message": "`<linux/net_tstamp.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/net_tstamp.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/net_tstamp.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 23,
+   "column": 1,
+   "end_line": 24,
+   "snippet": "#include <linux/sockios.h>",
+   "message": "`<linux/sockios.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/sockios.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/sockios.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 24,
+   "column": 1,
+   "end_line": 25,
+   "snippet": "#include <linux/ethtool.h>",
+   "message": "`<linux/ethtool.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ethtool.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ethtool.h: No such file or directory"
+  },
+  {
+   "rule": "PS230",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 162,
+   "column": 9,
+   "end_line": 162,
+   "snippet": "return ifreq.ifr_ifindex;",
+   "message": "`struct ifreq` on QNX 8.0 (io-sock, BSD lineage) has no `ifr_ifindex`; the interface index field is `ifr_index` (<net/if.h>).",
+   "symbol": "ifreq.ifr_ifindex",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Use ifr_index on QNX, or `portscout shims` adds `#define ifr_ifindex ifr_index` to qnx_compat.h. if_nametoindex() also works and is portable.",
+   "status": "confirmed",
+   "compiler": "'struct ifreq' has no member named 'ifr_ifindex'"
+  },
+  {
+   "rule": "PS402",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 300,
+   "column": 34,
+   "end_line": 300,
+   "snippet": "snprintf(file_name, sizeof buf, \"/sys/class/net/%s/address\", name);",
+   "message": "`/sys/class/net/%s/address` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/net/%s/address",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 377,
+   "column": 24,
+   "end_line": 377,
+   "snippet": "mac->sll.sll_family = AF_PACKET;",
+   "message": "`AF_PACKET` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "AF_PACKET",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "'AF_PACKET' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 439,
+   "column": 15,
+   "end_line": 439,
+   "snippet": "if (flags == MSG_ERRQUEUE) {",
+   "message": "`MSG_ERRQUEUE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "MSG_ERRQUEUE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'MSG_ERRQUEUE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 464,
+   "column": 19,
+   "end_line": 464,
+   "snippet": "flags == MSG_ERRQUEUE ? \" tx timestamp \" : \" \");",
+   "message": "`MSG_ERRQUEUE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "MSG_ERRQUEUE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'MSG_ERRQUEUE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 469,
+   "column": 30,
+   "end_line": 469,
+   "snippet": "if (SOL_SOCKET == level && SO_TIMESTAMPING == type) {",
+   "message": "`SO_TIMESTAMPING` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SO_TIMESTAMPING",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SO_TIMESTAMPING' undeclared (first use in this function); did you mean 'SO_TIMESTAMP'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 570,
+   "column": 4,
+   "end_line": 570,
+   "snippet": "SOF_TIMESTAMPING_SOFTWARE;",
+   "message": "`SOF_TIMESTAMPING_SOFTWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_SOFTWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_SOFTWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 575,
+   "column": 11,
+   "end_line": 575,
+   "snippet": "flags = SOF_TIMESTAMPING_TX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_TX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_TX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 576,
+   "column": 4,
+   "end_line": 576,
+   "snippet": "SOF_TIMESTAMPING_RX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_RX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_RX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_RX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 577,
+   "column": 4,
+   "end_line": 577,
+   "snippet": "SOF_TIMESTAMPING_RAW_HARDWARE;",
+   "message": "`SOF_TIMESTAMPING_RAW_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_RAW_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_RAW_HARDWARE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 580,
+   "column": 11,
+   "end_line": 580,
+   "snippet": "flags = SOF_TIMESTAMPING_TX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_TX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_TX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 581,
+   "column": 4,
+   "end_line": 581,
+   "snippet": "SOF_TIMESTAMPING_RX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_RX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_RX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_RX_HARDWARE' undeclared (first use in this function); did you mean 'SOF_TIMESTAMPING_BIND_PHC'?"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "sk.c",
+   "line": 630,
+   "column": 33,
+   "end_line": 630,
+   "snippet": "if (setsockopt(fd, SOL_SOCKET, SO_TIMESTAMPING,",
+   "message": "`SO_TIMESTAMPING` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SO_TIMESTAMPING",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SO_TIMESTAMPING' undeclared (first use in this function); did you mean 'SO_TIMESTAMP'?"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "sysoff.c",
+   "line": 24,
+   "column": 1,
+   "end_line": 25,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "timemaster.c",
+   "line": 27,
+   "column": 1,
+   "end_line": 28,
+   "snippet": "#include <linux/net_tstamp.h>",
+   "message": "`<linux/net_tstamp.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/net_tstamp.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/net_tstamp.h: No such file or directory"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "timemaster.c",
+   "line": 796,
+   "column": 10,
+   "end_line": 796,
+   "snippet": "hw_ts = SOF_TIMESTAMPING_TX_HARDWARE | SOF_TIMESTAMPING_RX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_TX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_TX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "timemaster.c",
+   "line": 796,
+   "column": 41,
+   "end_line": 796,
+   "snippet": "hw_ts = SOF_TIMESTAMPING_TX_HARDWARE | SOF_TIMESTAMPING_RX_HARDWARE |",
+   "message": "`SOF_TIMESTAMPING_RX_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_RX_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_TX_HARDWARE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "timemaster.c",
+   "line": 797,
+   "column": 3,
+   "end_line": 797,
+   "snippet": "SOF_TIMESTAMPING_RAW_HARDWARE;",
+   "message": "`SOF_TIMESTAMPING_RAW_HARDWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_RAW_HARDWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_RAW_HARDWARE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "timemaster.c",
+   "line": 799,
+   "column": 3,
+   "end_line": 799,
+   "snippet": "SOF_TIMESTAMPING_SOFTWARE;",
+   "message": "`SOF_TIMESTAMPING_SOFTWARE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "SOF_TIMESTAMPING_SOFTWARE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'SOF_TIMESTAMPING_SOFTWARE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS402",
+   "severity": "error",
+   "path": "timemaster.c",
+   "line": 1226,
+   "column": 31,
+   "end_line": 1226,
+   "snippet": "snprintf(path, sizeof(path), \"/sys/class/ptp/ptp%d/n_vclocks\",",
+   "message": "`/sys/class/ptp/ptp%d/n_vclocks` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/ptp/ptp%d/n_vclocks",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS402",
+   "severity": "error",
+   "path": "timemaster.c",
+   "line": 1276,
+   "column": 37,
+   "end_line": 1276,
+   "snippet": "snprintf(pattern, sizeof(pattern), \"/sys/class/ptp/ptp%d/ptp[0-9]*\",",
+   "message": "`/sys/class/ptp/ptp%d/ptp[0-9]*` is a sysfs path; QNX has no sysfs.",
+   "symbol": "/sys/class/ptp/ptp%d/ptp[0-9]*",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "timemaster.c",
+   "line": 1483,
+   "column": 6,
+   "end_line": 1483,
+   "snippet": "sleep(1);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "tmv.h",
+   "line": 23,
+   "column": 1,
+   "end_line": 24,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [
+    "!defined(HAVE_TMV_H)"
+   ],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "transport.c",
+   "line": 76,
+   "column": 60,
+   "end_line": 76,
+   "snippet": "cnt = sk_receive(fda->fd[FD_EVENT], pkt, len, NULL, hwts, MSG_ERRQUEUE);",
+   "message": "`MSG_ERRQUEUE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "MSG_ERRQUEUE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'MSG_ERRQUEUE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "ts2phc_phc_pps_source.c",
+   "line": 6,
+   "column": 1,
+   "end_line": 7,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "ts2phc_pps_sink.c",
+   "line": 8,
+   "column": 1,
+   "end_line": 9,
+   "snippet": "#include <linux/ptp_clock.h>",
+   "message": "`<linux/ptp_clock.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/ptp_clock.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.",
+   "status": "confirmed",
+   "compiler": "linux/ptp_clock.h: No such file or directory"
+  },
+  {
+   "rule": "PS504",
+   "severity": "note",
+   "path": "tz2alt.c",
+   "line": 285,
+   "column": 3,
+   "end_line": 285,
+   "snippet": "sleep(period);",
+   "message": "`sleep` inside a loop drifts by the loop's own run time each cycle.",
+   "symbol": "sleep",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "knowledge",
+   "fix": "For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.",
+   "status": "not checkable"
+  },
+  {
+   "rule": "PS115",
+   "severity": "error",
+   "path": "udp.c",
+   "line": 119,
+   "column": 33,
+   "end_line": 119,
+   "snippet": "if (setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE, name, strlen(name))) {",
+   "message": "`SO_BINDTODEVICE` is not defined on QNX 8.0.",
+   "symbol": "SO_BINDTODEVICE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "confirmed",
+   "compiler": "'SO_BINDTODEVICE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "udp.c",
+   "line": 270,
+   "column": 70,
+   "end_line": 270,
+   "snippet": "return event == TRANS_EVENT ? sk_receive(fd, junk, len, NULL, hwts, MSG_ERRQUEUE) : cnt;",
+   "message": "`MSG_ERRQUEUE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "MSG_ERRQUEUE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'MSG_ERRQUEUE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS238",
+   "severity": "error",
+   "path": "udp6.c",
+   "line": 80,
+   "column": 37,
+   "end_line": 80,
+   "snippet": "err = setsockopt(fd, IPPROTO_IPV6, IPV6_ADD_MEMBERSHIP, &req, sizeof(req));",
+   "message": "`IPV6_ADD_MEMBERSHIP` is the Linux name; QNX 8.0's <netinet6/in6.h> (io-sock, BSD) has only the RFC 3493 names IPV6_JOIN_GROUP and IPV6_LEAVE_GROUP, with the same struct ipv6_mreq.",
+   "symbol": "IPV6_ADD_MEMBERSHIP",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "Use IPV6_JOIN_GROUP / IPV6_LEAVE_GROUP (they work on Linux too). `portscout shims` maps the Linux names in qnx_compat.h.",
+   "status": "confirmed",
+   "compiler": "'IPV6_ADD_MEMBERSHIP' undeclared (first use in this function); did you mean 'IP_ADD_MEMBERSHIP'?"
+  },
+  {
+   "rule": "PS115",
+   "severity": "error",
+   "path": "udp6.c",
+   "line": 130,
+   "column": 33,
+   "end_line": 130,
+   "snippet": "if (setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE, name, strlen(name))) {",
+   "message": "`SO_BINDTODEVICE` is not defined on QNX 8.0.",
+   "symbol": "SO_BINDTODEVICE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX). TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the interface's address instead.",
+   "status": "confirmed",
+   "compiler": "'SO_BINDTODEVICE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS232",
+   "severity": "error",
+   "path": "udp6.c",
+   "line": 281,
+   "column": 70,
+   "end_line": 281,
+   "snippet": "return event == TRANS_EVENT ? sk_receive(fd, junk, len, NULL, hwts, MSG_ERRQUEUE) : cnt;",
+   "message": "`MSG_ERRQUEUE` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE.",
+   "symbol": "MSG_ERRQUEUE",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING.",
+   "status": "confirmed",
+   "compiler": "'MSG_ERRQUEUE' undeclared (first use in this function)"
+  },
+  {
+   "rule": "PS104",
+   "severity": "error",
+   "path": "unicast_service.c",
+   "line": 264,
+   "column": 9,
+   "end_line": 264,
+   "snippet": "return timerfd_settime(fd, TFD_TIMER_ABSTIME, &tmo, NULL);",
+   "message": "`timerfd_settime` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors.",
+   "symbol": "timerfd_settime",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "doc",
+   "fix": "Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `portscout shims` writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once, link with -Wl,--wrap=close; run on the QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library (-ltimerfd) as the foot port does.",
+   "status": "confirmed",
+   "compiler": "implicit declaration of function 'timerfd_settime'; did you mean 'timer_settime'? [-Werror=implicit-function-declaration]"
+  },
+  {
+   "rule": "PS111",
+   "severity": "error",
+   "path": "util.c",
+   "line": 21,
+   "column": 1,
+   "end_line": 22,
+   "snippet": "#include <linux/limits.h>",
+   "message": "`<linux/limits.h>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers.",
+   "symbol": "linux/limits.h",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "corpus",
+   "fix": "Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path. Use <limits.h>.",
+   "status": "confirmed",
+   "compiler": "linux/limits.h: No such file or directory"
+  },
+  {
+   "rule": "PS112",
+   "severity": "error",
+   "path": "util.c",
+   "line": 321,
+   "column": 26,
+   "end_line": 321,
+   "snippet": "addr->sll.sll_family = AF_PACKET;",
+   "message": "`AF_PACKET` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET.",
+   "symbol": "AF_PACKET",
+   "guard": [],
+   "feature_guarded": false,
+   "confidence": "sdk",
+   "fix": "io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a rewrite of the I/O layer, not a flag change.",
+   "status": "confirmed",
+   "compiler": "'AF_PACKET' undeclared (first use in this function)"
+  }
+ ]
+}

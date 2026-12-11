@@ -1,0 +1,49 @@
+portscout verify: rtl_433 5cae16f  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 283 from CMake configured for QNX 8.0 (x86_64); qcc compiled 265, host gcc 283
+precision 9.1% per rule+file (1 of 11 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 9.1% (1 of 11); likely-optional bucket: 0 of 0 confirmed
+recall 22.4% (13 of 58 QNX-only errors); root causes 13/58 = 22.4% (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall 22.4% and 1 confirmed findings (strict: 1)
+findings: 12  confirmed 1  not confirmed 10  not compiled 0  runtime (not checkable by compiling) 0  not checkable 1
+configured scan (qcc's own macros for 329 files): 12 -> 12 findings; not confirmed 10 -> 10
+  include/mongoose.h:3943  field 'sin6' has incomplete type  [MISSED]
+  src/baseband.c:216  'M_PI_2' undeclared (first use in this function)  [MISSED]
+  src/confparse.c:40  implicit declaration of function 'stat'; did you mean 'strcat'? [-Werror=implicit-function-declarati  [MISSED]
+  src/confparse.c:48  implicit declaration of function 'access' [-Werror=implicit-function-declaration]  [MISSED]
+  src/data.c:82  'strdup' undeclared here (not in a function); did you mean 'strcmp'?  [MISSED]
+  src/devices/flex.c:597  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [MISSED]
+  src/devices/secplus_v1.c:235  implicit declaration of function 'timerclear' [-Werror=implicit-function-declaration]  [MISSED]
+  src/http_server.c:1150  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [MISSED]
+  src/mongoose.c:2803  undefined reference to 'bind': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:3201  undefined reference to 'connect': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:3889  undefined reference to 'socket': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:3893  undefined reference to 'setsockopt': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:3963  undefined reference to 'sendto': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:3984  undefined reference to 'recvfrom': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:4011  undefined reference to 'accept': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:4071  undefined reference to 'listen': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:4075  undefined reference to 'getsockname': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:4107  undefined reference to 'getsockopt': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:4418  undefined reference to 'getpeername': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:9078  undefined reference to 'recv': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/mongoose.c:9099  undefined reference to 'send': on QNX 8.0 it is in libsocket.so, not libc  [found by PS604]
+  src/output_influx.c:480  implicit declaration of function 'gethostname'; did you mean 'gethostbyname'? [-Werror=implicit-func  [MISSED]
+  src/output_mqtt.c:518  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [MISSED]
+  src/output_mqtt.c:530  implicit declaration of function 'gethostname'; did you mean 'gethostbyname'? [-Werror=implicit-func  [MISSED]
+  src/output_rtltcp.c:55  implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declarat  [MISSED]
+  src/output_rtltcp.c:289  'INET6_ADDRSTRLEN' undeclared (first use in this function); did you mean 'INET_ADDRSTRLEN'?  [MISSED]
+  src/output_rtltcp.c:441  implicit declaration of function 'sigfillset' [-Werror=implicit-function-declaration]  [MISSED]
+  src/output_rtltcp.c:442  implicit declaration of function 'pthread_sigmask' [-Werror=implicit-function-declaration]  [MISSED]
+  src/output_udp.c:56  implicit declaration of function 'close'; did you mean 'fclose'? [-Werror=implicit-function-declarat  [MISSED]
+  src/output_udp.c:240  implicit declaration of function 'gethostname'; did you mean 'gethostbyname'? [-Werror=implicit-func  [MISSED]
+  src/r_api.c:140  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [MISSED]
+  src/r_api.c:1150  implicit declaration of function 'fstat'; did you mean 'mg_stat'? [-Werror=implicit-function-declara  [MISSED]
+  src/r_api.c:1158  implicit declaration of function 'stat' [-Werror=implicit-function-declaration]  [MISSED]
+  src/r_api.c:1231  implicit declaration of function 'access'; did you mean 'accept'? [-Werror=implicit-function-declara  [MISSED]
+  src/rtl_433.c:122  implicit declaration of function 'usleep' [-Werror=implicit-function-declaration]  [MISSED]
+  src/rtl_433.c:779  'optind' undeclared (first use in this function); did you mean 'option'?  [MISSED]
+  src/rtl_433.c:780  implicit declaration of function 'getopt' [-Werror=implicit-function-declaration]  [MISSED]
+  src/rtl_433.c:781  'optopt' undeclared (first use in this function)  [MISSED]
+  src/rtl_433.c:875  'optarg' undeclared (first use in this function)  [MISSED]
+  src/rtl_433.c:962  implicit declaration of function 'strdup'; did you mean 'strcmp'? [-Werror=implicit-function-declara  [MISSED]
+  ... 18 more in the JSON/HTML report

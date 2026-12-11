@@ -1,0 +1,2 @@
+11 compile units (each file on its own (no usable build system; include paths guessed))
+qcc compiled 1/11; host gcc 10/11

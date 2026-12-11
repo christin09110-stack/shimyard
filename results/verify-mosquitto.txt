@@ -1,0 +1,8 @@
+portscout verify: mosquitto 766fa2c  (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 103 from CMake configured for QNX 8.0 (x86_64); qcc compiled 103, host gcc 103
+precision 0.0% per rule+file (0 of 2 groups)  <- headline: strict matching, likely-optional findings excluded
+  per finding 0.0% (0 of 2); likely-optional bucket: 0 of 0 confirmed
+recall n/a (0 of 0 QNX-only errors); root causes 0/0 = n/a (upper bound: cascade marking is generous)
+  the old +-2 line matching would give recall n/a and 0 confirmed findings (strict: 0)
+findings: 32  confirmed 0  not confirmed 2  not compiled 0  runtime (not checkable by compiling) 0  not checkable 30
+configured scan (qcc's own macros for 138 files): 42 -> 32 findings; not confirmed 12 -> 2

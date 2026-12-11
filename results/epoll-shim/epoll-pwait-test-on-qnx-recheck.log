@@ -1,0 +1,31 @@
+# Re-check at c6c1698, 2026-11-15 20:29 UTC: own VM $SHIMYARD_VM (SSH 2243), x86_64 QEMU, qcc -Vgcc_ntox86_64 -Wall -Werror, generated sys/epoll.h + qnx_epoll.c. 25 PASS, 0 FAIL.
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+PASS pipes
+PASS epoll_create1
+PASS ctl add a
+PASS add twice -> EEXIST
+PASS EPOLLET -> EINVAL
+PASS ctl add b oneshot
+PASS nothing ready -> 0
+PASS a readable, data.u64 kept
+PASS level-triggered: still readable
+PASS b readable
+PASS oneshot: disarmed after one report
+PASS MOD re-arms
+PASS DEL removes
+PASS DEL again -> ENOENT
+PASS pwait: SIGUSR1 blocked and pending before the wait
+     pwait: n=-1 errno=4 handler=1 0.000 s
+PASS pwait: mask applied, pending signal interrupts the wait
+PASS pwait: caller's mask restored after the wait
+PASS pwait: second pending signal also delivered
+PASS pwait NULL mask: plain timeout
+PASS blocks until another thread writes
+PASS EPOLLOUT on pipe write end
+     after close: n=1 events=0x1
+PASS writer closed -> read end reported (HUP or EOF), closed write end dropped from the set
+PASS DEL of a closed fd -> -1 (EBADF)
+PASS second set independent
+PASS reused epfd number starts empty
+ALL PASS: 0 failed
+rc=0

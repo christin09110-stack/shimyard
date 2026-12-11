@@ -1,0 +1,8 @@
+portscout verify: libmodbus-3.1.11   (qcc 12.2.0,gcc_ntox86_64, host gcc 15.2.0)
+units: 12 from autotools configured for QNX 8.0 (x86_64); qcc compiled 12, host gcc 12
+recall per root cause n/a (0 of 0 causes)  <- headline: project-wide causes counted once
+  per error n/a (0 of 0); line level only n/a (0 of 0: a finding at the symbol, line or #include)
+  -D_QNX_SOURCE probe: 0 failing units recompiled, 0 errors cleared (only those count for PS227)
+precision 0.0% per rule+file (0 of 7 groups, strict matching, likely-optional findings excluded)
+  per finding 0.0% (0 of 7); likely-optional bucket: 0 of 0 confirmed
+findings: 28  confirmed 0  not confirmed 7  not compiled 0  runtime (not checkable by compiling) 0  not checkable 21

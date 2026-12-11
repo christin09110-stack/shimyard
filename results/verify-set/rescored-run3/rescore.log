@@ -1,0 +1,8 @@
+dtach-0.9: causes 0/1, per error 0/1, line 0/1, probe {'define': '_QNX_SOURCE', 'units_recompiled': 1, 'errors_cleared': 0, 'frozen_errors_reproduced': (1, 1)}
+libevdev-1.13.3: causes 2/137, per error 2/137, line 2/137, probe {'define': '_QNX_SOURCE', 'units_recompiled': 8, 'errors_cleared': 0, 'frozen_errors_reproduced': (136, 136)}
+libgpiod-2.1.3: causes 5/15, per error 9/23, line 9/23, probe {'define': '_QNX_SOURCE', 'units_recompiled': 0, 'errors_cleared': 0, 'frozen_errors_reproduced': None}
+libmodbus-3.1.11: causes 0/0, per error 0/0, line 0/0, probe {'define': '_QNX_SOURCE', 'units_recompiled': 0, 'errors_cleared': 0, 'frozen_errors_reproduced': None}
+libuev-2.4.1: causes 6/7, per error 32/50, line 32/50, probe {'define': '_QNX_SOURCE', 'units_recompiled': 0, 'errors_cleared': 0, 'frozen_errors_reproduced': None}
+microcom-2023.09.0: causes 1/3, per error 1/8, line 1/8, probe {'define': '_QNX_SOURCE', 'units_recompiled': 1, 'errors_cleared': 0, 'frozen_errors_reproduced': (2, 2)}
+rtl_433: causes 1/2, per error 13/58, line 0/58, probe {'define': '_QNX_SOURCE', 'units_recompiled': 18, 'errors_cleared': 45, 'frozen_errors_reproduced': (45, 45)}
+tinyproxy-1.11.2: causes 0/0, per error 0/0, line 0/0, probe {'define': '_QNX_SOURCE', 'units_recompiled': 0, 'errors_cleared': 0, 'frozen_errors_reproduced': None}
