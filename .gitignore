@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+# large caches live outside the repo (INSTALL.md, "Reproducing the evaluation": $SHIMYARD_CACHE/aports, $SHIMYARD_CACHE/upstream)
+/cache/
+/out/

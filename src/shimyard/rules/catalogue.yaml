@@ -1,0 +1,1884 @@
+# shimyard rule catalogue: Linux constructs that break or change behaviour on QNX 8.0.
+#
+# Every rule says where its knowledge came from:
+#   evidence:   qnx-ports/aports patches (dev split only) where QNX engineers fixed this class
+#   docs:       QNX 8.0 documentation pages (checked to exist, 2026-11-05)
+#   confidence: corpus   = seen fixed in qnx-ports patches
+#               doc      = stated by QNX documentation
+#               skill    = stated by QNX's own qnx-agent-skills platform-facts file
+#               sdk      = checked against the installed QNX SDP 8.0 headers and libraries
+#                          (tools/sdk_audit.py, eval/sdk_audit.json)
+#               knowledge= general Linux/QNX knowledge the SDK audit cannot check (paths, behaviour)
+# missing_symbols must NOT appear in the QNX 8.0 C Library Reference index and fix_symbols
+# MUST appear in it; tests/test_catalogue.py enforces both.
+#
+# Effort is in "porting points": setup is paid once per project when the rule fires at all,
+# per_file once per affected file. Calibrated on the dev split (see eval/).
+
+version: 1
+docs_base:
+  porting_guide: &pg https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html
+  shim_guide: &shim https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html
+  issues_guide: &issues https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Issues.html
+  mig_kernel: &migk https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/kernel.html
+  mig_capps: &migc https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/c_apps.html
+  mig_bsps: &migb https://www.qnx.com/developers/docs/8.0/com.qnx.doc.qnxsdp.migration/topic/bsps.html
+  disc_kernel: &disck https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.discontinuation_notice/topic/kernel.html
+  disc_general: &discg https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.discontinuation_notice/topic/general.html
+  disc_api: &disca https://www.qnx.com/developers/docs/relnotes8.0/com.qnx.doc.discontinuation_notice/topic/API.html
+
+rules:
+
+# ---------------------------------------------------------------- Linux kernel interfaces
+- id: PS101
+  name: epoll
+  title: epoll is not part of QNX libc
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 6, per_file: 2}
+  match:
+    includes: [sys/epoll.h]
+    calls: [epoll_create, epoll_create1, epoll_ctl, epoll_wait]
+  message: "`{symbol}` is a Linux kernel interface; QNX 8.0 has no native epoll."
+  fix: >-
+    To keep the code as is, run `shimyard shims`: it writes sys/epoll.h and qnx_epoll.c, an
+    epoll on ionotify() and pulses that needs no extra library (create/create1, ctl, wait,
+    pwait, EPOLLONESHOT, EPOLLET as real edges; --epoll-backend poll writes a level-triggered
+    poll() version). The qnx-ports epoll library (github.com/qnx-ports/epoll) is the
+    other route, but -lepoll is not in the SDP 8.0 SDK; build it from qnx-ports first. For a few
+    descriptors poll() or select() is simpler; for a native design, arm descriptors with
+    ionotify() and receive pulses on a channel.
+  fix_symbols: [poll, select, ionotify]
+  missing_symbols: [epoll_create, epoll_create1, epoll_ctl, epoll_wait]
+  docs: [*pg, https://github.com/qnx-ports/epoll]
+  evidence: [aports:extra/aws-c-io/0001-add-qnx-build.patch, aports:extra/foot/qnx_fix.patch]
+  confidence: corpus
+
+- id: PS102
+  name: epoll-beyond-shim
+  title: epoll features the qnx-ports library does not provide
+  category: linux-kernel-api
+  severity: warning
+  effort: {setup: 2, per_file: 1}
+  match:
+    symbols: [EPOLLET, EPOLLONESHOT, EPOLLRDHUP, EPOLLEXCLUSIVE, EPOLLWAKEUP]
+    calls: [epoll_pwait, epoll_pwait2]
+    # level-triggered delivery of a writable socket: epoll_wait returns at once on every call
+    mask_combo:
+      all: [EPOLLET, EPOLLOUT]
+      none: [EPOLLONESHOT]
+      message: "`EPOLLOUT | EPOLLET` without `EPOLLONESHOT`: the qnx-ports epoll library and shimyard's `--epoll-backend poll` are level-triggered, so a writable socket stays ready and epoll_wait returns at once on every call (a busy loop). The default shim (ionotify) delivers a real edge."
+  message: "`{symbol}` is not provided by the qnx-ports epoll library (it defines level-triggered IN/OUT/PRI/ERR/HUP only)."
+  fix: >-
+    The epoll that `shimyard shims` writes handles EPOLLONESHOT, epoll_pwait() and EPOLLRDHUP (reported
+    with a peer hang-up). Its default backend arms each descriptor with ionotify() and delivers EPOLLET
+    as a real edge (_NOTIFY_ACTION_EDGEARM). With `--epoll-backend poll`, EPOLLET is delivered
+    level-triggered, which an edge-triggered loop that reads to EAGAIN handles unchanged, but a mask with
+    EPOLLOUT|EPOLLET and no EPOLLONESHOT spins, since a writable socket stays ready: add EPOLLONESHOT
+    and re-arm with EPOLL_CTL_MOD, or register EPOLLOUT only while output is queued. EPOLLEXCLUSIVE needs a rewrite. With the qnx-ports
+    library, replace epoll_pwait() with sigprocmask() around epoll_wait(), as the foot port does.
+  fix_symbols: [sigprocmask]
+  missing_symbols: [epoll_pwait]
+  docs: [https://github.com/qnx-ports/epoll]
+  evidence: [aports:extra/aws-c-io/0001-add-qnx-build.patch, aports:extra/foot/qnx_fix.patch]
+  confidence: corpus
+
+- id: PS103
+  name: eventfd
+  title: eventfd has no QNX equivalent
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 4, per_file: 1.5}
+  match:
+    includes: [sys/eventfd.h]
+    calls: [eventfd, eventfd_read, eventfd_write]
+  message: "`{symbol}` is a Linux-only notification descriptor; QNX 8.0 does not provide eventfd."
+  fix: >-
+    To keep the code as is, run `shimyard shims`: it writes sys/eventfd.h and qnx_eventfd.c, a
+    counter on a pipe (EFD_SEMAPHORE, EFD_NONBLOCK, eventfd_read/write), linked with
+    -Wl,--wrap=read,--wrap=write,--wrap=close. The other routes: the qnx-ports eventfd library
+    (-leventfd, as the foot port does), QNX's shim example (gitlab.com/qnx/projects/shim-demo), or a
+    pipe for wake-ups. Inside a QNX-native design, send a pulse instead.
+  missing_symbols: [eventfd]
+  fix_symbols: [pipe, MsgSendPulse]
+  docs: [*shim, https://gitlab.com/qnx/projects/shim-demo]
+  evidence: [aports:extra/wayland/0002-fix-non-supported-tests.patch]
+  confidence: doc
+
+- id: PS104
+  name: timerfd
+  title: timerfd has no QNX equivalent
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 4, per_file: 1.5}
+  match:
+    includes: [sys/timerfd.h]
+    calls: [timerfd_create, timerfd_settime, timerfd_gettime]
+  message: "`{symbol}` is Linux-only; QNX 8.0 timers deliver events, not readable descriptors."
+  fix: >-
+    Create the timer with timer_create() and a SIGEV_PULSE event so expiry arrives as a pulse on a
+    channel (or SIGEV_SIGNAL plus sigwaitinfo()). If the code must stay fd-driven, `shimyard shims`
+    writes qnx_timerfd.h and qnx_timerfd.c, a timerfd built on exactly that (compile the .c once,
+    link with -Wl,--wrap=read,--wrap=close for Linux expiry counts and plain close(); run on the
+    QNX 8.0 target in the mavlink-router port), or link the qnx-ports timerfd shim library
+    (-ltimerfd) as the foot port does.
+  missing_symbols: [timerfd_create, timerfd_settime, timerfd_gettime]
+  fix_symbols: [timer_create, timer_settime, timer_gettime, TimerCreate]
+  docs: [*shim, https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_create.html]
+  evidence: [aports:extra/foot/qnx_fix.patch]
+  confidence: doc
+
+- id: PS105
+  name: signalfd
+  title: signalfd has no QNX equivalent
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 4, per_file: 1.5}
+  match:
+    includes: [sys/signalfd.h]
+    calls: [signalfd]
+    types: [signalfd_siginfo]
+  message: "`{symbol}` is Linux-only; QNX 8.0 cannot read signals from a descriptor."
+  fix: >-
+    Block the signals and collect them in a dedicated thread with sigwaitinfo(), forwarding them
+    through a pipe or a pulse, or use a shim.
+  missing_symbols: [signalfd]
+  fix_symbols: [sigwaitinfo, sigprocmask]
+  docs: [*shim]
+  evidence: [aports:extra/wayland/0002-fix-non-supported-tests.patch]
+  confidence: doc
+
+- id: PS106
+  runtime: true   # true at run time; compiles fine, so verify does not score it
+  name: inotify
+  title: inotify needs libfsnotify and the fsevmgr service on QNX
+  category: linux-kernel-api
+  severity: warning
+  effort: {setup: 1.5, per_file: 0.5}
+  match:
+    includes: [sys/inotify.h]
+    calls: [inotify_init, inotify_init1, inotify_add_watch, inotify_rm_watch]
+  message: "`{symbol}` exists on QNX 8.0 but lives in libfsnotify, not libc, and only works while fsevmgr is running."
+  fix: >-
+    Link with -lfsnotify. Make sure the target image starts fsevmgr and that the process can read
+    /dev/fsnotify, otherwise inotify_init() fails at runtime. inotify_qnx_ext() enables QNX-specific
+    extensions.
+  fix_symbols: [inotify_init, inotify_add_watch, inotify_qnx_ext]
+  sdk_present: [sys/inotify.h]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/inotify_init.html]
+  evidence: []
+  confidence: doc
+
+- id: PS107
+  name: prctl
+  title: prctl is Linux-only
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 1.5, per_file: 1}
+  match:
+    includes: [sys/prctl.h]
+    calls: [prctl]
+  message: "`{symbol}` is a Linux system call with no QNX counterpart."
+  fix: >-
+    Map each use: PR_SET_NAME becomes pthread_setname_np(); PR_SET_PDEATHSIG has no equivalent
+    (watch the parent from the child, or supervise with HAM); dumpable/seccomp/no_new_privs options
+    are usually dropped on QNX or replaced with procmgr_ability() and security policies.
+  missing_symbols: [prctl]
+  fix_symbols: [pthread_setname_np, procmgr_ability]
+  docs: [*pg]
+  evidence: []
+  confidence: knowledge
+
+- id: PS108
+  name: sysinfo
+  title: sysinfo / get_nprocs are glibc/Linux-only
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 1.5, per_file: 1}
+  match:
+    includes: [sys/sysinfo.h]
+    calls: [sysinfo, get_nprocs, get_nprocs_conf, get_phys_pages, get_avphys_pages]
+  message: "`{symbol}` is not available on QNX 8.0."
+  fix: >-
+    CPU count: sysconf(_SC_NPROCESSORS_ONLN), or _syspage_ptr->num_cpu from <sys/syspage.h> as the
+    OpenBLAS and WebKit ports do. Physical memory: query the memory manager with MsgSend(MEMMGR_COID,
+    _MEM_INFO) as the llama.cpp port does, or read /proc/vm/stats.
+  missing_symbols: [sysinfo, get_nprocs, get_nprocs_conf]
+  fix_symbols: [sysconf, MsgSend]
+  docs: [*pg]
+  evidence: [aports:extra/openblas/0001-add-qnx-build.patch, aports:extra/webkit2gtk-4.1/008-fix-platform-codes.patch, aports:extra/llama.cpp/0003-qnx-platform-compat.patch]
+  confidence: corpus
+
+- id: PS109
+  runtime: true   # true at run time; compiles fine, so verify does not score it
+  name: sysconf-phys-pages
+  title: sysconf(_SC_PHYS_PAGES) returns -1 on QNX
+  category: libc-difference
+  severity: warning
+  effort: {setup: 1.5, per_file: 1}
+  match:
+    symbols: [_SC_PHYS_PAGES, _SC_AVPHYS_PAGES]
+  message: "`{symbol}` compiles on QNX but sysconf() returns -1 for it, so memory sizing silently fails."
+  fix: >-
+    Add a QNX path that asks the memory manager (MsgSend to MEMMGR_COID with _MEM_INFO, see the
+    llama.cpp port) or reads /proc/vm/stats.
+  fix_symbols: [MsgSend]
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: [aports:extra/llama.cpp/0003-qnx-platform-compat.patch]
+  confidence: skill
+
+- id: PS110
+  name: cpu-affinity
+  title: Linux CPU affinity calls; QNX uses thread runmasks
+  category: rt-readiness
+  severity: error
+  effort: {setup: 2, per_file: 1}
+  match:
+    calls: [sched_setaffinity, sched_getaffinity, pthread_setaffinity_np, pthread_getaffinity_np, pthread_attr_setaffinity_np, CPU_ZERO, CPU_SET, CPU_ISSET, CPU_COUNT]
+    types: [cpu_set_t]
+  message: "`{symbol}` is the Linux affinity API; QNX pins threads with runmasks instead."
+  fix: >-
+    Use ThreadCtl(_NTO_TCTL_RUNMASK, ...) for the calling thread, or
+    _NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT so threads it creates inherit the mask. Keep the Linux
+    path under #ifdef __linux__.
+  missing_symbols: [sched_setaffinity, sched_getaffinity, pthread_setaffinity_np, pthread_getaffinity_np]
+  fix_symbols: [ThreadCtl]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/threadctl.html]
+  evidence: [aports:extra/ros2-jazzy-control/realtime_tools.patch]
+  confidence: doc
+
+- id: PS111
+  name: linux-uapi-header
+  title: Linux kernel headers (linux/*, asm/*) do not exist on QNX
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 2, per_file: 1.5}
+  match:
+    includes: ["linux/*", "asm/*", "asm-generic/*"]
+  include_notes:
+    linux/input.h: "QNX input comes from the input services (devi-*/io-hid); the Wayland ports ship a copy of input-event-codes.h for the key codes."
+    linux/input-event-codes.h: "Ship a local copy of the key-code header (MIT/GPL-with-syscall-note) as the gtk3 port does."
+    linux/i2c-dev.h: "QNX I2C masters are resource managers; open the bus device and use the DCMD_I2C_* devctl() commands."
+    linux/spi/spidev.h: "QNX SPI masters are resource managers; use the SPI framework's devctl() interface."
+    linux/gpio.h: "QNX exposes GPIO through the GPIO framework or BSP-specific resource managers, not the Linux chardev ABI."
+    linux/can.h: "Use the experimental io-sock SocketCAN module (github.com/qnx/socketcan, CAN_RAW only) or a dev-can-* resource manager."
+    linux/videodev2.h: "QNX cameras use the Sensor Framework (libcamapi), not V4L2."
+    linux/fb.h: "QNX graphics go through Screen; there is no /dev/fb0."
+    linux/netlink.h: "Use getifaddrs() and a routing socket (AF_ROUTE) for interface and route events."
+    linux/rtnetlink.h: "Use getifaddrs() and a routing socket (AF_ROUTE) for interface and route events."
+    linux/if_packet.h: "Raw link-layer frames go through BPF (/dev/bpf) on io-sock."
+    linux/limits.h: "Use <limits.h>."
+    linux/types.h: "Use <stdint.h> types."
+    linux/futex.h: "Use pthread mutexes/condvars or SyncCondvarWait()-based primitives; QNX has no futex syscall."
+    asm/termbits.h: "Linux serial ABI (termios2). On QNX use <termios.h>: cfsetispeed()/cfsetospeed() take any integer baud rate, applied by tcsetattr(); see PS124."
+    asm/termios.h: "Linux serial ABI. On QNX use <termios.h>; see PS124."
+    asm/ioctls.h: "Linux ioctl numbers (TCGETS2, TIOCGSERIAL ...). On QNX use the POSIX termios calls; see PS124."
+    linux/serial.h: "Linux serial driver structures (serial_struct, serial_rs485). QNX serial ports are devc-ser* resource managers driven through <termios.h>; see PS124."
+  message: "`<{symbol}>` is a Linux kernel UAPI header; QNX 8.0 has no linux/ or asm/ headers."
+  fix: >-
+    Guard the include and the code that needs it with #ifdef __linux__, then give QNX its own path.
+    {note}
+  docs: [*pg]
+  evidence: [aports:extra/gtk3/qnx-fix.patch, aports:extra/aws-c-io/0001-add-qnx-build.patch]
+  confidence: corpus
+
+- id: PS112
+  name: raw-link-layer-sockets
+  title: AF_PACKET and netlink sockets are Linux-only
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 5, per_file: 2}
+  match:
+    includes: [netpacket/packet.h]
+    symbols: [AF_PACKET, PF_PACKET, SOCK_PACKET, AF_NETLINK, PF_NETLINK, ETH_P_ALL, NETLINK_ROUTE]
+    types: [sockaddr_ll, sockaddr_nl]
+  message: "`{symbol}` needs Linux's packet or netlink socket families. The SDP 8.0 <sys/socket.h> defines AF_NETLINK, but the SDK ships no netlink protocol headers (no NETLINK_ROUTE, no struct sockaddr_nl) and nothing for AF_PACKET."
+  fix: >-
+    io-sock is derived from the FreeBSD stack: send and receive raw frames through BPF (/dev/bpf with
+    BIOCSETIF), and watch interfaces/routes with getifaddrs() plus a PF_ROUTE socket. This is a
+    rewrite of the I/O layer, not a flag change.
+  sdk_present: [AF_NETLINK, PF_NETLINK]
+  docs: [*pg]
+  evidence: []
+  confidence: sdk
+
+- id: PS113
+  name: raw-syscall
+  title: syscall() and SYS_* numbers are Linux ABI
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 1, per_file: 1}
+  match:
+    includes: [sys/syscall.h]
+    calls: [syscall]
+  message: "`{symbol}` calls into the Linux system-call table, which QNX does not have."
+  fix: >-
+    Replace each syscall(SYS_x, ...) with the libc function (gettid() exists on QNX 8.0; getrandom
+    can be read from /dev/urandom). Kernel calls on QNX have their own API (ThreadCtl, MsgSend, ...).
+  missing_symbols: [syscall]
+  fix_symbols: [gettid]
+  docs: [*pg]
+  evidence: [aports:extra/gtk3/qnx-fix.patch]
+  confidence: corpus
+
+- id: PS114
+  name: peer-credentials
+  title: SO_PEERCRED / struct ucred are Linux spellings
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 2, per_file: 1}
+  match:
+    symbols: [SO_PEERCRED, SCM_CREDENTIALS, SO_PASSCRED]
+    types: [ucred]
+  message: "`{symbol}` is the Linux way to read a Unix-socket peer's credentials."
+  fix: >-
+    On QNX include <sys/ucred.h> and call getsockopt(fd, SOL_LOCAL, LOCAL_PEERCRED, &xucred, &len)
+    with a struct xucred, as the wayland and dbus ports do. LOCAL_PEERCRED reports ENOTCONN for
+    socketpair() sockets.
+  docs: [*pg]
+  evidence: [aports:extra/wayland/0001-fix-missing-symbols-and-headers.patch, aports:extra/dbus/add-freebsd-cred.patch, aports:extra/gnome-keyring/qnx-build.patch]
+  fix_tokens: [sys/ucred.h, LOCAL_PEERCRED, xucred]
+  confidence: corpus
+
+- id: PS115
+  name: linux-only-socket-constants
+  title: Socket constants QNX does not define
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    symbols: [SOL_TCP, SOL_UDP, POLLRDHUP, TCP_USER_TIMEOUT, SO_BINDTODEVICE]
+  message: "`{symbol}` is not defined on QNX 8.0."
+  fix: >-
+    SOL_TCP becomes IPPROTO_TCP (fakeroot port). POLLRDHUP does not exist: drop it and detect the
+    peer hang-up by read() returning 0 (libuv port defines UV__POLLRDHUP as 0 on QNX).
+    TCP_USER_TIMEOUT and SO_BINDTODEVICE are Linux socket options: drop them on QNX or bind to the
+    interface's address instead.
+  docs: [*pg]
+  evidence: [aports:core/fakeroot/fix-qnx.patch, aports:core/libuv/qnx-support.patch]
+  confidence: corpus
+
+- id: PS116
+  name: linux-fd-syscalls
+  title: Linux-only descriptor calls
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 1, per_file: 0.75}
+  match:
+    calls: [dup3, memfd_create, sendfile, splice, tee, vmsplice, copy_file_range, fallocate, mremap, close_range, pidfd_open, pidfd_send_signal, process_vm_readv, process_vm_writev, name_to_handle_at, open_by_handle_at]
+  message: "`{symbol}` is not in the QNX 8.0 C library."
+  fix: >-
+    dup3 -> dup2() + fcntl();
+    memfd_create -> shm_open(SHM_ANON, ...); sendfile/splice/copy_file_range -> a read()/write() loop;
+    fallocate -> posix_fallocate(); mremap -> mmap a new region and copy.
+  missing_symbols: [dup3, memfd_create, sendfile, splice, fallocate, mremap]
+  fix_symbols: [fcntl, dup2, shm_open, posix_fallocate, mmap]
+  docs: [*pg]
+  evidence: []
+  confidence: knowledge
+
+- id: PS117
+  name: statfs
+  title: statfs / sys/vfs.h are Linux; QNX uses statvfs
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    includes: [sys/vfs.h, sys/statfs.h]
+    calls: [statfs, fstatfs]
+  message: "`{symbol}` is the Linux filesystem-stats API."
+  fix: Use statvfs()/fstatvfs() from <sys/statvfs.h>; note that Linux f_type magic numbers have no QNX meaning.
+  missing_symbols: [statfs, fstatfs]
+  fix_symbols: [statvfs, fstatvfs]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/statvfs.html]
+  evidence: []
+  confidence: knowledge
+
+- id: PS118
+  name: getrandom
+  title: getrandom / sys/random.h are not available
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    includes: [sys/random.h]
+    calls: [getrandom, getentropy]
+  message: "`{symbol}` is not in the QNX 8.0 C library."
+  fix: Read from /dev/urandom (served by the QNX random service), or use the TLS library's RNG.
+  missing_symbols: [getrandom, getentropy]
+  docs: [*pg]
+  evidence: []
+  confidence: knowledge
+
+- id: PS119
+  name: getauxval
+  title: getauxval() and AT_HWCAP for CPU features
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 1.5, per_file: 1}
+  match:
+    calls: [getauxval]
+    symbols: [AT_HWCAP, AT_HWCAP2]
+  message: "`{symbol}` reads the Linux auxiliary vector. QNX 8.0 has <sys/auxv.h> (auxv_t and AT_* types) but no getauxval() and no AT_HWCAP/AT_HWCAP2."
+  fix: >-
+    Read CPU features from the system page: SYSPAGE_ENTRY(cpuinfo)->flags with the
+    <sys/syspage.h> flag bits (for example AARCH32_CPU_FLAG_NEON), as the orc port does.
+  missing_symbols: [getauxval]
+  docs: [*pg]
+  evidence: [aports:extra/orc/fix-qnx-neon.patch]
+  confidence: corpus
+
+- id: PS120
+  name: linux-namespaces-and-privileges
+  title: Linux namespaces, capabilities and port I/O calls
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 4, per_file: 2}
+  match:
+    includes: [sys/capability.h, sys/personality.h, sys/fsuid.h]
+    calls: [clone, clone3, unshare, setns, personality, capget, capset, ioperm, iopl, setfsuid, setfsgid, pivot_root]
+  message: "`{symbol}` is Linux-specific privilege or namespace control."
+  fix: >-
+    Port I/O (ioperm/iopl): ThreadCtl(_NTO_TCTL_IO_LEVEL, (void *)_NTO_IO_LEVEL_1) then in8()/out8();
+    the process needs the PROCMGR_AID_IO ability. QNX 8.0 no longer recommends _NTO_TCTL_IO /
+    _NTO_TCTL_IO_PRIV. <sys/io.h> exists on QNX but is the block-I/O request header, not Linux's
+    inb()/outb(); in8()/out8() come from <hw/inout.h>. Capabilities: QNX procmgr
+    abilities (procmgr_ability()) and security policies. Namespaces and clone() have no counterpart;
+    use posix_spawn() and separate processes.
+  missing_symbols: [unshare, setns, personality, ioperm, iopl, clone]
+  fix_symbols: [ThreadCtl, in8, out8, procmgr_ability, posix_spawn]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/threadctl.html]
+  evidence: []
+  confidence: knowledge
+
+- id: PS121
+  runtime: true   # true at run time; compiles fine, so verify does not score it
+  name: socketcan
+  title: SocketCAN (CAN_RAW) needs the experimental io-sock module
+  category: linux-kernel-api
+  severity: warning
+  effort: {setup: 4, per_file: 1}
+  match:
+    symbols: [AF_CAN, PF_CAN, CAN_RAW, SOL_CAN_RAW]
+    types: [sockaddr_can]
+  message: "`{symbol}` needs SocketCAN; on QNX that is an experimental io-sock module with CAN_RAW only."
+  fix: >-
+    Load QNX's experimental io-sock SocketCAN module (github.com/qnx/socketcan), which supports
+    CAN_RAW sockets, or use a dev-can-* resource manager with its devctl() interface.
+  docs: [https://github.com/qnx/socketcan]
+  evidence: []
+  confidence: doc
+
+- id: PS125
+  runtime: true   # true at run time; compiles fine, so verify does not score it
+  name: socketcan-protocols
+  title: CAN_BCM, ISO-TP and J1939 sockets are not available on QNX
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 6, per_file: 2}
+  match:
+    symbols: [CAN_BCM, CAN_ISOTP, CAN_J1939, SOL_CAN_ISOTP, SOL_CAN_J1939]
+    types: [bcm_msg_head]
+  message: "`{symbol}` needs a SocketCAN protocol the QNX io-sock CAN module does not provide (it supports CAN_RAW only; BCM is \"not supported nor planned\")."
+  fix: >-
+    Implement the protocol in user space on top of CAN_RAW (cyclic sends from a timer_create() pulse,
+    ISO-TP or J1939 framing in a library), or leave this tool out of the QNX build.
+  docs: [https://github.com/qnx/socketcan]
+  evidence: []
+  confidence: doc
+
+- id: PS124
+  name: linux-serial-abi
+  title: Linux serial-port ABI (termios2, serial_struct, RS-485 ioctls)
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 3, per_file: 1.5}
+  match:
+    symbols: [TCGETS2, TCSETS2, TCSETSW2, TCSETSF2, BOTHER, TIOCGSERIAL, TIOCSSERIAL, ASYNC_LOW_LATENCY, TIOCGRS485, TIOCSRS485, SER_RS485_ENABLED]
+    types: [termios2, serial_struct, serial_rs485]
+  message: "`{symbol}` is part of the Linux serial driver ABI; QNX serial ports (devc-ser*) only speak POSIX termios."
+  fix: >-
+    Use struct termios from <termios.h>. Custom baud rates need no BOTHER trick on QNX: cfsetispeed() and
+    cfsetospeed() accept any integer rate and tcsetattr() rejects rates the hardware cannot do. Hardware
+    flow control is IHFLOW/OHFLOW in c_cflag. Low-latency and RS-485 modes have no POSIX spelling; check
+    what your devc-ser* driver offers.
+  fix_symbols: [cfsetispeed, cfsetospeed, tcsetattr]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/cfsetispeed.html, https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html]
+  evidence: []
+  confidence: doc
+
+# PS122 (recvmmsg/sendmmsg "not available") was removed: the QNX 8.0 io-sock Socket API
+# page lists recvmmsg() and sendmmsg() (and accept4()) as supported, in libsocket. PS604 covers the link.
+
+- id: PS123
+  name: sysv-ipc
+  title: System V IPC calls are not in any QNX 8.0 library
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 3, per_file: 1}
+  match:
+    includes: [sys/shm.h]
+    calls: [shmget, shmat, shmdt, shmctl, semget, semop, semctl, semtimedop, msgget, msgsnd, msgrcv, msgctl]
+  message: "`{symbol}` is System V IPC. QNX 8.0 ships <sys/ipc.h>, <sys/sem.h> and <sys/msg.h> (ftok() is in libc), but no <sys/shm.h> and no library defines the shm*/sem*/msg* calls."
+  fix: >-
+    Move to POSIX shm_open()/sem_open()/mq_open(), or link the qnx-ports libsysv-ipc-shim package,
+    which implements the System V calls on QNX.
+  missing_symbols: [shmget, semget, msgget]
+  fix_symbols: [shm_open, sem_open, mq_open]
+  docs: [https://github.com/qnx-ports/libsysv-ipc-shim]
+  evidence: []  # the shim package is in the held-out split, so it is not cited as evidence
+  confidence: sdk
+
+# ---------------------------------------------------------------- glibc / GNU / BSD differences
+- id: PS201
+  name: glibc-only-header
+  title: Headers that only glibc provides
+  category: glibc
+  severity: error
+  effort: {setup: 1, per_file: 0.75}
+  match:
+    includes: [error.h, execinfo.h, mcheck.h, printf.h, gnu/libc-version.h, argp.h, obstack.h, byteswap.h, features-time64.h]
+  include_notes:
+    error.h: "Replace error()/error_at_line() with fprintf(stderr, ...) and exit(), or err()/errx() from <err.h>, which QNX has."
+    execinfo.h: "backtrace() is not in QNX libc, and QNX 8.0 discontinued libbacktrace's bt_* API in favour of libunwind; use libunwind (<libunwind.h>, -lunwind), the replacement the 8.0 discontinuation notice names, or drop the feature."
+    byteswap.h: "Use __builtin_bswap16/32/64 (openexr port) or the ENDIAN_* macros from <gulliver.h>."
+    argp.h: "argp is a glibc library; use getopt_long() or bundle a standalone argp."
+    obstack.h: "Bundle gnulib's obstack or replace with a simple arena."
+  message: "`<{symbol}>` is a glibc header; QNX libc does not ship it."
+  fix: "QNX has no copy of this header; give the code a QNX path. {note}"
+  docs: [*pg]
+  evidence: [aports:extra/openexr/add-qnx-endian.patch]
+  confidence: sdk
+
+- id: PS202
+  name: glibc-only-function
+  title: GNU extensions missing from QNX libc
+  category: glibc
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    calls: [error, error_at_line, backtrace, backtrace_symbols, backtrace_symbols_fd, get_current_dir_name, canonicalize_file_name, euidaccess, mempcpy, rawmemchr, memrchr, strchrnul, secure_getenv, pthread_getattr_np, pthread_timedjoin_np, pthread_tryjoin_np, gnu_get_libc_version, malloc_trim, malloc_info, mallinfo2, explicit_bzero, qsort_r, strverscmp, sigisemptyset, sigorset, sigandset, pthread_yield, setproctitle, strtonum, vasnprintf]
+  message: "`{symbol}` is a glibc/BSD extension that is not in the QNX 8.0 C library reference."
+  fix: >-
+    Provide a local fallback (gnulib has portable versions of most of these) or use the POSIX call:
+    get_current_dir_name -> getcwd(NULL, 0); canonicalize_file_name -> realpath(p, NULL);
+    euidaccess -> access()/faccessat(..., AT_EACCESS); memrchr -> a reverse loop (wayland port);
+    pthread_yield -> sched_yield(); explicit_bzero -> memset_s or a volatile loop. (malloc_trim
+    is exported by the SDP 8.0 libc.so but no SDK header declares it; declare it yourself or drop it.)
+  missing_symbols: [get_current_dir_name, canonicalize_file_name, euidaccess, mempcpy, memrchr, strchrnul, secure_getenv, pthread_getattr_np, pthread_timedjoin_np, malloc_trim, qsort_r, backtrace, explicit_bzero, setproctitle, strtonum]
+  fix_symbols: [getcwd, realpath, access, faccessat, sched_yield]
+  docs: [*pg]
+  evidence: [aports:extra/wayland/0002-fix-non-supported-tests.patch, aports:extra/dhcpcd/qnx-priv-fix.patch]
+  confidence: corpus
+
+- id: PS203
+  name: program-invocation-name
+  title: program_invocation_name is a glibc variable
+  category: glibc
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    symbols: [program_invocation_name, program_invocation_short_name]
+  message: "`{symbol}` is a glibc global that QNX does not define."
+  fix: Use getprogname(), declared in <sys/process.h> on QNX (gnutls port), or keep argv[0].
+  missing_symbols: [program_invocation_name]
+  fix_symbols: [getprogname]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/g/getprogname.html]
+  evidence: [aports:extra/gnutls/fix-qnx.patch]
+  fix_tokens: [getprogname, sys/process.h]
+  confidence: corpus
+
+- id: PS204
+  name: gnu-source-branch
+  title: Code that picks the GNU variant of a function when _GNU_SOURCE is set
+  category: glibc
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.75}
+  match:
+    ppcond_macros: [_GNU_SOURCE]
+  message: "Branch on `_GNU_SOURCE` assumes glibc; on QNX the macro can be set while the GNU variants (e.g. char* strerror_r) do not exist."
+  fix: Test for glibc instead (defined(__GLIBC__)), or add && !defined(__QNX__) as the lely-core and rcutils ports do. QNX strerror_r() is the POSIX int-returning version.
+  fix_symbols: [strerror_r]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/strerror_r.html]
+  evidence: [aports:extra/lely-core/lely-core.patch, aports:extra/ros2-jazzy/rcutils.patch]
+  confidence: corpus
+
+- id: PS205
+  name: endian-conversion
+  title: glibc endian.h conversion helpers
+  category: glibc
+  severity: warning
+  effort: {setup: 1, per_file: 0.5}
+  match:
+    includes: [endian.h]
+    calls: [htole16, htole32, htole64, le16toh, le32toh, le64toh, htobe16, htobe32, htobe64, be16toh, be32toh, be64toh, bswap_16, bswap_32, bswap_64]
+  message: "`{symbol}` comes from glibc's <endian.h>/<byteswap.h>; QNX 8.0 has no <endian.h> and no bswap_NN, and declares the htole/le..toh family in <net/netbyte.h> instead."
+  fix: >-
+    Include <net/netbyte.h> for htole16()/le32toh() and friends, or use the ENDIAN_LE32()/ENDIAN_BE32() family from <gulliver.h> (or <qh/endian.h>, as the openexr
+    port maps htole16 to ENDIAN_HTOLE16), __builtin_bswapNN for byte swaps, and BYTE_ORDER from
+    <sys/param.h> (libfyaml port).
+  docs: [*pg]
+  evidence: [aports:extra/openexr/add-qnx-endian.patch, aports:extra/libfyaml/0001-add-qnx-endian-support.patch]
+  fix_tokens: [gulliver.h, __builtin_bswap16, __builtin_bswap32, __builtin_bswap64]
+  sdk_present: [htole16, htole32, htole64, le16toh, le32toh, le64toh, htobe16, htobe32, htobe64, be16toh, be32toh, be64toh]
+  confidence: corpus
+
+- id: PS206
+  name: makedev-arity
+  title: makedev() takes three arguments on QNX
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.5}
+  match:
+    calls_with_argc: {makedev: 2}
+  message: "QNX's makedev() is makedev(node, major, minor); this two-argument call will not compile."
+  fix: Pass 0 as the node, e.g. makedev(0, ma, mi), as the bash and util-linux (libuuid) ports do.
+  docs: [*pg]
+  evidence: [aports:core/bash/fix-qnx.patch, aports:extra/libuuid/00-qnx-build.patch]
+  confidence: corpus
+
+- id: PS207
+  name: malloc-stats-name-clash
+  title: struct malloc_stats clashes with the QNX malloc header
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    struct_definitions: [malloc_stats]
+  message: "This file defines `struct malloc_stats`, a name QNX's malloc header already uses."
+  fix: Rename the project's struct (valkey renamed it to struct _malloc_stats).
+  docs: [*pg]
+  evidence: [aports:extra/valkey/fix-IOV_MAX.patch]
+  confidence: corpus
+
+- id: PS208
+  name: min-max-macro-clash
+  title: Unguarded min/max macros collide with QNX headers
+  category: libc-difference
+  severity: note
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    defines_unguarded: [min, max]
+  message: "`#define {symbol}(...)` without `#ifndef {symbol}`; QNX <stdlib.h> already defines {symbol}() (outside C++), so qcc warns \"{symbol} redefined\"; it is an error only under -Werror."
+  fix: "Wrap the definition in #ifndef {symbol} ... #endif, as the foot and valkey ports do, or rename it."
+  docs: [*pg]
+  evidence: [aports:extra/foot/qnx_fix.patch, aports:extra/valkey/fix-IOV_MAX.patch]
+  confidence: corpus
+
+- id: PS209
+  name: sysexits
+  title: sysexits.h is missing on QNX
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    includes: [sysexits.h]
+  message: "`<sysexits.h>` is not part of QNX 8.0."
+  fix: "Define the few EX_* codes you use locally under #ifdef __QNX__ (sassc port)."
+  docs: [*pg]
+  evidence: [aports:extra/sassc/fix-sysexit-nonexists.patch]
+  confidence: corpus
+
+- id: PS210
+  name: select-header
+  title: select()/fd_set used without <sys/select.h>
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    needs_include:
+      header: sys/select.h
+      calls: [select, pselect]
+      symbols: [FD_SET, FD_ZERO, FD_ISSET, FD_CLR]
+      types: [fd_set]
+  message: "`{symbol}` is used but this file never includes <sys/select.h>; glibc pulls it in indirectly, QNX does not."
+  fix: "Add #include <sys/select.h> (fakeroot and p11-kit ports)."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/select.html]
+  evidence: [aports:core/fakeroot/fix-qnx.patch, aports:core/p11-kit/fix-qnx.patch]
+  confidence: corpus
+
+- id: PS211
+  name: timeval-header
+  title: struct timeval / gettimeofday used without <sys/time.h>
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    needs_include:
+      header: sys/time.h
+      calls: [gettimeofday, settimeofday, utimes, setitimer, getitimer]
+      types: [timeval, itimerval]
+  message: "`{symbol}` is used but <sys/time.h> is never included; on QNX struct timeval is only declared there."
+  fix: "Add #include <sys/time.h> (valkey, emacs, libssh2 ports)."
+  docs: [*pg]
+  evidence: [aports:extra/valkey/fix-IOV_MAX.patch, aports:extra/emacs/fix-qnx.patch, aports:extra/libssh2/0001-Add-QNX-Support.patch]
+  confidence: corpus
+
+- id: PS212
+  name: pty-header
+  title: forkpty/openpty are declared in <unix.h> on QNX
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.5}
+  match:
+    includes: [pty.h, util.h, libutil.h]
+    calls_need_header:
+      header: unix.h
+      calls: [forkpty, openpty, login_tty]
+  message: "`{symbol}` exists on QNX but is declared in <unix.h>, not <pty.h>/<util.h>."
+  fix: "Under #ifdef __QNX__ include <unix.h> (openssh, neovim, tmux and dhcpcd ports)."
+  fix_symbols: [forkpty, openpty, login_tty]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/f/forkpty.html]
+  evidence: [aports:core/openssh/fix-qnx-build.patch, aports:extra/neovim/qnx-forkpty.patch, aports:extra/tmux/qnx-compat.patch]
+  fix_tokens: [unix.h]
+  confidence: doc
+
+- id: PS213
+  name: memstream-header
+  title: open_memstream needs the optional memstream package on QNX 8.0
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.5}
+  match:
+    calls_need_header:
+      header: sys/memstream.h
+      calls: [open_memstream, open_wmemstream]
+  message: "`{symbol}` is not in the base QNX SDP 8.0: neither the function nor <sys/memstream.h> is installed. It comes from the optional memstream package (libmemstream)."
+  fix: >-
+    Install the SDP package com.qnx.qnx800.target.memstream, then add #include <sys/memstream.h>
+    under #ifdef __QNX__ and link -lmemstream (wayland, libdisplay-info, libfyaml ports). The
+    qnx-ports weston notes say this package is not available with the QNX Everywhere licence;
+    without it, write into a buffer you grow yourself or a tmpfile().
+  docs: [*pg]
+  evidence: [aports:extra/wayland/0001-fix-missing-symbols-and-headers.patch, aports:extra/libdisplay-info/add-qnx-memstream-header.patch, aports:extra/libfyaml/0001-add-qnx-endian-support.patch]
+  fix_tokens: [sys/memstream.h]
+  sdk_optional: [sys/memstream.h, open_memstream, open_wmemstream]
+  confidence: corpus
+
+- id: PS214
+  name: syslimits-path-max
+  title: PATH_MAX taken from <sys/syslimits.h>
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    includes: [sys/syslimits.h]
+  message: "QNX defines PATH_MAX in <limits.h>; code that relies on <sys/syslimits.h> (a BSD/macOS location) breaks."
+  fix: Include <limits.h> on QNX (llama.cpp port).
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: [aports:extra/llama.cpp/0003-qnx-platform-compat.patch]
+  confidence: skill
+
+- id: PS215
+  name: dl-iterate-phdr-header
+  title: dl_iterate_phdr lives in <sys/link.h> with a const callback
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    calls: [dl_iterate_phdr]
+    includes: [link.h]
+  message: "`{symbol}`: on QNX dl_iterate_phdr() and struct dl_phdr_info come from <sys/link.h>, and the callback takes a const struct dl_phdr_info *."
+  fix: "Include <sys/link.h> under #ifdef __QNX__ and make the callback parameter const (graphviz and WebKit ports)."
+  fix_symbols: [dl_iterate_phdr]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/dl_iterate_phdr.html]
+  evidence: [aports:extra/graphviz/fix-dl-iter.patch, aports:extra/graphviz/qnx_fix.patch]
+  fix_tokens: [sys/link.h]
+  confidence: corpus
+
+- id: PS216
+  name: sa-restart
+  title: SA_RESTART is not defined on QNX
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    symbols: [SA_RESTART]
+  message: "`SA_RESTART` is not defined on QNX 8.0; interrupted calls return EINTR and must be retried."
+  fix: "Add #ifndef SA_RESTART / #define SA_RESTART 0 (libevent, tftp-hpa, tmux, chrony ports) and check that EINTR is handled where it matters."
+  docs: [*pg]
+  evidence: [aports:extra/libevent/fix-qnx.patch, aports:extra/tftp-hpa/qnx-sa-restart.patch, aports:extra/tmux/qnx-compat.patch, aports:extra/chrony/00-build-patches.patch]
+  confidence: corpus
+
+- id: PS217
+  name: iov-max
+  title: IOV_MAX / _SC_IOV_MAX
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.25, per_file: 0.5}
+  match:
+    symbols: [_SC_IOV_MAX, IOV_MAX]
+    ppcond_macros: [_SC_IOV_MAX]   # `#elif defined(_SC_IOV_MAX)` is true on QNX but the value is unusable
+  message: "`{symbol}`: QNX does not provide IOV_MAX in the usual headers and sysconf(_SC_IOV_MAX) is not usable."
+  fix: "Fall back to UIO_MAXIOV from <sys/uio.h> or a fixed 1024 under #ifdef __QNX__ (tmux, valkey, libuv ports)."
+  docs: [*pg]
+  evidence: [aports:core/libuv/qnx-support.patch, aports:extra/tmux/qnx-compat.patch, aports:extra/valkey/fix-IOV_MAX.patch]
+  sdk_present: [_SC_IOV_MAX]
+  confidence: corpus
+
+- id: PS218
+  name: xopen-source-hides-qnx
+  title: _XOPEN_SOURCE defined without a value hides QNX extensions
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    defines_value: {_XOPEN_SOURCE: "^(|[0-5]\\d{0,2})$"}
+  message: "`#define _XOPEN_SOURCE` with no value (or < 600) restricts QNX headers to an old X/Open surface; functions such as strptime and the BSD extensions disappear."
+  fix: Define _XOPEN_SOURCE 700 (gcr port), add _QNX_SOURCE, or undefine it for QNX (jq and libvterm ports).
+  docs: [*pg]
+  evidence: [aports:extra/jq/undef_xopen_source.patch, aports:extra/libvterm/undef_xopen_source.patch, aports:extra/gcr/set-_XOPEN_SOURCE-a-vlaue-and-link-libsocket.patch]
+  confidence: corpus
+
+- id: PS219
+  name: xlocale
+  title: POSIX locale objects (*_l functions)
+  category: glibc
+  severity: error
+  effort: {setup: 2, per_file: 0.5}
+  match:
+    includes: [xlocale.h]
+    calls: [newlocale, uselocale, freelocale, duplocale, strtod_l, strtof_l, strtold_l, strtol_l, strtoul_l, strtoll_l, strtoull_l, isalpha_l, isdigit_l, isspace_l, isupper_l, islower_l, isalnum_l, isxdigit_l, tolower_l, toupper_l, strcoll_l, strxfrm_l, strcasecmp_l, strncasecmp_l, snprintf_l, nl_langinfo_l, strftime_l]
+    types: [locale_t]
+  message: "`{symbol}` uses POSIX 2008 locale objects, which the QNX 8.0 C library does not document."
+  fix: Link qnx-ports liblocale-shim or use the plain functions in the "C" locale (cyclonedds in the ROS 2 port uses qnx_xlocale shims).
+  missing_symbols: [newlocale, uselocale, strtod_l]
+  docs: [https://github.com/qnx-ports/aports/tree/main/core/liblocale-shim]
+  evidence: [aports:extra/ros2-jazzy/cyclonedds.patch]
+  confidence: corpus
+
+- id: PS220
+  name: setjmp-in-cxx
+  title: setjmp() in C++ under QNX libc++
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    cxx_calls: [setjmp]
+  message: "QNX's libc++ <csetjmp> removes the setjmp macro and libc exports _setjmp/sigsetjmp, so an unqualified setjmp() call fails to link."
+  fix: "Under #if defined(__QNX__) && !defined(setjmp) add #define setjmp(buf) sigsetjmp(buf, 1) (mujoco port)."
+  docs: [*pg]
+  evidence: [aports:extra/mujoco/001-fix-qnx-setjmp-link-error.patch]
+  confidence: corpus
+
+- id: PS221
+  name: removed-in-qnx8-libc
+  title: Functions QNX 8.0 removed from libc
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    anywhere: true
+    calls: [itoa, ltoa, lltoa, ultoa, ulltoa, utoa, sigblock, sigsetmask, sigunblock, flink, _smalloc, _scalloc, _srealloc, _sfree, nap]
+  message: "`{symbol}` is not in QNX 8.0: the 8.0 migration guide and discontinuation notice list it as removed."
+  fix: >-
+    itoa()/ltoa()/utoa() family -> snprintf(); sigblock()/sigsetmask()/sigunblock() (32-bit BSD signal
+    masks) -> sigprocmask(); flink() -> link() or linkat(); nap() -> delay() or nanosleep() (napms() is still there, in
+    libncurses);
+    _smalloc() family -> malloc() family.
+  missing_symbols: [itoa, ltoa, utoa, sigblock, sigsetmask, flink]
+  fix_symbols: [snprintf, sigprocmask, link, linkat, delay, nanosleep]
+  docs: [*migc, *disck]
+  evidence: []
+  confidence: doc
+
+# ---------------------------------------------------------------- platform conditionals
+- id: PS222
+  name: sys-errno-header
+  title: <sys/errno.h> does not exist on QNX
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    includes: [sys/errno.h]
+  message: "`<sys/errno.h>` is a glibc/BSD alias for <errno.h>; QNX 8.0 ships only <errno.h> (checked in the SDP 8.0 include tree)."
+  fix: "Include <errno.h> instead; it is the portable spelling everywhere. `shimyard shims` also writes a sys/errno.h forwarder for builds you cannot edit."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/e/errno.html]
+  evidence: []
+  confidence: sdk
+
+- id: PS223
+  name: qnx-delay-clash
+  title: A project function named delay() clashes with QNX's delay()
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.5, per_file: 0.25}
+  match:
+    declares_functions:
+      names: [delay]
+      unless: "^(extern )?unsigned( int)? delay ?\\( ?unsigned( int)?"
+  message: "QNX's <unistd.h> declares `unsigned delay(unsigned int)` (sleep in milliseconds). A project `{symbol}()` with any other type is a 'conflicting types' error in every file that also includes <unistd.h>."
+  fix: "Rename the project's function (e.g. delay_ms), or for a quick port add `#define delay <project>_delay` after <unistd.h>; `shimyard shims` puts that rename in qnx_compat.h."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/d/delay.html]
+  evidence: []
+  confidence: sdk
+
+- id: PS224
+  name: crtscts
+  title: CRTSCTS hardware flow control flag
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.5, per_file: 0.25}
+  match:
+    symbols: [CRTSCTS]
+  message: "`CRTSCTS` is the Linux/BSD spelling; QNX 8.0's <termios.h> has no CRTSCTS and uses separate input and output flow-control flags, IHFLOW and OHFLOW."
+  fix: "On QNX use c_cflag |= IHFLOW | OHFLOW (and &= ~(IHFLOW | OHFLOW) to turn it off); `shimyard shims` defines CRTSCTS as (IHFLOW | OHFLOW) in qnx_compat.h."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html]
+  evidence: []
+  confidence: sdk
+
+- id: PS225
+  name: path-max-without-limits
+  title: PATH_MAX used without <limits.h>
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    uses_without:
+      symbols: [PATH_MAX]
+      headers: [limits.h, sys/param.h, linux/limits.h, sys/syslimits.h]
+  message: "`PATH_MAX` is used, but the file includes neither <limits.h> nor <sys/param.h>. glibc headers pull it in on the side; QNX 8.0 defines it only in <limits.h> (also reached from <sys/param.h>)."
+  fix: "Include <limits.h> in the file (or in the project header that uses PATH_MAX)."
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: []
+  confidence: sdk
+
+- id: PS226
+  name: min-max-macros
+  title: MIN()/MAX() macros that QNX headers do not define
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    uses_without:
+      calls: [MAX, MIN]
+      unless_headers: [glib.h, "glib/*", jpegint.h]
+  message: "`{symbol}()` comes from glibc's <sys/param.h>; QNX 8.0's <sys/param.h> has no MIN or MAX, and the project does not define it."
+  fix: "Define it in a project header: #ifndef MAX / #define MAX(a, b) ((a) > (b) ? (a) : (b)) / #endif; `shimyard shims` puts both in qnx_compat.h."
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: []
+  confidence: sdk
+
+- id: PS227
+  name: strict-iso-gnu-source
+  title: Strict ISO C/C++ mode; QNX ignores _GNU_SOURCE
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0.5, per_file: 0}
+  match:
+    build_regex:
+      files: [CMakeLists.txt, "*.cmake", meson.build, configure.ac, configure.in, Makefile, Makefile.am, GNUmakefile, "*.mk"]
+      patterns:
+        - "(?<![\\w-])--?std=(c89|c90|c99|c11|c17|c18|c2x|c23|iso9899:\\w+)\\b"
+        - "(?<![\\w-])--?std=c\\+\\+(98|03|0x|11|1y|14|1z|17|2a|20|2b|23)(?![\\w+])"
+        - "(^|\\s)-ansi(\\s|$|\")"
+        - "\\bCMAKE_C(XX)?_EXTENSIONS\\s+OFF\\b"
+        - "c_std\\s*=\\s*'?(c99|c11|c17|c18|c2x|c23)\\b"
+  message: "`{symbol}`: in strict ISO mode QNX's headers expose POSIX only for _POSIX_C_SOURCE, _XOPEN_SOURCE or _QNX_SOURCE. _GNU_SOURCE, _DEFAULT_SOURCE and _BSD_SOURCE (and autoconf's AC_USE_SYSTEM_EXTENSIONS) do nothing on QNX, so strdup(), gethostname(), M_PI and friends are undeclared."
+  fix: "For QNX add -D_QNX_SOURCE to the compile flags (or use the GNU dialect: CMAKE_C_EXTENSIONS ON, -std=gnu11, -std=gnu++11). -D_POSIX_C_SOURCE=200809L is not enough: with qcc -std=c99 it still leaves the BSD/XSI names undeclared (timeradd, IMAXBEL, IXANY, ONLRET, ONOCR, LOCK_EX, PATH_MAX), and -D_XOPEN_SOURCE=700 leaves timeradd, IMAXBEL, LOCK_EX and PATH_MAX."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/summary.html]
+  evidence: ["sdk: usr/include/sys/platform.h sets the __EXT_* groups from _QNX_SOURCE, _POSIX_C_SOURCE and _XOPEN_SOURCE only; qcc -std=c99 -D_GNU_SOURCE leaves strdup() undeclared, gcc/glibc does not", "qcc 12.2.0 -std=c99 on a probe using timeradd, IMAXBEL, ONLRET, ONOCR, IXANY, LOCK_EX, CLOCK_MONOTONIC, PATH_MAX, strdup: 10 errors with no define or -D_GNU_SOURCE, 8 with -D_POSIX_C_SOURCE=200809L, 5 with -D_XOPEN_SOURCE=700, 0 with -D_QNX_SOURCE (tests/test_cause_recall.py)", "verify: on libserialport 0.1.2 recompiling with -D_QNX_SOURCE clears 21 of its 24 QNX-only errors"]
+  confidence: sdk
+  verify_define: _QNX_SOURCE
+
+- id: PS228
+  name: high-baud-constants
+  title: Baud-rate constants above B115200
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    symbols: [B153600, B230400, B460800, B500000, B576000, B921600, B1000000, B1152000, B1500000, B2000000, B2500000, B3000000, B3500000, B4000000]
+  message: "`{symbol}` is not defined on QNX 8.0: <termios.h> stops at B115200."
+  fix: "QNX's speed_t is the baud rate itself (B115200 is 115200L), so pass the number: cfsetispeed(&t, 230400); cfsetospeed(&t, 230400). In a table of Bxxx constants, put the number itself for QNX, or guard each entry with #ifdef."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/cfsetospeed.html]
+  evidence: []
+  confidence: sdk
+
+- id: PS229
+  name: itimerspec-positional-init
+  title: struct itimerspec filled by position (QNX's member order is the reverse of Linux's)
+  category: libc-difference
+  severity: warning
+  effort: {setup: 0, per_file: 0.25}
+  match:
+    positional_init: {types: [itimerspec]}
+  message: "This brace initializer fills `struct itimerspec` by position. Linux declares it_interval first and it_value second; QNX 8.0's <time.h> declares it_value first. The code compiles cleanly with qcc and the two values swap: an initializer written as (interval 0, value 1 ms) is a 1 ms one-shot on Linux and a disarmed timer on QNX."
+  fix: "Name the members with designated initializers (.it_value = ..., .it_interval = ...), or zero the struct and assign its.it_value and its.it_interval one by one. The same code is then right on Linux and QNX."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timer_settime.html]
+  evidence: ["sdk: usr/include/time.h:86 struct itimerspec { struct timespec it_value, it_interval; }; checked by a qcc snippet (offsetof it_value == 0)", "QEMU target: a positional Linux initializer left the timer disarmed (found while testing the timerfd shim)"]
+  confidence: sdk
+  runtime: true
+
+- id: PS230
+  name: ifr-ifindex
+  title: ifr_ifindex (QNX spells it ifr_index)
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    field_access: ["(\\.|->)ifr_ifindex$"]
+  missing_symbols: [ifr_ifindex]
+  fix_tokens: [ifr_index]
+  message: "`struct ifreq` on QNX 8.0 (io-sock, BSD lineage) has no `ifr_ifindex`; the interface index field is `ifr_index` (<net/if.h>)."
+  fix: "Use ifr_index on QNX, or `shimyard shims` adds `#define ifr_ifindex ifr_index` to qnx_compat.h. if_nametoindex() also works and is portable."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/if_nametoindex.html]
+  evidence: ["sdk: usr/include/net/if.h:507 #define ifr_index ifr_ifru.ifru_index; no ifr_ifindex anywhere in usr/include"]
+  confidence: sdk
+
+- id: PS231
+  name: linux-send-flags
+  title: MSG_CONFIRM / MSG_MORE send flags
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    symbols: [MSG_CONFIRM, MSG_MORE]
+  message: "`{symbol}` is a Linux-only send() flag; QNX 8.0's <sys/socket.h> does not define it."
+  fix: "MSG_CONFIRM is only a neighbour-cache hint: pass 0 on QNX (`shimyard shims` defines MSG_CONFIRM as 0). MSG_MORE changes what is sent: on QNX build the whole datagram in one buffer (or one sendmsg() with an iovec); for TCP, TCP_NOPUSH in <netinet/tcp.h> is the nearest option. Do not define MSG_MORE as 0 for UDP: each send() would become its own datagram."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/send.html]
+  fix_tokens: [TCP_NOPUSH]
+  evidence: ["sdk: neither name is defined under usr/include; TCP_NOPUSH is in netinet/tcp.h"]
+  confidence: sdk
+
+- id: PS232
+  name: so-timestamping-errqueue
+  title: SO_TIMESTAMPING and MSG_ERRQUEUE (Linux transmit timestamps)
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 1, per_file: 1}
+  match:
+    symbols: [SO_TIMESTAMPING, MSG_ERRQUEUE, SOF_TIMESTAMPING_TX_HARDWARE, SOF_TIMESTAMPING_RX_HARDWARE, SOF_TIMESTAMPING_RAW_HARDWARE, SOF_TIMESTAMPING_SOFTWARE]
+  message: "`{symbol}` belongs to Linux's timestamping API (transmit timestamps read back from the socket error queue). QNX 8.0 io-sock has no SO_TIMESTAMPING and no MSG_ERRQUEUE."
+  fix: "For receive timestamps use SO_TIMESTAMP (struct timeval in an SCM_TIMESTAMP control message) or SO_BINTIME; SO_TS_CLOCK selects the clock. There is no socket error queue, so transmit timestamps have to come from the driver (for PTP, from the NIC driver's own interface). Guard the code with #ifdef SO_TIMESTAMPING."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.io-sock/topic/about.html]
+  fix_tokens: [SO_TIMESTAMP, SO_BINTIME, SO_TS_CLOCK, SCM_TIMESTAMP]
+  evidence: ["sdk: none of the names is defined under usr/include; SO_TIMESTAMP, SO_BINTIME, SO_TS_CLOCK are in sys/socket.h"]
+  confidence: sdk
+
+- id: PS233
+  name: so-mark
+  title: SO_MARK (Linux firewall mark)
+  category: linux-kernel-api
+  severity: error
+  effort: {setup: 0.5, per_file: 0.25}
+  match:
+    symbols: [SO_MARK]
+  message: "`SO_MARK` sets a Linux netfilter/policy-routing mark; QNX 8.0's <sys/socket.h> does not define it."
+  fix: "io-sock follows FreeBSD: SO_SETFIB (alias of SO_FIB) picks a routing table, SO_USER_COOKIE tags the socket for packet-filter rules. Guard the call with #ifdef SO_MARK and choose the QNX equivalent for what the mark was used for."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.io-sock/topic/about.html]
+  fix_tokens: [SO_SETFIB, SO_USER_COOKIE]
+  evidence: ["sdk: SO_MARK is not defined under usr/include; SO_FIB/SO_SETFIB and SO_USER_COOKIE are in sys/socket.h"]
+  confidence: sdk
+
+- id: PS234
+  name: enomedium
+  title: ENOMEDIUM errno value
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    symbols: [ENOMEDIUM, EMEDIUMTYPE]
+  message: "`{symbol}` is a Linux errno value; QNX 8.0's <errno.h> does not define it."
+  fix: "Guard the comparison with #ifdef {symbol}; when the code must report it, ENXIO (no such device) is the nearest QNX value."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/e/errno.html]
+  fix_tokens: [ENXIO]
+  evidence: ["sdk: neither name is defined in usr/include/errno.h"]
+  confidence: sdk
+
+- id: PS235
+  name: termios-flusho
+  title: FLUSHO / PENDIN termios local flags
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    symbols: [FLUSHO, PENDIN]
+  message: "`{symbol}` is a BSD/Linux c_lflag bit that QNX 8.0's <termios.h> does not have."
+  fix: "Guard it with #ifdef {symbol}. A flag that is only set or cleared can be 0 on QNX: `shimyard shims` defines FLUSHO and PENDIN as 0 in qnx_compat.h."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/termios.html]
+  evidence: ["sdk: neither name is defined in usr/include/termios.h"]
+  confidence: sdk
+
+- id: PS236
+  name: bsd-legacy-string-functions
+  title: bzero / bcopy / bcmp / index / rindex
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    calls: [bzero, bcopy, bcmp, index, rindex]
+  missing_symbols: [bzero, bcopy, bcmp, index, rindex]
+  message: "`{symbol}()` is a legacy BSD function that QNX 8.0 neither declares (<strings.h> has only ffs and the strcasecmp family) nor exports from libc: the call fails to compile, or to link."
+  fix: "bzero(p, n) -> memset(p, 0, n); bcopy(s, d, n) -> memmove(d, s, n) (note the swapped order); bcmp -> memcmp; index -> strchr; rindex -> strrchr. `shimyard shims` maps them in qnx_compat.h."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/memset.html]
+  fix_symbols: [memset, memmove, memcmp, strchr, strrchr]
+  evidence: ["sdk: no declaration in usr/include/strings.h or string.h; qcc -fno-builtin link of all five fails with undefined references (libc.so does not export them)", "found by the mavlink-router port (results/port-demo-2), so in-sample for that project"]
+  confidence: sdk
+
+- id: PS237
+  name: fasync-flag
+  title: FASYNC (QNX defines it only in <unix.h>)
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    uses_without:
+      symbols: [FASYNC]
+      headers: [unix.h]
+  message: "`FASYNC` is the BSD/Linux name of O_ASYNC. QNX 8.0 defines O_ASYNC in <fcntl.h> but FASYNC only in <unix.h>, which Linux code never includes."
+  fix: "Use O_ASYNC (same value), or include <unix.h> under #ifdef __QNX__."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/f/fcntl.html]
+  fix_tokens: [O_ASYNC]
+  evidence: ["sdk: usr/include/unix.h:105 #define FASYNC O_ASYNC; usr/include/fcntl.h:110 O_ASYNC; no other header defines FASYNC", "found by the mavlink-router port (results/port-demo-2), so in-sample for that project"]
+  confidence: sdk
+
+- id: PS238
+  name: ipv6-membership-names
+  title: IPV6_ADD_MEMBERSHIP / IPV6_DROP_MEMBERSHIP
+  category: libc-difference
+  severity: error
+  effort: {setup: 0.25, per_file: 0.25}
+  match:
+    symbols: [IPV6_ADD_MEMBERSHIP, IPV6_DROP_MEMBERSHIP]
+  message: "`{symbol}` is the Linux name; QNX 8.0's <netinet6/in6.h> (io-sock, BSD) has only the RFC 3493 names IPV6_JOIN_GROUP and IPV6_LEAVE_GROUP, with the same struct ipv6_mreq."
+  fix: "Use IPV6_JOIN_GROUP / IPV6_LEAVE_GROUP (they work on Linux too). `shimyard shims` maps the Linux names in qnx_compat.h."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.io-sock/topic/about.html]
+  evidence: ["sdk: IPV6_JOIN_GROUP and IPV6_LEAVE_GROUP are defined under usr/include/netinet6; IPV6_ADD_MEMBERSHIP and IPV6_DROP_MEMBERSHIP nowhere", "found by the mavlink-router port (results/port-demo-2), so in-sample for that project"]
+  confidence: sdk
+
+- id: PS301
+  name: platform-list-excludes-qnx
+  title: OS list in a conditional that leaves QNX out
+  category: platform-guard
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    oslist: positive
+  message: "This #if enables code for {symbol} but not QNX; QNX takes the other branch."
+  fix: >-
+    Decide whether QNX behaves like the listed systems here. If it does, add `|| defined(__QNX__)`
+    (the most common change in the qnx-ports patches: libuv, valkey, dhcpcd, s2n-tls, llama.cpp).
+  docs: [*pg]
+  evidence: [aports:core/libuv/qnx-support.patch, aports:extra/valkey/fix-IOV_MAX.patch, aports:extra/dhcpcd/qnx-priv-fix.patch, aports:extra/s2n-tls/0001-add-qnx-build.patch, aports:extra/llama.cpp/0003-qnx-platform-compat.patch]
+  confidence: corpus
+
+- id: PS302
+  name: unsupported-platform-error
+  title: '#error for unknown platforms is reached on QNX'
+  category: platform-guard
+  severity: error
+  effort: {setup: 1, per_file: 1}
+  match:
+    oslist: error
+  message: "This `#error` fires on QNX: the surrounding platform chain ({symbol}) has no QNX branch."
+  fix: Add a QNX branch to the chain. Usually it can share the BSD or generic POSIX branch.
+  docs: [*pg]
+  evidence: [aports:extra/libfyaml/0001-add-qnx-endian-support.patch, aports:extra/webkit2gtk-4.1/001-add_mcontext_support.patch]
+  confidence: corpus
+
+- id: PS303
+  name: platform-exclusion-list
+  title: Exclusion list of exotic Unixes without QNX
+  category: platform-guard
+  severity: note
+  effort: {setup: 0, per_file: 0.25}
+  match:
+    oslist: negative
+  message: "This #if turns code off for {symbol}; QNX often needs the same treatment."
+  fix: Check whether QNX lacks the same feature; if so add `&& !defined(__QNX__)` (libuv, aws-c-io, sentencepiece ports).
+  docs: [*pg]
+  evidence: [aports:core/libuv/qnx-support.patch, aports:extra/aws-c-io/0001-add-qnx-build.patch, aports:extra/sentencepiece/qnx-no-endian_h.patch]
+  confidence: corpus
+
+# ---------------------------------------------------------------- /proc, /sys, device paths
+- id: PS401
+  name: linux-procfs-path
+  title: Linux /proc layout
+  category: filesystem-layout
+  severity: warning
+  effort: {setup: 1.5, per_file: 1}
+  match:
+    strings: ["^/proc/(self|thread-self|\\d+|%d|%u|%i|%ld)?/?(exe|cmdline|stat|statm|status|maps|smaps|fd|task|mountinfo|mounts|limits|environ|comm|cgroup|oom_score_adj|auxv|io)\\b", "^/proc/(cpuinfo|meminfo|stat|loadavg|uptime|mounts|version|net/|sys/|filesystems|partitions|interrupts|self/fd)"]
+  message: "`{symbol}` assumes the Linux /proc layout; QNX /proc holds per-process address spaces (/proc/<pid>/as) and different files."
+  fix: >-
+    Executable path: /proc/self/exefile (WebKit port) or _cmdname() (protobuf port). CPU count and
+    features: the system page (_syspage_ptr). Memory: /proc/vm/stats or _MEM_INFO. Open descriptors:
+    there is no /proc/self/fd; the wayland port stubs its fd counter on QNX.
+  fix_symbols: [_cmdname]
+  docs: [*pg]
+  evidence: [aports:extra/webkit2gtk-4.1/002-add-exe-path-support.patch, aports:extra/protobuf/0001-qnx-fix-protoc-abs-path.patch, aports:extra/wayland/0002-fix-non-supported-tests.patch]
+  confidence: corpus
+
+- id: PS402
+  name: linux-sysfs-path
+  title: /sys does not exist on QNX
+  category: filesystem-layout
+  severity: error
+  effort: {setup: 2, per_file: 1}
+  match:
+    strings: ["^/sys/(class|devices|bus|kernel|fs|module|block|firmware|power)/"]
+  message: "`{symbol}` is a sysfs path; QNX has no sysfs."
+  fix: Hardware state on QNX comes from the drivers' resource managers under /dev (query with devctl()) or from the system page.
+  docs: [*pg]
+  evidence: [aports:extra/libuuid/00-qnx-build.patch]
+  confidence: knowledge
+
+- id: PS403
+  name: linux-device-path
+  title: Linux device node names
+  category: filesystem-layout
+  severity: warning
+  effort: {setup: 1, per_file: 0.5}
+  match:
+    strings: ["^/dev/(shm/|ttyS\\d|ttyUSB|ttyACM|ttyAMA|i2c-|spidev|gpiochip|input/event|fb\\d|video\\d|mem$|kmsg|watchdog\\d?$)"]
+  message: "`{symbol}` is a Linux device name; QNX drivers register their own paths."
+  fix: >-
+    Serial ports are /dev/ser1, /dev/serusb1, ...; POSIX shared memory lives under /dev/shmem (use
+    shm_open(), not a path); physical memory is mapped with mmap_device_memory(), not /dev/mem. Make
+    the path configurable.
+  fix_symbols: [mmap_device_memory, shm_open]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/mmap_device_memory.html]
+  evidence: []
+  confidence: knowledge
+
+# ---------------------------------------------------------------- real-time readiness
+- id: PS501
+  name: process-priority
+  title: Process-wide priority calls; QNX priorities are per thread
+  category: rt-readiness
+  severity: warning
+  effort: {setup: 1, per_file: 0.5}
+  match:
+    calls: [setpriority, getpriority, nice]
+  message: "`{symbol}` adjusts a process-wide priority. It builds on QNX 8.0 (libc has setpriority, getpriority and nice), but QNX schedules threads, and on 8.0 nice() does nothing but return 0."
+  fix: Set the priority of the threads that matter with pthread_setschedparam() (SCHED_FIFO/SCHED_RR) or SchedSet().
+  fix_symbols: [pthread_setschedparam, SchedSet]
+  sdk_present: [setpriority, getpriority, nice]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_setschedparam.html]
+  evidence: [aports:core/libuv/qnx-support.patch]
+  confidence: corpus
+
+- id: PS502
+  name: linux-sched-policies
+  title: Linux-only scheduling policies and rlimits
+  category: rt-readiness
+  severity: error
+  effort: {setup: 1, per_file: 0.5}
+  match:
+    symbols: [SCHED_BATCH, SCHED_IDLE, SCHED_DEADLINE, SCHED_RESET_ON_FORK, RLIMIT_RTPRIO, RLIMIT_RTTIME, RLIMIT_NICE, RLIMIT_MSGQUEUE, RLIMIT_SIGPENDING]
+    calls: [sched_setattr, sched_getattr]
+  message: "`{symbol}` is Linux-only."
+  fix: QNX offers SCHED_FIFO, SCHED_RR, SCHED_SPORADIC and SCHED_OTHER; use SCHED_SPORADIC for budgeted work instead of SCHED_DEADLINE. Real-time priority is controlled by procmgr abilities, not RLIMIT_RTPRIO.
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_setschedparam.html]
+  evidence: []
+  confidence: knowledge
+
+- id: PS503
+  name: large-stack-frame
+  title: Large stack arrays assume Linux's 8 MB stack
+  category: rt-readiness
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.25}
+  match:
+    stack_array_bytes: {warning: 131072, error: 1048576}
+  message: "Local array of {symbol} on the stack; QNX 8.0 gives new threads a 256 KB stack by default, far less than Linux's usual 8 MB."
+  fix: "Move the buffer to the heap, or size the stacks explicitly: qcc -N <size> sets the main thread's stack, pthread_attr_setstacksize() sets other threads'. A linker -Wl,-z,stack-size=... flag is the fallback for non-qcc builds."
+  docs: [*issues]
+  evidence: []
+  confidence: doc
+
+- id: PS504
+  name: relative-sleep-loop
+  title: Periodic loop paced with relative sleeps
+  category: rt-readiness
+  severity: note
+  effort: {setup: 0, per_file: 0}
+  match:
+    sleep_in_loop: [usleep, sleep, nanosleep]
+  message: "`{symbol}` inside a loop drifts by the loop's own run time each cycle."
+  fix: For periodic work use clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, ...) with an advancing deadline, or a timer_create() pulse; both hold the period on QNX.
+  fix_symbols: [clock_nanosleep, timer_create]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_nanosleep.html]
+  evidence: []
+  confidence: knowledge
+
+- id: PS505
+  name: vfork
+  title: vfork() is a deprecated wrapper for fork() on QNX 8.0
+  category: rt-readiness
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    calls: [vfork]
+  message: "`vfork` on QNX 8.0 is a deprecated static inline wrapper for fork() in <sys/process.h> (reached through <unistd.h>), marked for removal. It builds with a deprecation warning and copies the address space like fork(), so code that relies on vfork sharing memory with the parent behaves differently. The QNX porting guide recommends spawn."
+  fix: Use posix_spawn() (or fork() if the child does real work before exec).
+  sdk_present: [vfork]
+  fix_symbols: [posix_spawn, fork]
+  docs: [*pg]
+  evidence: [aports:core/fakeroot/fix-qnx.patch]
+  confidence: sdk
+
+- id: PS506
+  name: variable-length-array
+  title: Variable-length array on the stack
+  category: rt-readiness
+  severity: note
+  effort: {setup: 0, per_file: 0.25}
+  match:
+    vla: true
+  message: "`{symbol}` is sized at run time on the stack; a large size overruns a QNX thread's fixed stack (256 KB by default) and the process gets SIGSEGV or SIGDOOM."
+  fix: "Bound the size, or allocate on the heap. QNX 8.0 disables lazy stack growth, so the stack a thread gets at creation is all it has."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_attr_init.html, *migk]
+  evidence: []
+  confidence: doc
+
+- id: PS507
+  name: inherit-sched
+  title: Thread scheduling attributes set but the thread still inherits
+  category: rt-readiness
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    calls_without:
+      calls: [pthread_attr_setschedpolicy, pthread_attr_setschedparam]
+      unless: [pthread_attr_setinheritsched, PTHREAD_EXPLICIT_SCHED]
+  message: "`{symbol}` sets a policy or priority on a thread attribute, but this file never calls pthread_attr_setinheritsched(..., PTHREAD_EXPLICIT_SCHED); QNX's default is PTHREAD_INHERIT_SCHED, so the new thread silently runs at its creator's priority."
+  fix: "Call pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED) before pthread_create(), and check the return code of pthread_create() (EPERM without the priority ability)."
+  fix_symbols: [pthread_attr_setinheritsched]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_attr_init.html]
+  evidence: []
+  confidence: doc
+
+- id: PS508
+  name: rt-priority-ability
+  title: Real-time priorities need the priority ability on QNX
+  category: rt-readiness
+  severity: note
+  effort: {setup: 0.5, per_file: 0}
+  match:
+    symbols: [SCHED_FIFO, SCHED_RR]
+  message: "`{symbol}`: raising a thread above the unprivileged maximum needs the PROCMGR_AID_PRIORITY ability on QNX (Linux uses RLIMIT_RTPRIO/CAP_SYS_NICE). On QNX 8.0 priority 255 is reserved for IPIs and 254 for the clock IST."
+  fix: "Grant PROCMGR_AID_PRIORITY in the security policy (or with procmgr_ability() before dropping root), read the range from sched_get_priority_max(), and keep real-time threads below 254."
+  fix_symbols: [procmgr_ability, sched_get_priority_max]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sched_setscheduler.html, *migk]
+  evidence: []
+  confidence: doc
+
+# ---------------------------------------------------------------- QNX 7.x -> QNX 8.0 migration
+# These rules look at QNX code itself, including code inside `#ifdef __QNX__`, which every other
+# rule skips as "already ported". Every one cites the QNX 8.0 migration guide or the 8.0
+# discontinuation notice, or a qnx-ports patch that made the change.
+- id: PS701
+  name: isr-removed
+  title: Interrupt service routines are not supported in QNX 8.0
+  category: qnx-migration
+  severity: error
+  effort: {setup: 4, per_file: 2}
+  match:
+    anywhere: true
+    calls: [InterruptAttach, InterruptAttachArray, InterruptHookIdle2, InterruptHookIdle, InterruptHookTrace]
+  message: "`{symbol}` still compiles and links against SDP 8.0 (<sys/neutrino.h>, libc), but the 8.0 migration guide says ISRs are no longer supported, only interrupt service threads."
+  fix: "Attach a thread with InterruptAttachThread() and loop on InterruptWait(), or use InterruptAttachEvent() and call InterruptUnmask() after each event (the 8.0 migration guide's driver recipe)."
+  fix_symbols: [InterruptAttachThread, InterruptAttachEvent, InterruptWait, InterruptUnmask]
+  sdk_present: [InterruptAttach, InterruptAttachArray, InterruptHookIdle2, InterruptHookIdle, InterruptHookTrace]
+  docs: [*migk, *migb]
+  evidence: []
+  confidence: doc
+
+- id: PS702
+  name: clockperiod-set
+  title: ClockPeriod() can no longer change the tick at run time
+  category: qnx-migration
+  severity: error
+  effort: {setup: 1, per_file: 0.5}
+  match:
+    anywhere: true
+    calls_with_arg: {ClockPeriod: [1, "!^(NULL|0|nullptr)$"], ClockPeriod_r: [1, "!^(NULL|0|nullptr)$"]}
+    symbols: [PROCMGR_AID_CLOCKPERIOD]
+  message: "`{symbol}` tries to set the clock period; on QNX 8.0 ClockPeriod() only reads it (the new argument is unused) and the kernel is tickless."
+  fix: "Remove the runtime change. Set the clock period at boot with the procnto -C option in the buildfile, and use high-resolution timers (timer_create with TIMER_TOLERANCE, or clock_nanosleep) for fine-grained waits."
+  docs: [*migk, https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clockperiod.html]
+  evidence: []
+  confidence: doc
+
+- id: PS703
+  name: qtime-nsec
+  title: qtime->nsec is obsolete in the tickless QNX 8.0 kernel
+  category: qnx-migration
+  severity: error
+  effort: {setup: 1, per_file: 0.5}
+  match:
+    anywhere: true
+    field_access: ["\\b(qtime|qtp)\\b.*->\\s*nsec\\b"]
+  message: "`{symbol}` reads the system-page tick counter, which QNX 8.0 no longer maintains."
+  fix: "Use clock_gettime_mon_ns() / clock_gettime_ns(), or clock_gettime(CLOCK_MONOTONIC, ...) as the libuv port does; inside a BSP, _syspage_time(CLOCK_MONOTONIC)."
+  fix_symbols: [clock_gettime]
+  docs: [*migk, *migb]
+  evidence: [aports:core/libuv/qnx-support.patch]
+  confidence: corpus
+
+- id: PS704
+  name: syspage-new-cpuinfo
+  title: The new_cpuinfo system-page section is cpuinfo on QNX 8.0
+  category: qnx-migration
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    anywhere: true
+    symbols: [new_cpuinfo]
+  message: "`{symbol}` is the QNX 7 name of the system-page CPU section; the libuv port switches to `cpuinfo` when __QNX__ >= 800."
+  fix: "Use SYSPAGE_ENTRY(cpuinfo) on 8.0, e.g. #if __QNX__ >= 800 / #define cpuinfo_val cpuinfo / #else / #define cpuinfo_val new_cpuinfo (libuv port)."
+  docs: [*migk]
+  evidence: [aports:core/libuv/qnx-support.patch]
+  confidence: corpus
+
+- id: PS705
+  name: pps-discontinued
+  title: PPS (persistent publish/subscribe) is discontinued in QNX 8.0
+  category: qnx-migration
+  severity: error
+  effort: {setup: 4, per_file: 1}
+  match:
+    anywhere: true
+    includes: [sys/pps.h, pps.h]
+    calls: [pps_decoder_initialize, pps_decoder_parse_pps_str, pps_encoder_initialize, pps_encoder_start_object, ppsparse]
+    strings: ["^/pps/"]
+  message: "`{symbol}` uses PPS, which the QNX 8.0 discontinuation notice lists as discontinued."
+  fix: "Move the data path to one of the alternatives the notice names (MQTT, RabbitMQ or Fast DDS), or to plain files/message passing; the Qt port replaced its PPS clipboard with a file-based one."
+  docs: [*discg]
+  evidence: [aports:extra/qt6-base/001-enable-file-base-clipboard.patch]
+  confidence: corpus
+
+- id: PS706
+  name: kernel-api-discontinued
+  title: Kernel calls and flags discontinued in QNX 8.0
+  category: qnx-migration
+  severity: error
+  effort: {setup: 1, per_file: 0.5}
+  match:
+    anywhere: true
+    calls: [MsgKeyData, MsgKeyData_r, MsgReceivePulsev, MsgReceivePulsev_r, SyncDestroy, SyncMutexEvent, SyncMutexRevive, pthread_sleepon_lock, pthread_sleepon_unlock, pthread_sleepon_wait, pthread_sleepon_timedwait, pthread_sleepon_signal, pthread_sleepon_broadcast, procmgr_guardian, PowerSetActive, PowerGetActive, PowerParameter, pthread_rwlockattr_getclock, pthread_rwlockattr_setclock, resmgr_handle_tune, resmgr_handle_grow, resmgr_pause_queue, resmgr_pause_resume, cfgopen, fcfgopen, ham_action_control, ham_condition_control, ham_entity_control]
+    symbols: [_NTO_CHF_NET_MSG, _NTO_COF_UNREGEVENTS, PROCMGR_AID_INTERRUPTEVENT, PROCMGR_AID_V86, PROCMGR_AID_KEYDATA, PROCMGR_AID_XTHREAD_THREADCTL, SHMCTL_GLOBAL, SHMCTL_PRIV, SHMCTL_LOWERPROT, SHMCTL_NODERFRAG, SHMCTL_HIGHUSAGE, DISPATCH_FLAG_CHANNEL_COIDDEATH, DCMD_PROC_WAITSTOP]
+  message: "`{symbol}` is listed as discontinued in the QNX 8.0 discontinuation notice."
+  include_notes:
+    "Sync*": "SDP 8.0 still declares it in <sys/neutrino.h> and libc exports it, so this builds; the notice says to move off it."
+    "pthread_sleepon_*": "SDP 8.0 still declares it in <pthread.h> and libc exports it, so this builds; the notice says to move off it."
+    "pthread_rwlockattr_*clock": "SDP 8.0 still declares it in <pthread.h> and libc exports it, so this builds; the notice says to move off it."
+    "resmgr_pause_*": "SDP 8.0 still declares it in <sys/resmgr.h> and libc exports it, so this builds; the notice says to move off it."
+    "ham_*_control": "SDP 8.0 still declares it in <ha/ham.h> and libham exports it, so this builds; the notice says to move off it."
+    "SHMCTL_*": "SDP 8.0 <sys/mman.h> still defines it (SHMCTL_NODERFRAG is gone), so this builds; the notice says to drop it."
+    "_NTO_CHF_NET_MSG": "SDP 8.0 <sys/neutrino.h> still defines it, so this builds; Qnet message flags have no effect on 8.0 per the notice."
+    "PROCMGR_AID_INTERRUPTEVENT": "SDP 8.0 <sys/procmgr.h> still defines it, so this builds; the notice says to drop it."
+    "DISPATCH_FLAG_CHANNEL_COIDDEATH": "SDP 8.0 <sys/dispatch.h> still defines it, so this builds; the notice says to drop it."
+    "DCMD_PROC_WAITSTOP": "SDP 8.0 <sys/procfs.h> still defines it, so this builds; the notice says to drop it."
+  fix: >-
+    {note}
+    SyncDestroy() -> SyncTypeDestroy(); sleepon calls -> pthread_cond_*/pthread_mutex_*;
+    pthread_rwlockattr_*clock() -> pthread_rwlock_clockrdlock()/clockwrlock(); resmgr_handle_tune/grow ->
+    dispatch_set_hash_size(); events sent by another process must be registered (no _NTO_COF_UNREGEVENTS);
+    MsgKeyData(), Qnet message flags, the dropped shm_ctl() flags and abilities have no replacement:
+    remove them.
+  fix_symbols: [pthread_cond_wait]
+  sdk_present: [SyncDestroy, SyncMutexEvent, pthread_sleepon_lock, pthread_sleepon_unlock, pthread_sleepon_wait,
+    pthread_sleepon_timedwait, pthread_sleepon_signal, pthread_sleepon_broadcast, pthread_rwlockattr_getclock,
+    pthread_rwlockattr_setclock, resmgr_pause_queue, resmgr_pause_resume, ham_action_control,
+    ham_condition_control, ham_entity_control, _NTO_CHF_NET_MSG, PROCMGR_AID_INTERRUPTEVENT, SHMCTL_GLOBAL,
+    SHMCTL_PRIV, SHMCTL_LOWERPROT, SHMCTL_HIGHUSAGE, DISPATCH_FLAG_CHANNEL_COIDDEATH, DCMD_PROC_WAITSTOP]
+  docs: [*disck, *disca, *migk]
+  evidence: []
+  confidence: doc
+
+- id: PS707
+  name: rcvid-int
+  title: Receive IDs stored in an int
+  category: qnx-migration
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    anywhere: true
+    int_from_call: [MsgReceive, MsgReceivev, MsgReceive_r, MsgReceivev_r, MsgReceivePulse]
+  message: "`{symbol}`: QNX 8.0 receive IDs are rcvid_t (64-bit); an int truncates them and later comparisons with ctp->rcvid fail."
+  fix: "Declare the variable as rcvid_t. Code that must still build on 7.x can add #ifndef __RCVID_T_SIZE / typedef int rcvid_t; / #endif (migration guide)."
+  docs: [*migk]
+  evidence: []
+  confidence: doc
+
+- id: PS708
+  name: i2c-spi-devctl
+  title: I2C devctl commands and the SPI framework API changed in QNX 8.0
+  category: qnx-migration
+  severity: error
+  effort: {setup: 1.5, per_file: 1}
+  match:
+    anywhere: true
+    symbols: [DCMD_I2C_SET_SLAVE_ADDR, DCMD_I2C_MASTER_SEND, DCMD_I2C_MASTER_RECV]
+    calls: [spi_open, spi_close, spi_setcfg, spi_getdevinfo, spi_getdrvinfo, spi_read, spi_write, spi_xchange, spi_cmdread, spi_dma_xchange]
+  message: "`{symbol}` is discontinued in QNX 8.0."
+  fix: >-
+    I2C: use DCMD_I2C_SEND / DCMD_I2C_RECV and put the slave address in i2c_send_t / i2c_recv_t. SPI: open()
+    the SPI device and use read()/write() with the DCMD_SPI_SET_CONFIG, DCMD_SPI_GET_DEVINFO,
+    DCMD_SPI_GET_DRVINFO and DCMD_SPI_DATA_XCHNG devctl() commands.
+  docs: [*migb, *disca]
+  evidence: []
+  confidence: doc
+
+- id: PS709
+  runtime: true   # true at run time; compiles fine, so verify does not score it
+  name: process-shared-sync
+  title: Shared-memory locks without PTHREAD_PROCESS_SHARED
+  category: qnx-migration
+  severity: warning
+  effort: {setup: 1, per_file: 0.5}
+  match:
+    anywhere: true
+    calls_without:
+      calls: [pthread_mutex_init, pthread_cond_init, pthread_rwlock_init, pthread_barrier_init]
+      unless: [pthread_mutexattr_setpshared, pthread_condattr_setpshared, pthread_rwlockattr_setpshared, pthread_barrierattr_setpshared, PTHREAD_PROCESS_SHARED]
+      requires_any: [shm_open, MAP_SHARED, shmat]
+  message: "`{symbol}` initialises a lock in a file that also maps shared memory, but nothing sets PTHREAD_PROCESS_SHARED; on QNX 8.0 synchronization objects are no longer shareable between processes by default."
+  fix: "If the object lives in shared memory, set the pshared attribute (pthread_mutexattr_setpshared(&a, PTHREAD_PROCESS_SHARED) and the condvar/rwlock/barrier equivalents) before init."
+  fix_symbols: [pthread_mutexattr_setpshared]
+  docs: [*migk]
+  evidence: []
+  confidence: doc
+
+- id: PS710
+  runtime: true   # true at run time; compiles fine, so verify does not score it
+  name: runmask-other-thread
+  title: Setting another thread's runmask fails on QNX 8.0
+  category: qnx-migration
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    anywhere: true
+    calls_with_arg: {ThreadCtlExt: [2, "RUNMASK"], ThreadCtlExt_r: [2, "RUNMASK"]}
+    calls: [posix_spawnattr_setrunmask, posix_spawnattr_getrunmask]
+  message: "`{symbol}`: on QNX 8.0 a runmask can only be changed by the thread itself (ENOTSUP otherwise), and it must match a CPU cluster defined at boot."
+  fix: "Have each thread call ThreadCtl(_NTO_TCTL_RUNMASK, ...) for itself, define the clusters in the startup/procnto configuration, and use pthread_spawnattr_setrunmask_np() instead of the deprecated posix_spawnattr_setrunmask()."
+  fix_symbols: [ThreadCtl]
+  docs: [*migk, https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/threadctl.html]
+  evidence: []
+  confidence: doc
+
+- id: PS711
+  name: legacy-slogger
+  title: Legacy slogger API
+  category: qnx-migration
+  severity: note
+  effort: {setup: 0.5, per_file: 0.25}
+  match:
+    anywhere: true
+    includes: [sys/slog.h]
+    calls: [slogf, vslogf, slogb, slogi]
+  message: "`{symbol}` is the legacy slogger API; QNX 8.0 logs through slogger2 (syslogd is discontinued)."
+  fix: "Port to slog2_register()/slog2f(), or run the program with LD_PRELOAD=libslog2shim.so, which routes slogger calls to slogger2."
+  fix_symbols: [slog2_register, slog2f]
+  sdk_present: [sys/slog.h]
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/slogger2.html, *discg]
+  evidence: []
+  confidence: doc
+
+- id: PS712
+  name: deprecated-qnx-macros
+  title: __QNXNTO__ and _NTO_VERSION are deprecated
+  category: qnx-migration
+  severity: note
+  effort: {setup: 0, per_file: 0.1}
+  match:
+    anywhere: true
+    ppcond_macros: [__QNXNTO__, _NTO_VERSION]
+  message: "`{symbol}` is deprecated in QNX 8.0; __QNX__ is defined to the OS version times 100 (800)."
+  fix: "Test defined(__QNX__), and __QNX__ >= 800 for 8.0-only code."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/manifests.html, *discg]
+  evidence: []
+  confidence: doc
+
+- id: PS713
+  name: qnx7-build-targets
+  title: Build files that only know QNX 6/7 or 32-bit QNX targets
+  category: qnx-migration
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    build_regex:
+      files: [CMakeLists.txt, "*.cmake", configure.ac, configure.in, configure, "*.m4", Makefile, Makefile.am, Makefile.in, GNUmakefile, "*.mk", meson.build]
+      patterns:
+        - "\\*?qnx\\[67\\]\\*?|nto-qnx[67](\\.\\d)*\\b"
+        - "gcc_nto(x86|armv7le|armle)\\b|\\bntoarmv7le\\b|\\bntox86\\b(?!_64)"
+        - "(^|[\\s\"'])-lunix\\b"
+  message: "`{symbol}`: QNX 8.0 hosts identify as nto-qnx8.0.0 and qcc builds only for aarch64le and x86_64, so this branch or flag is stale."
+  fix: "Match *qnx* (or nto-qnx8*) instead of qnx[67], drop 32-bit targets, and drop -lunix; the bash port replaces its qnx[67] case and -lunix with -lregex -lsocket."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html]
+  evidence: [aports:core/bash/fix-qnx.patch]
+  confidence: corpus
+
+- id: PS714
+  name: no-audio
+  title: QNX OS 8.0 has no audio stack
+  category: qnx-migration
+  severity: warning
+  effort: {setup: 3, per_file: 1}
+  match:
+    anywhere: true
+    includes: [sys/asoundlib.h, alsa/asoundlib.h]
+  message: "`<{symbol}>`: the QNX 8.0 migration guide says QNX OS does not currently support any audio functionality (io-audio and deva-* drivers are gone)."
+  fix: "Build the project without its audio backend on QNX (most have a null or file sink option), or keep audio on another processor."
+  docs: [*migb]
+  evidence: []
+  confidence: doc
+
+# ---------------------------------------------------------------- build system
+- id: PS601
+  name: cmake-linux-check
+  title: CMake logic that equates Unix with Linux
+  category: build-system
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    build_regex:
+      files: [CMakeLists.txt, "*.cmake"]
+      patterns:
+        - "CMAKE_SYSTEM_NAME\\}?\\s+(STREQUAL|MATCHES|EQUAL)\\s+\"?Linux"
+        - "\\bif\\s*\\(\\s*(NOT\\s+)?LINUX\\s*\\)"
+        - "\\bUNIX\\s+AND\\s+NOT\\s+APPLE\\b"
+  message: "`{symbol}`: QNX is UNIX but not Linux, so this either skips QNX or sends it down the Linux path."
+  fix: Add an explicit QNX branch (CMAKE_SYSTEM_NAME is "QNX", and the QNX toolchain sets QNX) as the aws-c-common, aws-c-io and llama.cpp ports do.
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: [aports:extra/aws-c-common/0001-add-qnx-build.patch, aports:extra/aws-c-io/0001-add-qnx-build.patch]
+  confidence: corpus
+
+- id: PS602
+  name: cmake-processor-exact
+  title: Exact match on CMAKE_SYSTEM_PROCESSOR
+  category: build-system
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    build_regex:
+      files: [CMakeLists.txt, "*.cmake"]
+      patterns:
+        - "CMAKE_SYSTEM_PROCESSOR(_LC)?\\}?\\s+STREQUAL\\s+\"?(aarch64|arm64|AARCH64|ARM64)\"?"
+  message: "`{symbol}`: QNX reports aarch64 as \"aarch64le\" (and the self-hosted toolchain reports \"unknown\")."
+  fix: Use MATCHES "aarch64" (libjpeg-turbo port); on self-hosted builds fall back to uname -m (llama.cpp port).
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: [aports:extra/libjpeg-turbo/allow-aarch64le-as-aarch64.patch, aports:extra/llama.cpp/0003-qnx-platform-compat.patch]
+  confidence: corpus
+
+- id: PS603
+  name: c90-standard
+  title: C90/C89 language standard
+  category: build-system
+  severity: error
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    build_regex:
+      files: [CMakeLists.txt, "*.cmake", meson.build, configure.ac, configure.in, Makefile, Makefile.am, GNUmakefile, "*.mk"]
+      patterns:
+        - "-std=(c89|c90|iso9899:1990|iso9899:199409)\\b"
+        - "\\bC_STANDARD\\s+\"?(90|89)\"?"
+        - "c_std\\s*=\\s*'?(c89|c90)\\b"
+        - "(^|\\s)-ansi(\\s|$|\")"
+  message: "`{symbol}`: QNX system headers use the C99 inline keyword, so every file fails at the first #include <stdlib.h>. (gnu89/gnu90 are fine: GNU C90 knows inline.)"
+  fix: Build with -std=c99 or newer; if CMAKE_C_STANDARD is a cache variable, pass -DCMAKE_C_STANDARD=99 instead of patching (cJSON port; QNX agent-skills notes).
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: [aports:extra/cJSON/00-c99.patch]
+  confidence: skill
+  verify_errors: "expected ';' before 'int'"
+
+- id: PS604
+  name: missing-libsocket
+  title: Socket code but no libsocket on the link line
+  category: build-system
+  severity: warning
+  effort: {setup: 0.5, per_file: 0}
+  match:
+    project_link:
+      library: socket
+      # generic names (std::bind, Qt's connect()) only count in files that include a socket header
+      generic_calls: [connect, bind, listen, accept]
+      generic_needs_include: [sys/socket.h, netdb.h, arpa/inet.h, netinet/in.h, sys/un.h]
+      calls: [socket, getaddrinfo, gethostbyname, getnameinfo, inet_pton, inet_ntop, setsockopt, getsockopt, recvfrom, sendto, recvmsg, sendmsg, recvmmsg, sendmmsg, accept4, socketpair, getifaddrs, if_nametoindex, gethostbyaddr, getservbyname, inet_addr, inet_ntoa]
+  message: "Sources call `{symbol}`, but no build file links libsocket; QNX keeps the sockets API out of libc."
+  fix: >-
+    Link socket on QNX: target_link_libraries(<t> PRIVATE socket) inside if(QNX), -lsocket in
+    Makefiles, link_args for meson. Autotools projects that use AC_SEARCH_LIBS(socket, socket) find it
+    on their own.
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: [aports:extra/gcr/set-_XOPEN_SOURCE-a-vlaue-and-link-libsocket.patch, aports:extra/llama.cpp/0003-qnx-platform-compat.patch, aports:extra/chrony/00-build-patches.patch, aports:core/bash/fix-qnx.patch, aports:extra/sdl2-net/SDL_net-iosock.patch, aports:extra/valkey/fix-IOV_MAX.patch]
+  confidence: corpus
+
+- id: PS605
+  name: missing-libregex
+  title: regcomp() but no libregex on the link line
+  category: build-system
+  severity: warning
+  effort: {setup: 0.5, per_file: 0}
+  match:
+    project_link:
+      library: regex
+      calls: [regcomp, regexec, regfree, regerror]
+  message: "Sources call `{symbol}`, but no build file links libregex; on QNX regex is a separate library."
+  fix: Add -lregex on QNX (bash port).
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: [aports:core/bash/fix-qnx.patch]
+  confidence: corpus
+
+- id: PS606
+  name: missing-libfsnotify
+  title: inotify but no libfsnotify on the link line
+  category: build-system
+  severity: warning
+  effort: {setup: 0.25, per_file: 0}
+  match:
+    project_link:
+      library: fsnotify
+      calls: [inotify_init, inotify_init1, inotify_add_watch]
+  message: "Sources call `{symbol}`; on QNX 8.0 that symbol is in libfsnotify."
+  fix: Link with -lfsnotify on QNX.
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/i/inotify_init.html]
+  evidence: []
+  confidence: doc
+
+- id: PS607
+  name: autotools-host-os-list
+  title: configure host_os case lists without QNX
+  category: build-system
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    build_regex:
+      files: [configure.ac, configure.in, "*.m4", configure]
+      patterns:
+        - "^\\s*\\(?\\s*(\\*-)?(linux\\*|linux-gnu\\*|\\*linux\\*)\\s*\\|[^)]*(freebsd|netbsd|openbsd|darwin|solaris|sunos|aix|cygwin|gnu\\*)[^)]*\\)"
+      exclude: "(qnx|nto)"
+  message: "`{symbol}`: this host case list names Linux and other systems but not nto-qnx*."
+  fix: Add nto-qnx* where QNX should share the branch (ncurses and dhcpcd ports), or give it its own case.
+  docs: [*pg]
+  evidence: [aports:core/ncurses/0002-fix-qnx.patch, aports:extra/dhcpcd/fix_qnx.patch]
+  confidence: corpus
+
+- id: PS608
+  name: meson-linux-check
+  title: Meson checks for host_machine.system() == 'linux'
+  category: build-system
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    build_regex:
+      files: [meson.build]
+      patterns:
+        - "host_machine\\.system\\(\\)\\s*(==|!=)\\s*'linux'"
+        - "host_machine\\.system\\(\\)\\s+(not\\s+)?in\\s+\\[[^\\]]*'linux'"
+      exclude: "qnx"
+  message: "`{symbol}`: meson reports 'qnx' on QNX, so this branch is skipped there."
+  fix: Add 'qnx' where it should share the Linux branch, or add a QNX branch.
+  docs: [*pg]
+  evidence: []
+  confidence: knowledge
+
+- id: PS609
+  name: make-uname-linux
+  title: Makefile platform switch on uname -s
+  category: build-system
+  severity: warning
+  effort: {setup: 0.5, per_file: 0.5}
+  match:
+    build_regex:
+      files: [Makefile, GNUmakefile, makefile, "*.mk", Makefile.in, Makefile.am]
+      patterns:
+        - "ifn?eq\\s*\\(\\s*\\$\\((uname_S|UNAME_S|UNAME|OS|uname|HOST_OS|TARGET_OS|detected_OS)\\)\\s*,\\s*Linux\\s*\\)"
+  message: "`{symbol}`: on QNX uname -s prints QNX, so the Linux-only flags here are not applied (and nothing replaces them)."
+  fix: Add an ifeq ($(uname_S),QNX) block with -lsocket and friends (valkey port).
+  docs: [*pg]
+  evidence: [aports:extra/valkey/fix-IOV_MAX.patch]
+  confidence: corpus
+
+- id: PS610
+  name: linux-only-link-libs
+  title: Link libraries that may not exist on QNX
+  category: build-system
+  severity: note
+  effort: {setup: 0.25, per_file: 0}
+  match:
+    build_regex:
+      files: [CMakeLists.txt, "*.cmake", meson.build, Makefile, Makefile.am, Makefile.in, GNUmakefile, "*.mk", configure.ac]
+      patterns:
+        - "(^|[\\s\"'])-l(anl|cap|systemd|udev|aio|numa)\\b"
+        - "target_link_libraries\\s*\\([^)]*\\b(anl|cap|systemd|udev|numa)\\b[^)]*\\)"
+  message: "`{symbol}`: systemd, udev, libcap, libnuma, libaio and glibc's libanl are Linux libraries with no QNX build."
+  fix: "Wrap the library and the code that needs it in if(NOT QNX), or make the feature optional at configure time."
+  docs: [*pg]
+  evidence: [aports:extra/valkey/fix-IOV_MAX.patch]
+  confidence: knowledge
+
+- id: PS611
+  name: split-stack
+  title: -fsplit-stack is not supported by qcc
+  category: build-system
+  severity: error
+  effort: {setup: 0.5, per_file: 0}
+  match:
+    build_regex:
+      files: [CMakeLists.txt, "*.cmake", meson.build, Makefile, Makefile.am, Makefile.in, configure.ac, "*.mk"]
+      patterns: ["-fsplit-stack"]
+  message: "`-fsplit-stack` relies on growable stacks, which QNX does not provide."
+  fix: Remove it on QNX and size the main thread's stack with qcc -N <size>.
+  docs: [https://github.com/qnx/qnx-agent-skills/blob/main/skills/qnx-platform-facts/SKILL.md]
+  evidence: []
+  confidence: skill
+
+- id: PS612
+  name: config-sub-without-qnx
+  title: config.sub too old for the QNX 8.0 aarch64le triplet
+  category: build-system
+  severity: note
+  effort: {setup: 0.5, per_file: 0}
+  match:
+    file_lacks:
+      files: [config.sub]
+      pattern: "aarch64le-"
+  message: "This config.sub predates the aarch64le CPU name (GNU config learned `aarch64le-*` in 2022), so ./configure --host=aarch64le-unknown-nto-qnx8.0.0 stops with 'machine not recognized'. x86_64 hosts still work."
+  fix: "Refresh config.sub and config.guess from GNU config (Alpine-style APKBUILDs call update_config_sub, as the fftw port does), or run autoreconf -fi."
+  docs: [https://git.savannah.gnu.org/cgit/config.git/tree/config.sub]
+  evidence: [aports:extra/fftw/APKBUILD]
+  confidence: corpus
+
+- id: PS613
+  name: librt
+  title: The build links librt, which QNX does not have
+  category: build-system
+  severity: error
+  effort: {setup: 0.5, per_file: 0}
+  match:
+    build_regex:
+      files: [CMakeLists.txt, "*.cmake", meson.build, Makefile, Makefile.am, Makefile.in, GNUmakefile, "*.mk"]
+      patterns:
+        - "(^|[\\s\"'])-lrt\\b"
+        - "find_library\\(\\s*'rt'"
+        - "dependency\\(\\s*'rt'"
+        - "find_library\\(\\s*\\w+\\s+(NAMES\\s+)?rt\\b"
+        - "target_link_libraries\\s*\\([^)]*\\brt\\b[^)]*\\)"
+      exclude: "required\\s*:\\s*false|AC_SEARCH_LIBS"
+  message: "`{symbol}`: QNX 8.0 has no librt. clock_gettime, timer_create, shm_open, mq_open and sem_open are all in libc (checked against the SDP 8.0 libraries), so the link or configure step fails for nothing."
+  fix: "Drop rt on QNX: in Meson find_library('rt', required: host_machine.system() != 'qnx'), in CMake if(NOT QNX) around it, in Makefiles leave -lrt out when uname is QNX."
+  docs: [https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/c/clock_gettime.html]
+  evidence: []
+  confidence: sdk
+- id: PS614
+  name: autoconf-malloc-cross
+  title: AC_FUNC_MALLOC / AC_FUNC_REALLOC when cross-compiling for QNX
+  category: build-system
+  severity: error
+  effort: {setup: 0.25, per_file: 0}
+  match:
+    build_regex:
+      files: [configure.ac, configure.in, "*.m4"]
+      patterns: ["\\bAC_FUNC_(MALLOC|REALLOC)\\b"]
+      exclude: "^\\s*(dnl|#)"
+  message: "`{symbol}`: a cross configure cannot run the malloc(0) test, assumes the worst and renames malloc to rpl_malloc, which the project rarely provides; the QNX link then fails with undefined rpl_malloc. On QNX 8.0 malloc(0) and realloc(NULL, 0) return non-NULL (checked on the 8.0 x86_64 target)."
+  fix: "Pass ac_cv_func_malloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes to ./configure for QNX (or set them in the port's config.site)."
+  docs: [https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node/Particular-Functions.html]
+  evidence: ["target: results/port-demo/4-malloc0-on-qnx.log (malloc(0) and realloc(NULL, 0) non-NULL on QNX 8.0 x86_64); microcom port, results/port-demo/3-build-qnx.log"]
+  confidence: sdk
+  verify_errors: "undefined reference to .rpl_(malloc|realloc)"

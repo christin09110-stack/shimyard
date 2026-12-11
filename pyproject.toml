@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shimyard"
+version = "0.2.0"
+description = "Pre-flight scanner for porting C/C++ projects from Linux to QNX 8.0"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+  "tree-sitter==0.26.0",
+  "tree-sitter-c==0.24.2",
+  "tree-sitter-cpp==0.23.4",
+  "PyYAML==6.0.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+shimyard = "shimyard.cli:main"
+portscout = "shimyard.cli:main"   # the earlier name, kept for scripts frozen before the rename
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+shimyard = ["rules/*.yaml", "data/*.tsv", "data/*.json", "data/shims/*.h", "data/shims/*.c"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

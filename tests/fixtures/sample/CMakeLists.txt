@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(sample C)
+add_executable(sample linuxisms.c)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  target_link_libraries(sample rt dl udev)
+endif()
