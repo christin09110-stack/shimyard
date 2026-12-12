@@ -3,7 +3,8 @@
 Two patches on github.com/qnx-ports/epoll `aea4585`, each run on the QNX 8.0 x86_64 guest under
 QEMU (1 GB) on 2026-12-11 with the same 81 epoll checks as `../on-qnx.log`
 (`tools/qnx_ports_epoll`: Linux values for the missing flags, `epoll_pwait` an ENOSYS stub,
-waits with timeout -1 capped at 3 s, a crashing group skipped on the next run). Not sent upstream.
+waits with timeout -1 capped at 3 s, a crashing group skipped on the next run). Both fixes are open upstream for review as
+https://github.com/qnx-ports/epoll/pull/8, with issues #2 to #7 on the same repository.
 
 - `0001-Wake-waiters-when-EPOLL_CTL_ADD-or-EPOLL_CTL_MOD-fin.patch`: an ADD or MOD of a descriptor
   that is already ready wakes the waiters.

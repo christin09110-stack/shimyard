@@ -91,6 +91,7 @@ long sys_time(long nr, regs_t *c, struct tb *t);
 long sys_event(long nr, regs_t *c, struct tb *t);
 long sys_sched(long nr, regs_t *c, struct tb *t);
 long sys_sysv(long nr, regs_t *c, struct tb *t);
+long sys_misc(long nr, regs_t *c, struct tb *t);
 void sysv_after_fork(void);
 long ev_read(int fd, void *buf, size_t n);
 long ev_write(int fd, const void *buf, size_t n);

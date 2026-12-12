@@ -66,13 +66,15 @@ static const int sig_tab[32] = {
 int sig_l2q(int lx)
 {
 	if (lx > 0 && lx < 32) return sig_tab[lx];
-	if (lx >= 34 && lx < 34 + (SIGRTMAX - SIGRTMIN)) return SIGRTMIN + (lx - 34);   /* SIGRTMAX is the runtime's kick */
+	/* Linux 32, 33 (used by glibc: timers/cancellation, setxid) and 34.. map onto QNX's SIGRTMIN..SIGRTMAX-1;
+	 * SIGRTMAX is the runtime's kick */
+	if (lx >= 32 && lx < 32 + (SIGRTMAX - SIGRTMIN)) return SIGRTMIN + (lx - 32);
 	return 0;
 }
 int sig_q2l(int q)
 {
 	for (int i = 1; i < 32; i++) if (sig_tab[i] == q) return i;
-	if (q >= SIGRTMIN && q < SIGRTMAX) return 34 + (q - SIGRTMIN);
+	if (q >= SIGRTMIN && q < SIGRTMAX) return 32 + (q - SIGRTMIN);
 	return q;
 }
 int wstatus_q2l(int st)

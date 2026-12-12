@@ -13,6 +13,8 @@
 /* Directory streams: QNX hands out entries through readdir() on a DIR, so each guest
  * directory fd gets a DIR over a dup of it, kept until the guest closes the fd. */
 static DIR *g_dirs[1024];
+static long pipe_sz[1024];
+static unsigned char lease[1024];
 static void dir_forget(int fd) { if (fd >= 0 && fd < 1024 && g_dirs[fd]) { closedir(g_dirs[fd]); g_dirs[fd] = NULL; } }
 
 static long sys_getdents64(int fd, char *buf, size_t len)
@@ -97,6 +99,12 @@ static long sys_fstatat(int dfd, const char *path, struct lx_stat *ls, long flag
 /* poll with Linux event bits; descriptors watched by an epoll set are re-armed afterwards */
 static long do_poll(struct pollfd *p, unsigned long n, int ms)
 {
+	if (!n) {   /* a pure sleep (glibc's pause() is ppoll(NULL, 0, NULL)): wait for a signal or the timeout */
+		if (ms == 0) return 0;
+		struct timespec ts = { ms / 1000, (ms % 1000) * 1000000L };
+		int r = ms < 0 ? pause() : nanosleep(&ts, NULL);
+		return r < 0 ? lx_err(errno) : 0;
+	}
 	for (unsigned long i = 0; i < n; i++) {
 		short e = p[i].events, q = 0;
 		if (e & 1) q |= POLLIN; if (e & 2) q |= POLLPRI; if (e & 4) q |= POLLOUT;
@@ -362,11 +370,30 @@ long sys_fs(long nr, regs_t *c, struct tb *t)
 			}
 			return 0;
 		}
-		case 1033 /* F_GETPIPE_SZ */: return 65536;
+		case 1033 /* F_GETPIPE_SZ */: { struct stat st; if (fstat(a0, &st) < 0) return -LX_EBADF; if (!S_ISFIFO(st.st_mode)) return -LX_EBADF; return (a0 < 1024 && pipe_sz[a0]) ? pipe_sz[a0] : 65536; }
+		case 1024 /* F_SETLEASE */: {
+			struct stat st;
+			if (fstat(a0, &st) < 0) return -LX_EBADF;
+			if (!S_ISREG(st.st_mode)) return -LX_EINVAL;
+			if (a2 > 2) return -LX_EINVAL;
+			int acc = fcntl(a0, F_GETFL) & O_ACCMODE;
+			if (a2 == 0 && acc != O_RDONLY) return -LX_EAGAIN;   /* read lease needs a read-only open */
+			if (a0 < 1024) lease[a0] = a2 + 1;
+			return 0;
+		}
+		case 1025 /* F_GETLEASE */: return (a0 < 1024 && lease[a0]) ? lease[a0] - 1 : 2 /* F_UNLCK */;
 		case 8 /* F_SETOWN */: case 15 /* F_SETOWN_EX */: return 0;
 		case 9 /* F_GETOWN */: return 0;
 		case 10 /* F_SETSIG */: case 11 /* F_GETSIG */: return 0;
-		case 1031 /* F_SETPIPE_SZ */: return (long)a2 <= 65536 ? 65536 : -LX_EPERM;
+		case 1031 /* F_SETPIPE_SZ */: {
+			struct stat st; if (fstat(a0, &st) < 0) return -LX_EBADF;
+			if (!S_ISFIFO(st.st_mode)) return -LX_EBADF;
+			if ((long)a2 > (1L << 20) && id_view(geteuid()) != 0) return -LX_EPERM;
+			if ((long)a2 > (1L << 31)) return -LX_EINVAL;
+			long sz = a2 < PG ? PG : 1L << (64 - __builtin_clzl(a2 - 1));
+			if (a0 < 1024) pipe_sz[a0] = sz;
+			return sz;   /* recorded: QNX pipes keep their own buffer size */
+		}
 		}
 		return -LX_EINVAL;
 	case LX_umask: return umask(a0);

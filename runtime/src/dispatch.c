@@ -5,7 +5,7 @@
 
 long sys_gpu(long nr, regs_t *c, struct tb *t);   /* runtime/gpu/shim/sys_gpu.c: DRM ioctls */
 static long (*const groups[])(long, regs_t *, struct tb *) = {
-	sys_gpu, sys_fs, sys_mem, sys_time, sys_proc, sys_thread, sys_sig, sys_net, sys_event, sys_sched, sys_sysv,
+	sys_gpu, sys_fs, sys_mem, sys_time, sys_proc, sys_thread, sys_sig, sys_net, sys_event, sys_sched, sys_sysv, sys_misc,
 };
 
 static long run(long nr, regs_t *c, struct tb *t)
