@@ -1,0 +1,13 @@
+# QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ ./qforkexec 300 ./qtiny
+fork+exec+wait of ./qtiny: 300 rounds, 758.9 us each
+$ ./qspawn 300 ./qtiny
+posix_spawn+wait of ./qtiny: 300 rounds, 551.4 us each
+$ ./qspawn 300 ./shimx ./ltiny
+posix_spawn+wait of ./shimx: 300 rounds, 1017.2 us each
+$ ./shimx ./lforkexec 300 ./ltiny
+fork+exec+wait of ./ltiny: 300 rounds, 2054.7 us each
+$ ./shimx ./lvforkexec 300 ./ltiny
+vfork+exec+wait of ./ltiny: 300 rounds, 1116.6 us each
+$ ./shimx ./lvforkexec 300 ./ltiny
+vfork+exec+wait of ./ltiny: 300 rounds, 1802.4 us each

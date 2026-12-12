@@ -1,0 +1,30 @@
+# Sat Dec 12 05:19:54 PM UTC 2026 same guest booted with GPU=intel: -display egl-headless,rendernode=/dev/dri/renderD128 (Intel Arc iGPU, host Mesa iris), NVIDIA libs not loaded
+qemu pid 3108350: sum of drm-engine-render (ns) over /proc/3108350/fdinfo/* (readable without root) before: 10031580
+EGL_VENDOR      Mesa Project
+EGL_VERSION     1.5
+EGL_CLIENT_APIS OpenGL OpenGL_ES 
+GL_VENDOR       Mesa
+GL_RENDERER     virgl (Mesa Intel(R) Arc(tm) Graphics (MTL))
+GL_VERSION      OpenGL ES 3.2 Mesa 25.1.9
+GLSL            OpenGL ES GLSL ES 3.20
+first frame     6.6 ms (1920x1080, 256 march steps)
+bench           2000 frames in 4.81 s: 2.40 ms/frame, 416.0 fps, 862.6 Mpix/s
+centre pixel    212 226 248
+wrote           /tmp/s.png
+OpenGL core profile renderer: virgl (Mesa Intel(R) Arc(tm) Graphics (MTL))
+OpenGL compatibility profile renderer: virgl (Mesa Intel(R) Arc(tm) Graphics (MTL))
+OpenGL ES profile renderer: virgl (Mesa Intel(R) Arc(tm) Graphics (MTL))
+EGL device 0: virgl (Mesa Intel(R) Arc(tm) Graphics (MTL))
+GL_VENDOR    Mesa
+GL_RENDERER  virgl (Mesa Intel(R) Arc(tm) Graphics (MTL))
+GL_VERSION   4.3 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+moderngl     5.13.0   python 3.12.16   platform linux
+first frame  42.0 ms  (1280x720, 182 tori x 4096 triangles = 745472 triangles, 4x MSAA)
+bench        3000 frames in 8.69 s: 2.90 ms/frame, 345.3 fps
+centre pixel 115 134 204
+wrote        /tmp/m-intel.png (565684 bytes)
+drm-engine-render after: 65627276260  (delta 65617 ms of Intel GPU render-engine time used by qemu)
+
+# re-measured with each DRM client counted once (fdinfo grouped by drm-client-id); the 'delta' above summed duplicate fds of the same client
+bench           2000 frames in 4.69 s: 2.34 ms/frame, 426.8 fps, 884.9 Mpix/s
+Intel render-engine busy time of qemu's DRM clients: 4633 ms during 4.986069584 s wall (ssh + startup included)

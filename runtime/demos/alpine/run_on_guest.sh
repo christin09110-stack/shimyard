@@ -2,7 +2,7 @@
 # Alpine 3.25 minirootfs (fetched and signature-checked by runtime/distro/shimyard-distro, unpacked
 # with QNX tar into /lx/alpine) driven entirely by its own Linux binaries under shimx on QNX 8.0.
 # Run on the guest: sh run_on_guest.sh
-R=/lx/alpine
+R=${R:-/lx/alpine}
 S="/data/rt/shimx -r $R"
 echo "nameserver 10.0.2.3" > $R/etc/resolv.conf          # QEMU user-net DNS
 run() { echo "\$ shimx -r $R $*"; $S "$@"; echo "[exit $?]"; }

@@ -407,6 +407,38 @@ long sys_fs(long nr, regs_t *c, struct tb *t)
 	case LX_utimensat: case LX_utimes: return 0;
 	case LX_fsync: case LX_fdatasync: return R(fsync(a0));
 	case 40 /* sendfile */: return do_sendfile(a0, a1, (int64_t *)a2, a3);
+	case LX_memfd_create: {
+		if (a1 & ~0xfUL) return -LX_EINVAL;
+		int fd = shm_open(SHM_ANON, O_RDWR | O_CREAT, 0600);   /* an anonymous QNX shared memory object */
+		if (fd < 0) return lx_err(errno);
+		if (a1 & 1 /* MFD_CLOEXEC */) fcntl(fd, F_SETFD, FD_CLOEXEC);
+		return fd;
+	}
+	case 326 /* copy_file_range */: {
+		if (a5) return -LX_EINVAL;
+		int64_t *in_off = (int64_t *)a1, *out_off = (int64_t *)a3;
+		if (out_off) {   /* write at an offset: through pwrite */
+			char buf[16 << 10]; long done = 0;
+			while ((unsigned long)done < a4) {
+				size_t w = a4 - done < sizeof buf ? a4 - done : sizeof buf;
+				ssize_t n = in_off ? pread(a0, buf, w, *in_off + done) : read(a0, buf, w);
+				if (n <= 0) { if (n < 0 && !done) return lx_err(errno); break; }
+				if (pwrite(a2, buf, n, *out_off + done) != n) return done ? done : lx_err(errno);
+				done += n;
+			}
+			if (in_off) *in_off += done;
+			*out_off += done;
+			return done;
+		}
+		return do_sendfile(a2, a0, in_off, a4);
+	}
+	case 285 /* fallocate */: {
+		if (a1 & ~0x7fUL) return -LX_EOPNOTSUPP;
+		if (a1) return -LX_EOPNOTSUPP;                 /* KEEP_SIZE, PUNCH_HOLE, ...: not provided */
+		if ((long)a2 < 0 || (long)a3 <= 0) return -LX_EINVAL;
+		int e = posix_fallocate(a0, a2, a3);
+		return e ? lx_err(e) : 0;
+	}
 	case LX_flock: {
 		int op = (a1 & 1 ? LOCK_SH : 0) | (a1 & 2 ? LOCK_EX : 0) | (a1 & 4 ? LOCK_NB : 0) | (a1 & 8 ? LOCK_UN : 0);
 		return R(flock(a0, op));

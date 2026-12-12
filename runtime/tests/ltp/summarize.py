@@ -67,11 +67,11 @@ if causes and logdirs:
     for n in names:
         v = per[n]; text = log(n)
         if v in ("FAIL", "BROK"):
-            m = re.search(r'^[^\n]*?(TBROK|TFAIL): ([^\n]*)', text, re.M)
+            m = re.search(r'(TBROK|TFAIL)\s*:\s*(?:[\w.]+:\d+: )?([^\n]*)', text)
             key = m.group(1) + ': ' + norm(m.group(2)) if m else v + ': (no TFAIL/TBROK line)'
             groups[key].append(n)
         elif v == "CONF":
-            m = re.search(r'TCONF: ([^\n]*)', text)
+            m = re.search(r'TCONF\s*:\s*(?:[\w.]+:\d+: )?([^\n]*)', text)
             confs[norm(m.group(1)) if m else '(no TCONF line)'].append(n)
         elif v in ("TIMEOUT", "CRASH"):
             groups[v].append(n)

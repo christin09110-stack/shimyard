@@ -20,8 +20,10 @@ The same files that run on Linux, on QNX 8.0 x86_64 (every row has its log in `r
 | official static busybox 1.35 | shell, pipes, fork + exec, ls, cat, sort, find, sha256sum (`tests/milestones.out`) |
 | CPython 3.12.16 (python-build-standalone) | threads, sockets, json, hashlib; a threaded HTTP server answered 200 of 200 requests from the host (`tests/http.out`) |
 | official onnxruntime 1.32 wheel from PyPI + numpy + Pillow, YOLOX-nano | raw output tensors **bit-identical** to the same wheel on Linux (same SHA-256), 10.3 ms vs 10.1 ms per inference (`demos/onnx/`) |
-| Alpine Linux 3.25 minirootfs, SHA-256 and OpenPGP signature checked | its own `/bin/sh`, `apk update` over HTTPS, `apk add figlet`, then figlet (`distro/`) |
-| stock PyPI moderngl 5.13 on Ubuntu's Mesa 26 | renders on the host's NVIDIA RTX 5000 through virgl: 2.73 ms/frame vs 2.34 ms natively on the host, output within 1 of the host's on every byte (`gpu/`) |
+| Alpine Linux 3.25 minirootfs, SHA-256 and OpenPGP signature checked | its own `/bin/sh`, `apk update` over HTTPS, `apk add jq curl nginx` (13 packages), jq and nginx run, curl fetches over HTTPS with status 200 (`demos/alpine/run.out`, `distro/`) |
+| stock PyPI moderngl 5.13 on Ubuntu's Mesa 26 | renders on the host's NVIDIA RTX 5000 through virgl: 2.73 ms/frame vs 2.34 ms natively on the host, output within 1 of the host's on every byte; host GPU busy 54.5 s of the 54.7 s run (`gpu/`) |
+| Ubuntu's `eglinfo` (Mesa 26.0.8) | `virgl (NVIDIA RTX 5000 Ada Generation Laptop GPU)`, OpenGL 4.2 core (`gpu/results/05-*`) |
+| a Linux program starting another: vfork + execve + wait, 300 rounds | 1.12 ms, against 0.76 ms for a native QNX fork + exec + wait (`tests/process-start.out`) |
 
 A Linux program under shimx is a plain QNX process, so QNX can hold it to a budget and a security
 policy, which `shimctl` sets at spawn (`runtime/ctl/`):
@@ -43,6 +45,16 @@ objdump on 638,560 instruction boundaries) and rewritten, either to a jump into 
 for real through QNX's `ThreadCtl(_NTO_TCTL_TLS_SET_TP)`; clock reads go through a vDSO that reads
 the QNX system page (24 ns). epoll, eventfd and timerfd inside shimx are the same shims Shimyard
 writes for ports. Details, costs and the QNX behaviours found on the way: `runtime/README.md`.
+
+## Upstream: qnx-ports/epoll
+
+Testing QNX's open-source epoll against Shimyard's checks turned up two bugs. Pull request
+[qnx-ports/epoll#8](https://github.com/qnx-ports/epoll/pull/8), open for review, fixes both: a thread
+blocked in `epoll_wait()` was not woken when an already-ready descriptor was added (3.001 s before,
+0.051 s after), and closing an epoll descriptor left its armed entries on a shared list (a
+use-after-free that crashed our check program in 10 of 10 runs, none after). Issues #2 to #7 on the
+same repository describe these two and four more behaviours. The patches and their QNX 8.0 logs are
+also in `results/qnx-ports-epoll/fixes/`.
 
 ## Port it: scan, shims, verify
 

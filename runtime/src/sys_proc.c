@@ -84,6 +84,7 @@ long sys_proc(long nr, regs_t *c, struct tb *t)
 	case 118 /* getresuid */: *(uint32_t *)a0 = id_view(getuid()); *(uint32_t *)a1 = id_view(geteuid()); *(uint32_t *)a2 = id_view(geteuid()); return 0;
 	case 120 /* getresgid */: *(uint32_t *)a0 = id_view(getgid()); *(uint32_t *)a1 = id_view(getegid()); *(uint32_t *)a2 = id_view(getegid()); return 0;
 	case 101 /* ptrace */: return -LX_EPERM;
+	case 135 /* personality */: return (unsigned)a0 == 0xffffffffu || a0 == 0 ? 0 : -LX_EINVAL;
 	case 159 /* adjtimex */: case 305 /* clock_adjtime */: {
 		/* reading is free; any adjustment goes to QNX's clock_settime so the security policy decides */
 		unsigned *tx = (unsigned *)(nr == 159 ? a0 : a1);
@@ -149,6 +150,11 @@ long sys_proc(long nr, regs_t *c, struct tb *t)
 		case 15 /* PR_SET_NAME */: strncpy(name, (char *)a1, 15); return 0;
 		case 16 /* PR_GET_NAME */: memcpy((char *)a1, name, 16); return 0;
 		case 23 /* PR_CAPBSET_READ */: return a1 <= 40 ? 1 : -LX_EINVAL;
+		case 29 /* PR_SET_TIMERSLACK */: return 0;
+		case 30 /* PR_GET_TIMERSLACK */: return 50000;
+		case 21 /* PR_GET_SECCOMP */: return 0;
+		case 22 /* PR_SET_SECCOMP */: return -LX_EINVAL;
+		case 26 /* PR_SET_TSC */: case 25 /* PR_GET_TSC */: return a0 == 25 ? (*(int *)a1 = 1, 0) : 0;
 		}
 		return -LX_EINVAL;
 	}

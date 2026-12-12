@@ -55,6 +55,7 @@ static size_t gen_meminfo(char *b, size_t n)
 static size_t gen_cpulist(char *b, size_t n) { return ncpu() > 1 ? (size_t)snprintf(b, n, "0-%d\n", ncpu() - 1) : (size_t)snprintf(b, n, "0\n"); }
 
 static size_t gen_zero(char *b, size_t n) { return snprintf(b, n, "0\n"); }
+static size_t gen_cmdline(char *b, size_t n) { return snprintf(b, n, "shimx\n"); }
 static size_t gen_pidmax(char *b, size_t n) { return snprintf(b, n, "4194304\n"); }
 static size_t gen_mounts(char *b, size_t n)
 {
@@ -111,7 +112,7 @@ int vfile_open(const char *path)
 		{ "/sys/devices/system/cpu/possible", gen_cpulist }, { "/sys/devices/system/cpu/present", gen_cpulist },
 		{ "/sys/devices/system/cpu/online", gen_cpulist },
 		{ "/proc/sys/kernel/tainted", gen_zero }, { "/proc/sys/kernel/pid_max", gen_pidmax },
-		{ "/proc/self/mounts", gen_mounts }, { "/proc/mounts", gen_mounts }, { "/proc/self/status", gen_status },
+		{ "/proc/self/mounts", gen_mounts }, { "/proc/cmdline", gen_cmdline }, { "/proc/mounts", gen_mounts }, { "/proc/self/status", gen_status },
 	};
 	for (unsigned i = 0; i < sizeof tab / sizeof tab[0]; i++) {
 		if (strcmp(path, tab[i].path)) continue;

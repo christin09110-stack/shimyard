@@ -113,19 +113,32 @@ static void lazy_update(unsigned long a, unsigned long len, int lprot, int gone)
 	pthread_mutex_unlock(&lz_lock);
 }
 
-/* mprotect for the program: committed pages change now, the rest when touched */
+/* mprotect for the program: committed pages change now, the rest when touched. The range may
+ * cover several lazy regions and ordinary mappings: each page is handled by what it belongs to. */
 static long guest_mprotect(unsigned long a, unsigned long len, int lprot)
 {
+	if (a & (PG - 1)) return -LX_EINVAL;
 	len = PGUP(len);
-	struct lazy *z;
+	int q = lprot & 7 ? prot_l2q(lprot) : PROT_NONE;
+	unsigned long p = a, end = a + len;
 	pthread_mutex_lock(&lz_lock);
-	z = lazy_find(a);
-	pthread_mutex_unlock(&lz_lock);
-	if (!z) return R(mprotect((void *)a, len, prot_l2q(lprot)));
-	lazy_update(a, len, lprot, 0);
-	pthread_mutex_lock(&lz_lock);
-	for (unsigned long i = (a - z->a) / PG, e = i + len / PG; i < e && i < z->len / PG; i++)
-		if (z->pp[i] & P_COMMIT) mprotect((void *)(z->a + i * PG), PG, lprot & 7 ? prot_l2q(lprot) : PROT_NONE);
+	while (p < end) {
+		struct lazy *z = lazy_find(p);
+		if (!z) {   /* run of ordinary pages up to the next lazy region */
+			unsigned long stop = end;
+			for (struct lazy *y = lazies; y; y = y->next) if (y->a > p && y->a < stop) stop = y->a;
+			if (mprotect((void *)p, stop - p, q) < 0) { int e = errno; pthread_mutex_unlock(&lz_lock); return lx_err(e); }
+			p = stop;
+			continue;
+		}
+		unsigned long stop = end < z->a + z->len ? end : z->a + z->len;
+		for (; p < stop; p += PG) {
+			unsigned long i = (p - z->a) / PG;
+			if (z->pp[i] & P_GONE) continue;
+			z->pp[i] = (z->pp[i] & P_COMMIT) | (lprot & 7);
+			if (z->pp[i] & P_COMMIT) mprotect((void *)p, PG, q);
+		}
+	}
 	pthread_mutex_unlock(&lz_lock);
 	return 0;
 }
@@ -256,6 +269,12 @@ long sys_mem(long nr, regs_t *c, struct tb *t)
 		return 0;
 	case LX_mremap: return sys_mremap(a0, a1, a2, a3, a4);
 	case LX_brk: return sys_brk(a0);
+	case 27 /* mincore */: {
+		if (a0 & (PG - 1)) return -LX_EINVAL;
+		unsigned long pages = PGUP(a1) / PG;
+		for (unsigned long i = 0; i < pages; i++) ((unsigned char *)a2)[i] = 1;   /* reported resident */
+		return 0;
+	}
 	case 26 /* msync */:
 		if ((a0 & (PG - 1)) || (a2 & ~7UL) || ((a2 & 1) && (a2 & 4))) return -LX_EINVAL;   /* MS_ASYNC|MS_SYNC together */
 		return R(msync((void *)a0, a1, (a2 & 4) ? MS_SYNC : (a2 & 1) ? MS_ASYNC : MS_SYNC));
