@@ -1,0 +1,12 @@
+--- a/sys_mem.c	2026-12-12 17:03:41.774004995 +0000
++++ b/sys_mem.c	2026-12-12 17:03:41.789997822 +0000
+@@ -210,6 +210,9 @@
+ 	if (want > brk_end) return brk_cur;
+ 	unsigned long have = PGUP(brk_cur), need = PGUP(want);
+ 	if (need > have && mprotect((void *)have, need - have, PROT_READ | PROT_WRITE) < 0) return brk_cur;
++	/* Linux drops the pages of a shrinking heap, so a later grow gets zero pages; glibc's calloc
++	 * relies on that (MORECORE_CLEARS) after malloc_trim/systrim. Replace them with fresh ones. */
++	if (need < have) mmap((void *)need, have - need, PROT_NONE, MAP_PRIVATE | MAP_ANON | MAP_FIXED, -1, 0);
+ 	brk_cur = want;
+ 	return brk_cur;
+ }

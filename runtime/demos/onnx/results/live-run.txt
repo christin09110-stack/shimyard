@@ -1,0 +1,12 @@
+# recorded 2026-12-12 17:06:04 UTC (terminal session, util-linux script -T); Linux host and QNX 8.0 guest, shimx built from commit 662ac12
+# the official onnxruntime wheel from PyPI, unchanged: Linux host first
+host:onnx$ PYTHONPATH=../hostlx/opt/onnx/site taskset -c 0,1 ../hostlx/opt/python/bin/python3 -s yolox_demo.py yolox_nano.onnx out-linux linux dog.jpg 2>/dev/null
+linux: dog.jpg: 4 objects, median 14.3 ms: dog 0.83, car 0.81, bicycle 0.81, cat 0.38
+# the same files on QNX 8.0, under shimx
+root@qnx8:/data/v2# PYTHONPATH=/opt/onnx/site ./shimx -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/yolox_demo.py /opt/onnx/stage/yolox_nano.onnx /tmp/out-qnx qnx /opt/onnx/stage/dog.jpg 2>/dev/null
+qnx: dog.jpg: 4 objects, median 8.2 ms: dog 0.83, car 0.81, bicycle 0.81, cat 0.38
+# the raw output tensors, byte for byte
+host:onnx$ sha256sum out-linux/dog.jpg.out.npy
+a1972e384d600f5fbd3b361581f99c543b4a5056f97dc4c67b394ffa8a2c25c0  out-linux/dog.jpg.out.npy
+root@qnx8:/data/v2# ./shimx ./busybox sha256sum /lx/tmp/out-qnx/dog.jpg.out.npy
+a1972e384d600f5fbd3b361581f99c543b4a5056f97dc4c67b394ffa8a2c25c0  /lx/tmp/out-qnx/dog.jpg.out.npy

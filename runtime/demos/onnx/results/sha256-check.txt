@@ -1,0 +1,11 @@
+yolox_nano.onnx: OK
+dog.jpg: OK
+zidane.jpg: OK
+bus.jpg: OK
+cpython-3.12.16+20261211-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz: OK
+onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl: OK
+numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl: OK
+704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507 numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl pypi
+99e1074c4b2197accd5073052a465361be17b89c093b8ffb6e6bd8f986c52df8 onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl pypi
+42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl pypi

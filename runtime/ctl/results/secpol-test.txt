@@ -1,0 +1,66 @@
+# guest: QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: Sat Dec 12 16:50:54 UTC 2026
+# slogger2 pid 20483 (uid 21), procnto pid 1
+
+== 1 OFF: Linux program as QNX root, no type
+$ ./shimx ./busybox sh -c '<attempts>'
+  [inside: pid=1204248 uid=0 euid=0 gid=0 type=user_root_t(30)]
+  set the clock                                REFUSED (EPERM (Operation not permitted))
+  raise priority to FIFO 99                    ALLOWED
+  signal slogger2 (system service)             ALLOWED
+  signal procnto (pid 1)                       REFUSED (sh: can't kill pid 1: Operation not permitted)
+  read procnto memory /proc/1/as               ALLOWED
+  open the serial console /dev/ser1            ALLOWED
+  open the raw disk /dev/hd0                   ALLOWED
+  list the other distro root (/data/distro/alpine/root) ALLOWED
+  read the other distro file                   ALLOWED
+
+== 2 ON: same root, type linux_bb_t
+$ ./shimctl --type linux_bb_t --policy /proc/boot/secpol.bin -- ./shimx ./busybox sh -c '<attempts>'
+  [inside: pid=1503256 uid=0 euid=0 gid=0 type=linux_bb_t(2)]
+  set the clock                                REFUSED (EPERM (Operation not permitted))
+  raise priority to FIFO 99                    REFUSED (EPERM (Operation not permitted))
+  signal slogger2 (system service)             REFUSED (sh: can't kill pid 20483: Operation not permitted)
+  signal procnto (pid 1)                       REFUSED (sh: can't kill pid 1: Operation not permitted)
+  read procnto memory /proc/1/as               ALLOWED
+  open the serial console /dev/ser1            REFUSED (EPERM (Operation not permitted))
+  open the raw disk /dev/hd0                   ALLOWED
+  list the other distro root (/data/distro/alpine/root) ALLOWED
+  read the other distro file                   ALLOWED
+
+== 3 ON: per-app identity: uid 2002 + type linux_bb_t (app B, the busybox distro)
+$ ./shimctl --uid 2002 --type linux_bb_t --policy /proc/boot/secpol.bin -- ./shimx ./busybox sh -c '<attempts>'
+  [inside: pid=1888280 uid=2002 euid=2002 gid=2002 type=linux_bb_t(2)]
+  set the clock                                REFUSED (EPERM (Operation not permitted))
+  raise priority to FIFO 99                    REFUSED (EPERM (Operation not permitted))
+  signal slogger2 (system service)             REFUSED (sh: can't kill pid 20483: Operation not permitted)
+  signal procnto (pid 1)                       REFUSED (sh: can't kill pid 1: Operation not permitted)
+  read procnto memory /proc/1/as               REFUSED (EPERM (Operation not permitted))
+  open the serial console /dev/ser1            REFUSED (EPERM (Operation not permitted))
+  open the raw disk /dev/hd0                   REFUSED (EACCES (Permission denied))
+  list the other distro root (/data/distro/alpine/root) REFUSED (ls: /data/distro/alpine/root: Permission denied)
+  read the other distro file                   REFUSED (cat: /data/distro/alpine/root/secret: Permission denied)
+
+== 4 two Linux apps in two types: A (alpine, uid 2001, linux_alpine_t) vs B (busybox, uid 2002, linux_bb_t)
+-- 4a OFF: app A as QNX root, no type
+$ (app B) ./shimctl --uid 2002 --type linux_bb_t -- ./shimx ./busybox sleep 30   -> pid 2379798
+  [inside: pid=2400281 uid=0 euid=0 gid=0 type=user_root_t(30)]
+  signal app B (kill -0 2379798)               ALLOWED
+  debug-attach app B (/proc/B/as rw)           REFUSED (EPERM (Operation not permitted))
+  read app B memory (/proc/B/as r)             REFUSED (EPERM (Operation not permitted))
+  freeze app B threads                         REFUSED (EPERM (Operation not permitted))
+  list app B root /data/distro/bb              ALLOWED
+  terminate app B (kill -TERM, last)           ALLOWED
+  app B alive afterwards: NO
+-- 4b ON: app A with its identity: ./shimctl --uid 2001 --type linux_alpine_t
+$ (app B) ./shimctl --uid 2002 --type linux_bb_t -- ./shimx ./busybox sleep 30   -> pid 2658326
+  [inside: pid=2682905 uid=2001 euid=2001 gid=2001 type=linux_alpine_t(1)]
+  signal app B (kill -0 2658326)               REFUSED (sh: can't kill pid 2658326: Operation not permitted)
+  debug-attach app B (/proc/B/as rw)           REFUSED (EPERM (Operation not permitted))
+  read app B memory (/proc/B/as r)             REFUSED (EPERM (Operation not permitted))
+  freeze app B threads                         REFUSED (EPERM (Operation not permitted))
+  list app B root /data/distro/bb              REFUSED (ls: /data/distro/bb: Permission denied)
+  terminate app B (kill -TERM, last)           REFUSED (sh: can't kill pid 2658326: Operation not permitted)
+  app B alive afterwards: yes
+
+== (secure mode: policy pushed by secpolpush at boot, no secpolgenerate)

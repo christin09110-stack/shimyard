@@ -1,0 +1,7 @@
+# source this: host EGL/GBM on the NVIDIA RTX 5000 from user-extracted libnvidia-gl-595 + libnvidia-extra-595 (no install, no sudo)
+N=$SHIMYARD_VM/../shimx-gpu/nvgl
+export LD_LIBRARY_PATH=$N/root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export __EGL_VENDOR_LIBRARY_FILENAMES=$N/egl_vendor.d/10_nvidia.json
+export __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS=$N/egl_ext.d
+export GBM_BACKENDS_PATH=$N/root/usr/lib/x86_64-linux-gnu/gbm
+export GBM_BACKEND=nvidia-drm

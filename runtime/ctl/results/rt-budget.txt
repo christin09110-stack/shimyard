@@ -1,0 +1,67 @@
+# guest: QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: Sat Dec 12 16:36:11 UTC 2026
+
+$ ./rtdemo --secs 10 --work-us 300 --label "A baseline: no Linux program" 
+== A baseline: no Linux program
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 357.8 us, p99 854 us, p99.9 891 us, worst 1046.8 us
+missed   : 5 of 10000 periods (0.05%) not done within their period
+linux    : 0% of one CPU
+qnx work : RR 20 on CPU 0 got 100% of its CPU
+RESULT label="A baseline: no Linux program" periods=10000 missed=5 mean_us=357.8 p99_us=854 worst_us=1046.8 linux_cpu_pct=0 worker_cpu_pct=100
+
+$ ./rtdemo --secs 10 --work-us 300 --label "B off: Linux spinner asks FIFO 99, one per CPU, no envelope" -- ./shimctl --cpus {mask} --prio 99f -- ./shimx ./busybox sh -c "while :; do :; done"
+== B off: Linux spinner asks FIFO 99, one per CPU, no envelope
+linux command (x2): ./shimctl --cpus {mask} --prio 99f -- ./shimx ./busybox sh -c while :; do :; done
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 0 times
+           period 1000 us, 300 us of work per period, 10000 periods, 0 wakes
+response : mean 0.0 us, p99 0 us, p99.9 0 us, worst 0.0 us
+missed   : 10000 of 10000 periods (100.00%) not done within their period
+linux    : 200% of one CPU
+qnx work : RR 20 on CPU 0 got 0% of its CPU
+RESULT label="B off: Linux spinner asks FIFO 99, one per CPU, no envelope" periods=10000 missed=10000 mean_us=0.0 p99_us=0 worst_us=0.0 linux_cpu_pct=200 worker_cpu_pct=0
+
+$ ./rtdemo --secs 10 --work-us 300 --label "C ceiling only (--max-prio 63), one per CPU" -- ./shimctl --cpus {mask} --max-prio 63 --prio 99f -- ./shimx ./busybox sh -c "while :; do :; done"
+== C ceiling only (--max-prio 63), one per CPU
+linux command (x2): ./shimctl --cpus {mask} --max-prio 63 --prio 99f -- ./shimx ./busybox sh -c while :; do :; done
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 311.5 us, p99 339 us, p99.9 569 us, worst 731.2 us
+missed   : 0 of 10000 periods (0.00%) not done within their period
+linux    : 169% of one CPU
+qnx work : RR 20 on CPU 0 got 0% of its CPU
+RESULT label="C ceiling only (--max-prio 63), one per CPU" periods=10000 missed=0 mean_us=311.5 p99_us=339 worst_us=731.2 linux_cpu_pct=169 worker_cpu_pct=0
+
+$ ./rtdemo --secs 10 --work-us 300 --label "D sporadic budget only at FIFO 99 (25% of 10 ms), one per CPU" -- ./shimctl --cpus {mask} --prio 99f --budget 25 --period 10 -- ./shimx ./busybox sh -c "while :; do :; done"
+== D sporadic budget only at FIFO 99 (25% of 10 ms), one per CPU
+linux command (x2): ./shimctl --cpus {mask} --prio 99f --budget 25 --period 10 -- ./shimx ./busybox sh -c while :; do :; done
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 8170 times
+           period 1000 us, 300 us of work per period, 10000 periods, 8170 wakes
+response : mean 449.6 us, p99 1301 us, p99.9 1356 us, worst 1700.0 us
+missed   : 2720 of 10000 periods (27.20%) not done within their period
+linux    : 102% of one CPU
+qnx work : RR 20 on CPU 0 got 73% of its CPU
+RESULT label="D sporadic budget only at FIFO 99 (25% of 10 ms), one per CPU" periods=10000 missed=2720 mean_us=449.6 p99_us=1301 worst_us=1700.0 linux_cpu_pct=102 worker_cpu_pct=73
+
+$ ./rtdemo --secs 10 --work-us 300 --label "E ceiling 63 + budget 25% of 10 ms, one per CPU" -- ./shimctl --cpus {mask} --max-prio 63 --prio 99f --budget 25 --period 10 -- ./shimx ./busybox sh -c "while :; do :; done"
+== E ceiling 63 + budget 25% of 10 ms, one per CPU
+linux command (x2): ./shimctl --cpus {mask} --max-prio 63 --prio 99f --budget 25 --period 10 -- ./shimx ./busybox sh -c while :; do :; done
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 308.0 us, p99 340 us, p99.9 550 us, worst 675.7 us
+missed   : 0 of 10000 periods (0.00%) not done within their period
+linux    : 96% of one CPU
+qnx work : RR 20 on CPU 0 got 73% of its CPU
+RESULT label="E ceiling 63 + budget 25% of 10 ms, one per CPU" periods=10000 missed=0 mean_us=308.0 p99_us=340 worst_us=675.7 linux_cpu_pct=96 worker_cpu_pct=73
+
+$ ./rtdemo --secs 10 --work-us 300 --label "F full envelope: CPU 0 only, ceiling 63, budget 25% of 10 ms" -- ./shimctl --cpus 1 --max-prio 63 --prio 99f --budget 25 --period 10 -- ./shimx ./busybox sh -c "while :; do :; done"
+== F full envelope: CPU 0 only, ceiling 63, budget 25% of 10 ms
+linux command (x2): ./shimctl --cpus 1 --max-prio 63 --prio 99f --budget 25 --period 10 -- ./shimx ./busybox sh -c while :; do :; done
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 305.6 us, p99 482 us, p99.9 660 us, worst 712.1 us
+missed   : 0 of 10000 periods (0.00%) not done within their period
+linux    : 54% of one CPU
+qnx work : RR 20 on CPU 0 got 45% of its CPU
+RESULT label="F full envelope: CPU 0 only, ceiling 63, budget 25% of 10 ms" periods=10000 missed=0 mean_us=305.6 p99_us=482 worst_us=712.1 linux_cpu_pct=54 worker_cpu_pct=45

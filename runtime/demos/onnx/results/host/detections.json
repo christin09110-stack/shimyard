@@ -1,0 +1,182 @@
+{
+ "system": "linux-host",
+ "uname": "Linux <hostname> 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64",
+ "python": "3.12.16",
+ "onnxruntime": "1.32.0",
+ "numpy": "2.5.5",
+ "model_load_ms": 37.7,
+ "intra_op_threads": 2,
+ "images": {
+  "dog.jpg": {
+   "input_shape": [
+    1,
+    3,
+    416,
+    416
+   ],
+   "output_shape": [
+    1,
+    3549,
+    85
+   ],
+   "infer_ms_median": 9.83,
+   "infer_ms_min": 9.63,
+   "detections": [
+    {
+     "label": "dog",
+     "score": 0.8285,
+     "box": [
+      133.1,
+      207.0,
+      324.6,
+      542.3
+     ]
+    },
+    {
+     "label": "car",
+     "score": 0.8094,
+     "box": [
+      466.7,
+      78.2,
+      691.5,
+      171.5
+     ]
+    },
+    {
+     "label": "bicycle",
+     "score": 0.808,
+     "box": [
+      45.6,
+      131.9,
+      571.7,
+      430.6
+     ]
+    },
+    {
+     "label": "cat",
+     "score": 0.3798,
+     "box": [
+      131.2,
+      212.9,
+      321.6,
+      541.0
+     ]
+    }
+   ]
+  },
+  "bus.jpg": {
+   "input_shape": [
+    1,
+    3,
+    416,
+    416
+   ],
+   "output_shape": [
+    1,
+    3549,
+    85
+   ],
+   "infer_ms_median": 10.18,
+   "infer_ms_min": 9.95,
+   "detections": [
+    {
+     "label": "bus",
+     "score": 0.9151,
+     "box": [
+      5.5,
+      229.2,
+      805.2,
+      737.0
+     ]
+    },
+    {
+     "label": "person",
+     "score": 0.8486,
+     "box": [
+      56.1,
+      387.3,
+      210.7,
+      899.6
+     ]
+    },
+    {
+     "label": "person",
+     "score": 0.8135,
+     "box": [
+      216.7,
+      410.6,
+      348.5,
+      855.5
+     ]
+    },
+    {
+     "label": "person",
+     "score": 0.6829,
+     "box": [
+      682.9,
+      448.0,
+      810.3,
+      875.3
+     ]
+    }
+   ]
+  },
+  "zidane.jpg": {
+   "input_shape": [
+    1,
+    3,
+    416,
+    416
+   ],
+   "output_shape": [
+    1,
+    3549,
+    85
+   ],
+   "infer_ms_median": 10.16,
+   "infer_ms_min": 9.48,
+   "detections": [
+    {
+     "label": "person",
+     "score": 0.8445,
+     "box": [
+      148.9,
+      199.9,
+      681.2,
+      712.4
+     ]
+    },
+    {
+     "label": "person",
+     "score": 0.8294,
+     "box": [
+      716.0,
+      38.6,
+      1152.0,
+      705.6
+     ]
+    },
+    {
+     "label": "tie",
+     "score": 0.5108,
+     "box": [
+      432.4,
+      437.4,
+      497.5,
+      688.1
+     ]
+    },
+    {
+     "label": "tie",
+     "score": 0.3472,
+     "box": [
+      472.1,
+      418.6,
+      657.8,
+      714.9
+     ]
+    }
+   ]
+  }
+ }
+}

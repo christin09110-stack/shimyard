@@ -1,0 +1,32 @@
+option restricted
+option deny_read_exec
+# Every system type stays unrestricted (development image); only the shimctl Linux types
+# (linux_alpine_t, linux_bb_t) are held to the rules of the policy.
+type console_t unrestricted
+type devb_t unrestricted
+type devb_t__run unrestricted
+type devc_pty_t unrestricted
+type devc_pty_t__run unrestricted
+type devc_t unrestricted
+type devc_t__run unrestricted
+type dhcpcd_t unrestricted
+type dumper_t unrestricted
+type dumper_t__run unrestricted
+type fsevmgr_t unrestricted
+type fsevmgr_t__run unrestricted
+type io_sock_t unrestricted
+type io_sock_t__run unrestricted
+type io_usb_t unrestricted
+type mqueue_t unrestricted
+type mqueue_t__run unrestricted
+type pci_server_t unrestricted
+type pipe_t unrestricted
+type pipe_t__run unrestricted
+type qconn_t unrestricted
+type random_t unrestricted
+type random_t__run unrestricted
+type slogger_t unrestricted
+type slogger_t__run unrestricted
+type sshd_t unrestricted
+type sshd_t__privsep unrestricted
+type user_root_t unrestricted

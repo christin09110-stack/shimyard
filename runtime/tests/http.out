@@ -1,0 +1,6 @@
+$ curl -s http://127.0.0.1:18080/hello   (host -> QEMU port forward -> QNX guest :8080)
+{"msg": "hello from CPython on QNX via shimx", "python": "3.12.16", "uname": "Linux <hostname> 6.1.0-shimx #1 SMP shimx on QNX 8.0.0 x86_64", "thread": "Thread-10 (process_request_thread)", "pid": 1003541, "path": "/hello"}
+$ 8 parallel requests
+200 200 200 200 200 200 200 200 
+$ 200 sequential requests
+200/200 ok in 1.124977977 s

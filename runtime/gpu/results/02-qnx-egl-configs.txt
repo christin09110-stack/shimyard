@@ -1,0 +1,304 @@
+# Sat Dec 12 04:48:16 PM UTC 2026 guest shimx-gpu (port 2481), Screen started with /gpu/graphics.conf
+$ export LD_LIBRARY_PATH=/gpu/usr/lib:/gpu/usr/lib/dll PATH=/gpu/usr/bin:$PATH; egl-configs
+EGL_VENDOR = Mesa Project
+EGL_VERSION = 1.5
+EGL_CLIENT_APIS = OpenGL OpenGL_ES 
+EGL_EXTENSIONS = EGL_ANDROID_blob_cache EGL_ANDROID_native_fence_sync EGL_EXT_config_select_group EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifiers EGL_EXT_surface_compression EGL_KHR_cl_event2 EGL_KHR_config_attribs EGL_KHR_context_flush_control EGL_KHR_create_context EGL_KHR_create_context_no_error EGL_KHR_fence_sync EGL_KHR_get_all_proc_addresses EGL_KHR_gl_colorspace EGL_KHR_gl_renderbuffer_image EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_3D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_image EGL_KHR_image_base EGL_KHR_image_pixmap EGL_KHR_no_config_context EGL_KHR_reusable_sync EGL_KHR_surfaceless_context EGL_KHR_wait_sync EGL_MESA_configless_context EGL_MESA_drm_image EGL_MESA_gl_interop EGL_MESA_image_dma_buf_export EGL_MESA_query_driver EGL_MESA_x11_native_visual_id EGL_QNX_image_native_buffer EGL_WL_bind_wayland_display  EGL_QNX_api_trace
+EGL_EXTENSIONS (client) = EGL_EXT_client_extensions EGL_EXT_platform_base EGL_EXT_platform_wayland
+
+EGL devices found: 1
+EGL device 0:	EGL_EXTENSIONS (device) = EGL_EXT_device_drm EGL_EXT_device_drm_render_node
+		EGL_VENDOR (device) = n/a
+		EGL_RENDERER_EXT (device) = n/a
+		EGL_DRIVER_NAME_EXT (device) = n/a
+		EGL_DRM_DEVICE_FILE_EXT (device) = /dev/dri/card0
+		EGL_DRM_RENDER_NODE_FILE_EXT (device) = /dev/dri/renderD128
+
++-----+----+----+----+----+---------+------+--------------+----------------+-------------------------+
+| cfg |    color buffer   | depth/  | MSAA | surface type | supported APIs |          native         |
+| id  |  r |  g |  b |  a | stencil |      | win/pbuf/pix | es1/es2/es3/vg | renderable / type / id  |
++-----+----+----+----+----+---------+------+--------------+----------------+-------------------------+
+|   1 | 10 | 10 | 10 |  2 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|   2 | 10 | 10 | 10 |  2 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|   3 | 10 | 10 | 10 |  2 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|   4 | 10 | 10 | 10 |  2 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|   5 | 10 | 10 | 10 |  2 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|   6 | 10 | 10 | 10 |  2 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|   7 | 10 | 10 | 10 |  2 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|   8 | 10 | 10 | 10 |  2 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|   9 | 10 | 10 | 10 |  2 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  10 | 10 | 10 | 10 |  2 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  11 | 10 | 10 | 10 |  2 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  12 | 10 | 10 | 10 |  2 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  13 | 10 | 10 | 10 |  2 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  14 | 10 | 10 | 10 |  2 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  15 | 10 | 10 | 10 |  2 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  16 | 10 | 10 | 10 |  2 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  17 | 10 | 10 | 10 |  2 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  18 | 10 | 10 | 10 |  2 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  19 | 10 | 10 | 10 |  2 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  20 | 10 | 10 | 10 |  2 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  21 | 10 | 10 | 10 |  2 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  22 | 10 | 10 | 10 |  2 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  23 | 10 | 10 | 10 |  2 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  24 | 10 | 10 | 10 |  2 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  25 | 10 | 10 | 10 |  2 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   23 / RGBA1010102  |
+|  26 | 10 | 10 | 10 |  0 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  27 | 10 | 10 | 10 |  0 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  28 | 10 | 10 | 10 |  0 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  29 | 10 | 10 | 10 |  0 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  30 | 10 | 10 | 10 |  0 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  31 | 10 | 10 | 10 |  0 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  32 | 10 | 10 | 10 |  0 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  33 | 10 | 10 | 10 |  0 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  34 | 10 | 10 | 10 |  0 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  35 | 10 | 10 | 10 |  0 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  36 | 10 | 10 | 10 |  0 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  37 | 10 | 10 | 10 |  0 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  38 | 10 | 10 | 10 |  0 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  39 | 10 | 10 | 10 |  0 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  40 | 10 | 10 | 10 |  0 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  41 | 10 | 10 | 10 |  0 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  42 | 10 | 10 | 10 |  0 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  43 | 10 | 10 | 10 |  0 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  44 | 10 | 10 | 10 |  0 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  45 | 10 | 10 | 10 |  0 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  46 | 10 | 10 | 10 |  0 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  47 | 10 | 10 | 10 |  0 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  48 | 10 | 10 | 10 |  0 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  49 | 10 | 10 | 10 |  0 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  50 | 10 | 10 | 10 |  0 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   24 / RGBX1010102  |
+|  51 | 10 | 10 | 10 |  2 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  52 | 10 | 10 | 10 |  2 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  53 | 10 | 10 | 10 |  2 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  54 | 10 | 10 | 10 |  2 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  55 | 10 | 10 | 10 |  2 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  56 | 10 | 10 | 10 |  2 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  57 | 10 | 10 | 10 |  2 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  58 | 10 | 10 | 10 |  2 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  59 | 10 | 10 | 10 |  2 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  60 | 10 | 10 | 10 |  2 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  61 | 10 | 10 | 10 |  2 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  62 | 10 | 10 | 10 |  2 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  63 | 10 | 10 | 10 |  2 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  64 | 10 | 10 | 10 |  2 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  65 | 10 | 10 | 10 |  2 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  66 | 10 | 10 | 10 |  2 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  67 | 10 | 10 | 10 |  2 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  68 | 10 | 10 | 10 |  2 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  69 | 10 | 10 | 10 |  2 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  70 | 10 | 10 | 10 |  2 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  71 | 10 | 10 | 10 |  2 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  72 | 10 | 10 | 10 |  2 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  73 | 10 | 10 | 10 |  2 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  74 | 10 | 10 | 10 |  2 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  75 | 10 | 10 | 10 |  2 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   25 / BGRA1010102  |
+|  76 | 10 | 10 | 10 |  0 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  77 | 10 | 10 | 10 |  0 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  78 | 10 | 10 | 10 |  0 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  79 | 10 | 10 | 10 |  0 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  80 | 10 | 10 | 10 |  0 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  81 | 10 | 10 | 10 |  0 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  82 | 10 | 10 | 10 |  0 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  83 | 10 | 10 | 10 |  0 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  84 | 10 | 10 | 10 |  0 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  85 | 10 | 10 | 10 |  0 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  86 | 10 | 10 | 10 |  0 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  87 | 10 | 10 | 10 |  0 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  88 | 10 | 10 | 10 |  0 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  89 | 10 | 10 | 10 |  0 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  90 | 10 | 10 | 10 |  0 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  91 | 10 | 10 | 10 |  0 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  92 | 10 | 10 | 10 |  0 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  93 | 10 | 10 | 10 |  0 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  94 | 10 | 10 | 10 |  0 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  95 | 10 | 10 | 10 |  0 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  96 | 10 | 10 | 10 |  0 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  97 | 10 | 10 | 10 |  0 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  98 | 10 | 10 | 10 |  0 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+|  99 | 10 | 10 | 10 |  0 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+| 100 | 10 | 10 | 10 |  0 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /   26 / BGRX1010102  |
+| 101 |  8 |  8 |  8 |  8 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 102 |  8 |  8 |  8 |  8 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 103 |  8 |  8 |  8 |  8 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 104 |  8 |  8 |  8 |  8 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 105 |  8 |  8 |  8 |  8 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 106 |  8 |  8 |  8 |  8 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 107 |  8 |  8 |  8 |  8 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 108 |  8 |  8 |  8 |  8 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 109 |  8 |  8 |  8 |  8 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 110 |  8 |  8 |  8 |  8 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 111 |  8 |  8 |  8 |  8 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 112 |  8 |  8 |  8 |  8 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 113 |  8 |  8 |  8 |  8 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 114 |  8 |  8 |  8 |  8 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 115 |  8 |  8 |  8 |  8 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 116 |  8 |  8 |  8 |  8 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 117 |  8 |  8 |  8 |  8 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 118 |  8 |  8 |  8 |  8 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 119 |  8 |  8 |  8 |  8 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 120 |  8 |  8 |  8 |  8 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 121 |  8 |  8 |  8 |  8 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 122 |  8 |  8 |  8 |  8 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 123 |  8 |  8 |  8 |  8 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 124 |  8 |  8 |  8 |  8 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 125 |  8 |  8 |  8 |  8 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    8 / RGBA8888     |
+| 126 |  8 |  8 |  8 |  0 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 127 |  8 |  8 |  8 |  0 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 128 |  8 |  8 |  8 |  0 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 129 |  8 |  8 |  8 |  0 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 130 |  8 |  8 |  8 |  0 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 131 |  8 |  8 |  8 |  0 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 132 |  8 |  8 |  8 |  0 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 133 |  8 |  8 |  8 |  0 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 134 |  8 |  8 |  8 |  0 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 135 |  8 |  8 |  8 |  0 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 136 |  8 |  8 |  8 |  0 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 137 |  8 |  8 |  8 |  0 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 138 |  8 |  8 |  8 |  0 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 139 |  8 |  8 |  8 |  0 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 140 |  8 |  8 |  8 |  0 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 141 |  8 |  8 |  8 |  0 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 142 |  8 |  8 |  8 |  0 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 143 |  8 |  8 |  8 |  0 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 144 |  8 |  8 |  8 |  0 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 145 |  8 |  8 |  8 |  0 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 146 |  8 |  8 |  8 |  0 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 147 |  8 |  8 |  8 |  0 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 148 |  8 |  8 |  8 |  0 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 149 |  8 |  8 |  8 |  0 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 150 |  8 |  8 |  8 |  0 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    9 / RGBX8888     |
+| 151 |  5 |  6 |  5 |  0 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 152 |  5 |  6 |  5 |  0 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 153 |  5 |  6 |  5 |  0 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 154 |  5 |  6 |  5 |  0 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 155 |  5 |  6 |  5 |  0 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 156 |  5 |  6 |  5 |  0 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 157 |  5 |  6 |  5 |  0 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 158 |  5 |  6 |  5 |  0 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 159 |  5 |  6 |  5 |  0 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 160 |  5 |  6 |  5 |  0 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 161 |  5 |  6 |  5 |  0 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 162 |  5 |  6 |  5 |  0 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 163 |  5 |  6 |  5 |  0 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 164 |  5 |  6 |  5 |  0 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 165 |  5 |  6 |  5 |  0 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 166 |  5 |  6 |  5 |  0 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 167 |  5 |  6 |  5 |  0 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 168 |  5 |  6 |  5 |  0 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 169 |  5 |  6 |  5 |  0 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 170 |  5 |  6 |  5 |  0 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 171 |  5 |  6 |  5 |  0 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 172 |  5 |  6 |  5 |  0 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 173 |  5 |  6 |  5 |  0 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 174 |  5 |  6 |  5 |  0 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 175 |  5 |  6 |  5 |  0 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    6 / RGB565       |
+| 176 |  5 |  5 |  5 |  1 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 177 |  5 |  5 |  5 |  1 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 178 |  5 |  5 |  5 |  1 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 179 |  5 |  5 |  5 |  1 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 180 |  5 |  5 |  5 |  1 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 181 |  5 |  5 |  5 |  1 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 182 |  5 |  5 |  5 |  1 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 183 |  5 |  5 |  5 |  1 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 184 |  5 |  5 |  5 |  1 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 185 |  5 |  5 |  5 |  1 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 186 |  5 |  5 |  5 |  1 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 187 |  5 |  5 |  5 |  1 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 188 |  5 |  5 |  5 |  1 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 189 |  5 |  5 |  5 |  1 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 190 |  5 |  5 |  5 |  1 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 191 |  5 |  5 |  5 |  1 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 192 |  5 |  5 |  5 |  1 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 193 |  5 |  5 |  5 |  1 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 194 |  5 |  5 |  5 |  1 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 195 |  5 |  5 |  5 |  1 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 196 |  5 |  5 |  5 |  1 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 197 |  5 |  5 |  5 |  1 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 198 |  5 |  5 |  5 |  1 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 199 |  5 |  5 |  5 |  1 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 200 |  5 |  5 |  5 |  1 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    4 / RGBA5551     |
+| 201 |  4 |  4 |  4 |  4 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 202 |  4 |  4 |  4 |  4 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 203 |  4 |  4 |  4 |  4 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 204 |  4 |  4 |  4 |  4 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 205 |  4 |  4 |  4 |  4 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 206 |  4 |  4 |  4 |  4 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 207 |  4 |  4 |  4 |  4 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 208 |  4 |  4 |  4 |  4 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 209 |  4 |  4 |  4 |  4 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 210 |  4 |  4 |  4 |  4 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 211 |  4 |  4 |  4 |  4 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 212 |  4 |  4 |  4 |  4 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 213 |  4 |  4 |  4 |  4 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 214 |  4 |  4 |  4 |  4 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 215 |  4 |  4 |  4 |  4 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 216 |  4 |  4 |  4 |  4 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 217 |  4 |  4 |  4 |  4 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 218 |  4 |  4 |  4 |  4 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 219 |  4 |  4 |  4 |  4 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 220 |  4 |  4 |  4 |  4 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 221 |  4 |  4 |  4 |  4 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 222 |  4 |  4 |  4 |  4 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 223 |  4 |  4 |  4 |  4 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 224 |  4 |  4 |  4 |  4 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 225 |  4 |  4 |  4 |  4 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    2 / RGBA4444     |
+| 226 |  5 |  5 |  5 |  0 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 227 |  5 |  5 |  5 |  0 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 228 |  5 |  5 |  5 |  0 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 229 |  5 |  5 |  5 |  0 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 230 |  5 |  5 |  5 |  0 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 231 |  5 |  5 |  5 |  0 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 232 |  5 |  5 |  5 |  0 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 233 |  5 |  5 |  5 |  0 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 234 |  5 |  5 |  5 |  0 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 235 |  5 |  5 |  5 |  0 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 236 |  5 |  5 |  5 |  0 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 237 |  5 |  5 |  5 |  0 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 238 |  5 |  5 |  5 |  0 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 239 |  5 |  5 |  5 |  0 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 240 |  5 |  5 |  5 |  0 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 241 |  5 |  5 |  5 |  0 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 242 |  5 |  5 |  5 |  0 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 243 |  5 |  5 |  5 |  0 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 244 |  5 |  5 |  5 |  0 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 245 |  5 |  5 |  5 |  0 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 246 |  5 |  5 |  5 |  0 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 247 |  5 |  5 |  5 |  0 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 248 |  5 |  5 |  5 |  0 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 249 |  5 |  5 |  5 |  0 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 250 |  5 |  5 |  5 |  0 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    5 / RGBX5551     |
+| 251 |  4 |  4 |  4 |  0 |  0 /  0 |    - |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 252 |  4 |  4 |  4 |  0 | 16 /  0 |    - |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 253 |  4 |  4 |  4 |  0 | 24 /  0 |    - |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 254 |  4 |  4 |  4 |  0 | 24 /  8 |    - |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 255 |  4 |  4 |  4 |  0 | 32 /  0 |    - |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 256 |  4 |  4 |  4 |  0 |  0 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 257 |  4 |  4 |  4 |  0 |  0 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 258 |  4 |  4 |  4 |  0 |  0 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 259 |  4 |  4 |  4 |  0 |  0 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 260 |  4 |  4 |  4 |  0 | 16 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 261 |  4 |  4 |  4 |  0 | 16 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 262 |  4 |  4 |  4 |  0 | 16 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 263 |  4 |  4 |  4 |  0 | 16 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 264 |  4 |  4 |  4 |  0 | 24 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 265 |  4 |  4 |  4 |  0 | 24 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 266 |  4 |  4 |  4 |  0 | 24 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 267 |  4 |  4 |  4 |  0 | 24 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 268 |  4 |  4 |  4 |  0 | 24 /  8 |   2x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 269 |  4 |  4 |  4 |  0 | 24 /  8 |   4x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 270 |  4 |  4 |  4 |  0 | 24 /  8 |   8x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 271 |  4 |  4 |  4 |  0 | 24 /  8 |  16x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 272 |  4 |  4 |  4 |  0 | 32 /  0 |   2x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 273 |  4 |  4 |  4 |  0 | 32 /  0 |   4x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 274 |  4 |  4 |  4 |  0 | 32 /  0 |   8x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
+| 275 |  4 |  4 |  4 |  0 | 32 /  0 |  16x |  x    x   x  |  x   x   x   - | x /    3 / RGBX4444     |
++-----+----+----+----+----+---------+------+--------------+----------------+-------------------------+
+
+total 0
+crw-rw----  1 root root 8,   0 2026-12-12 16:48 card0
+nrw-rw----  1 root root      0 2026-12-12 16:48 qnxcommand
+crw-rw----  1 root root 8, 128 2026-12-12 16:48 renderD128
+  819221 screen -c /gpu/graphics.conf 
+  827414 drm-virtio 
+  978968 grep -E screen|drm-virtio 

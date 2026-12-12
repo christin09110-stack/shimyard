@@ -1,0 +1,1 @@
+installed Alpine 3.25.0 into /data/distro/alpine (owner uid 2001, mode 700): bin dev etc home lib media mnt opt proc root run sbin srv sys tmp usr var 

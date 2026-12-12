@@ -1,0 +1,7 @@
+work dir: /tmp/shimyard-alpine-53kmpen9
+latest stable minirootfs: alpine-minirootfs-3.25.0-x86_64.tar.gz (version 3.25.0, 3715252 bytes)
+sha256 2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568: yaml match, .sha256 match
+gpgv: gpgv: Signature made Thu 03 Dec 2026 09:41:30 PM GMT
+gpgv: gpgv:                using RSA key 0482D84022F52DF1C4E7CD43293ACD0907D9495A
+gpgv: gpgv: Good signature from "Natanael Copa <ncopa@alpinelinux.org>"
+verified: True  (report: /tmp/shimyard-alpine-53kmpen9/verify.json)

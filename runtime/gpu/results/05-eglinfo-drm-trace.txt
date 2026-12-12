@@ -1,0 +1,125 @@
+# shimx-gpu -v -v ... eglinfo -B: DRM-related lines and failing syscalls (stderr filtered with grep -E 'gpu:|unimplemented|-> -')
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -38
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -29
+shimx: gpu: /dev/dri/card0 = QNX 8:0 ino 0 -> Linux 226:0
+shimx: gpu: /dev/dri/renderD128 = QNX 8:128 ino 0 -> Linux 226:128
+shimx: [1069079]   -> -25
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -22
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: gpu: DRM ioctl nr 0 req 0xc0406400 -> devctl 0xc0406400 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0 req 0xc0406400 -> devctl 0xc0406400 size 64: ok ret 0
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -16
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: gpu: DRM ioctl nr 0 req 0xc0406400 -> devctl 0xc0406400 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0 req 0xc0406400 -> devctl 0xc0406400 size 64: ok ret 0
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: gpu: DRM ioctl nr 0x49 req 0xc0186449 -> devctl 0xc0186449 size 24: Invalid argument ret 0
+shimx: [1069079]   -> -22
+shimx: gpu: DRM ioctl nr 0x43 req 0xc0106443 -> devctl 0xc0106443 size 16: ok ret 0
+shimx: gpu: DRM ioctl nr 0x43 req 0xc0106443 -> devctl 0xc0106443 size 16: ok ret 0
+shimx: gpu: DRM ioctl nr 0x43 req 0xc0106443 -> devctl 0xc0106443 size 16: ok ret 0
+shimx: gpu: DRM ioctl nr 0x43 req 0xc0106443 -> devctl 0xc0106443 size 16: ok ret 0
+shimx: gpu: DRM ioctl nr 0x43 req 0xc0106443 -> devctl 0xc0106443 size 16: ok ret 0
+shimx: gpu: DRM ioctl nr 0x43 req 0xc0106443 -> devctl 0xc0106443 size 16: ok ret 0
+shimx: gpu: DRM ioctl nr 0x43 req 0xc0106443 -> devctl 0xc0106443 size 16: ok ret 0
+shimx: gpu: DRM ioctl nr 0 req 0xc0406400 -> devctl 0xc0406400 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0 req 0xc0406400 -> devctl 0xc0406400 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0x4b req 0xc010644b -> devctl 0xc010644b size 16: ok ret 0
+shimx: [1069079]   -> -2
+shimx: [1069079]   -> -2
+shimx: gpu: DRM ioctl nr 0x49 req 0xc0186449 -> devctl 0xc0186449 size 24: ok ret 0
+shimx: gpu: DRM ioctl nr 0xc req 0xc010640c -> devctl 0xc010640c size 16: ok ret 0
+shimx: [1069079]   -> -2
+shimx: gpu: DRM ioctl nr 0x42 req 0xc0406442 -> devctl 0xc0406442 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0x42 req 0xc0406442 -> devctl 0xc0406442 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0x42 req 0xc0406442 -> devctl 0xc0406442 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0x42 req 0xc0406442 -> devctl 0xc0406442 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0x42 req 0xc0406442 -> devctl 0xc0406442 size 64: ok ret 0
+shimx: gpu: DRM ioctl nr 0x42 req 0xc0406442 -> devctl 0xc0406442 size 64: ok ret 0

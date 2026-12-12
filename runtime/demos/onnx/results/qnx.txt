@@ -1,0 +1,4 @@
+[0;93m2026-12-12 16:28:10.683369780 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+qnx-shimx: dog.jpg: 4 objects, median 10.3 ms: dog 0.83, car 0.81, bicycle 0.81, cat 0.38
+qnx-shimx: bus.jpg: 4 objects, median 10.3 ms: bus 0.92, person 0.85, person 0.81, person 0.68
+qnx-shimx: zidane.jpg: 4 objects, median 10.3 ms: person 0.84, person 0.83, tie 0.51, tie 0.35

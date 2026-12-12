@@ -1,0 +1,23 @@
+# recorded 2026-12-12 17:07:58 UTC (terminal session, util-linux script -T); secure-mode QNX 8.0 image, shimx built from commit 662ac12; attempts.sh is in ctl/secpol/
+# QNX 8.0 secure-mode image: every process has a security type
+root@qnx8:/data/v2# cat attempts.sh | head -6 | tail -2
+t "raise its priority to FIFO 99"         ./ctlprobe setprio 99
+t "signal slogger2, a system service"     kill -0 $SLOG
+# OFF: the Linux shell as QNX root, no type of its own
+root@qnx8:/data/v2# ./shimx ./busybox sh attempts.sh
+  running as uid=0 type=user_root_t(30)
+  raise its priority to FIFO 99            ALLOWED
+  signal slogger2, a system service        ALLOWED
+  open the serial console /dev/ser1        ALLOWED
+  open the raw disk /dev/hd0               ALLOWED
+  read procnto's memory /proc/1/as         ALLOWED
+  list the Alpine distro's root            ALLOWED
+# ON: the same shell, its own uid and the linux_bb_t type
+root@qnx8:/data/v2# ./shimctl --uid 2002 --type linux_bb_t --policy /proc/boot/secpol.bin -- ./shimx ./busybox sh attempts.sh
+  running as uid=2002 type=linux_bb_t(2)
+  raise its priority to FIFO 99            REFUSED
+  signal slogger2, a system service        REFUSED
+  open the serial console /dev/ser1        REFUSED
+  open the raw disk /dev/hd0               REFUSED
+  read procnto's memory /proc/1/as         REFUSED
+  list the Alpine distro's root            REFUSED

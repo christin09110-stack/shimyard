@@ -1,0 +1,38 @@
+# Sat Dec 12 05:08:59 PM UTC 2026 reference: the same script, wheels and CPython natively on the Ubuntu host
+$ . $SHIMYARD_VM/../shimx-gpu/nvgl/env.sh; PYTHONPATH=$SHIMYARD_VM/../shimx-gpu/wheels/site $SHIMYARD_VM/../shimx-gpu/lxroot/opt/python/bin/python3 -s moderngl_scene.py host_nv.png 3000   # NVIDIA driver directly
+EGL device 0: NVIDIA RTX 5000 Ada Generation Laptop GPU/PCIe/SSE2
+GL_VENDOR    NVIDIA Corporation
+GL_RENDERER  NVIDIA RTX 5000 Ada Generation Laptop GPU/PCIe/SSE2
+GL_VERSION   3.3.0 NVIDIA 595.112.07
+moderngl     5.13.0   python 3.12.16   platform linux
+first frame  3.5 ms  (1280x720, 182 tori x 4096 triangles = 745472 triangles, 4x MSAA)
+bench        3000 frames in 7.03 s: 2.34 ms/frame, 426.8 fps
+centre pixel 115 134 204
+wrote        host_nv.png (565818 bytes)
+
+$ PYTHONPATH=... python3 -s moderngl_scene.py host_arc.png 1000   # host default EGL device (Intel Arc, Mesa iris)
+libEGL warning: pci id for fd 3: 10de:2730, driver (null)
+
+pci id for fd 4: 10de:2730, driver (null)
+pci id for fd 5: 10de:2730, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 3: 10de:2730, driver (null)
+
+pci id for fd 4: 10de:2730, driver (null)
+pci id for fd 5: 10de:2730, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 3: 10de:2730, driver (null)
+
+EGL device 0: eglInitialize failed (0x3001)
+EGL device 1: Mesa Intel(R) Arc(tm) Graphics (MTL)
+GL_VENDOR    Intel
+GL_RENDERER  Mesa Intel(R) Arc(tm) Graphics (MTL)
+GL_VERSION   4.6 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+moderngl     5.13.0   python 3.12.16   platform linux
+first frame  13.3 ms  (1280x720, 182 tori x 4096 triangles = 745472 triangles, 4x MSAA)
+bench        1000 frames in 2.87 s: 2.87 ms/frame, 348.8 fps
+centre pixel 115 134 204
+wrote        host_arc.png (565684 bytes)
+
+# pixel compare of QNX output vs host NVIDIA output:
+size 1280x720, bytes differing: 420 of 2765520, max abs diff 1, mean abs diff 0.0002

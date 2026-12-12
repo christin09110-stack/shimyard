@@ -1,0 +1,2 @@
+clock_gettime(MONOTONIC): 24.1 ns/call; gettimeofday 1797093019; time 1797093019
+clock_gettime(MONOTONIC): 420.2 ns/call; gettimeofday 1797093020; time 1797093020

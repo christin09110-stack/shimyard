@@ -1,0 +1,44 @@
+$ ./shimx ./hello a b
+hello from Linux x86_64 glibc (static), argc=3 argv0=./hello pid=4485142
+[exit 0]
+$ ./shimx ./busybox echo hello from busybox
+hello from busybox
+[exit 0]
+$ ./shimx ./busybox ls /
+bin
+boot
+data
+dev
+etc
+lx
+proc
+system
+tmp
+usr
+var
+[exit 0]
+$ ./shimx ./busybox sh -c 'echo $((6*7))'
+42
+[exit 0]
+$ ./shimx ./busybox cat t.txt
+line one
+[exit 0]
+$ ./shimx ./busybox sh -c './busybox echo piped through busybox | ./busybox tr a-z A-Z'
+PIPED THROUGH BUSYBOX
+[exit 0]
+$ ./shimx ./busybox uname -a
+Linux <hostname> 6.1.0-shimx #1 SMP shimx on QNX 8.0.0 x86_64 GNU/Linux
+[exit 0]
+$ ./shimx ./busybox sh -c 'false; echo $?; (exit 3); echo $?'
+1
+3
+$ ./shimx -r /data/rt/root /bin/hello dyn
+hello from Linux x86_64 glibc (dynamic), argc=2 argv0=/bin/hello pid=4571158
+[exit 0]
+--- per-call cost
+getpid x 1000000: 514.6 ns/call (pid 4579350)
+getpid x 1000000: 518.3 ns/call (pid 4587542)
+getpid x 1000000: 539.5 ns/call (pid 4595734)
+getpid x 200000: 4581.0 ns/call (pid 4603926)
+getpid x 200000: 4669.2 ns/call (pid 4612118)
+getpid x 200000: 4759.6 ns/call (pid 4620310)

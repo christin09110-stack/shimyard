@@ -1,0 +1,90 @@
+# guest: QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: Sat Dec 12 16:41:13 UTC 2026
+# detector: env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+
+$ ./rtdemo --secs 20 --work-us 300 --instances 1 --label "O1 baseline: RT loop alone" 
+== O1 baseline: RT loop alone
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 20000 times
+           period 1000 us, 300 us of work per period, 20000 periods, 20000 wakes
+response : mean 304.0 us, p99 329 us, p99.9 626 us, worst 1101.0 us
+missed   : 4 of 20000 periods (0.02%) not done within their period
+linux    : 0% of one CPU
+qnx work : RR 20 on CPU 0 got 100% of its CPU
+RESULT label="O1 baseline: RT loop alone" periods=20000 missed=4 mean_us=304.0 p99_us=329 worst_us=1101.0 linux_cpu_pct=0 worker_cpu_pct=100
+
+$ ./rtdemo --secs 20 --work-us 300 --instances 1 --label "O2 detector alone-ish: no envelope, normal priority 10" -- ./shimctl --prio 10r -- env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+onnx: 23.6 frames/s (last 2 s), 23.6 frames/s since start, 48 frames
+onnx: 24.3 frames/s (last 2 s), 24.0 frames/s since start, 97 frames
+onnx: 24.1 frames/s (last 2 s), 24.0 frames/s since start, 146 frames
+onnx: 24.6 frames/s (last 2 s), 24.2 frames/s since start, 196 frames
+onnx: 23.5 frames/s (last 2 s), 24.0 frames/s since start, 244 frames
+onnx: 23.4 frames/s (last 2 s), 23.9 frames/s since start, 291 frames
+onnx: 23.5 frames/s (last 2 s), 23.9 frames/s since start, 339 frames
+onnx: 23.3 frames/s (last 2 s), 23.8 frames/s since start, 386 frames
+== O2 detector alone-ish: no envelope, normal priority 10
+linux command (x1): ./shimctl --prio 10r -- env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 19980 times
+           period 1000 us, 300 us of work per period, 20000 periods, 19980 wakes
+response : mean 617.5 us, p99 956 us, p99.9 1243 us, worst 1500.9 us
+missed   : 82 of 20000 periods (0.41%) not done within their period
+linux    : 67% of one CPU
+qnx work : RR 20 on CPU 0 got 99% of its CPU
+RESULT label="O2 detector alone-ish: no envelope, normal priority 10" periods=20000 missed=82 mean_us=617.5 p99_us=956 worst_us=1500.9 linux_cpu_pct=67 worker_cpu_pct=99
+
+$ ./rtdemo --secs 20 --work-us 300 --instances 1 --label "O3 OFF: detector asks FIFO 99, every CPU, no envelope" -- ./shimctl --prio 99f -- env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+onnx: 113.4 frames/s (last 2 s), 113.4 frames/s since start, 227 frames
+onnx: 113.6 frames/s (last 2 s), 113.5 frames/s since start, 455 frames
+onnx: 113.7 frames/s (last 2 s), 113.5 frames/s since start, 683 frames
+onnx: 114.3 frames/s (last 2 s), 113.7 frames/s since start, 912 frames
+onnx: 115.9 frames/s (last 2 s), 114.1 frames/s since start, 1144 frames
+onnx: 117.7 frames/s (last 2 s), 114.7 frames/s since start, 1380 frames
+onnx: 118.3 frames/s (last 2 s), 115.2 frames/s since start, 1617 frames
+onnx: 117.7 frames/s (last 2 s), 115.6 frames/s since start, 1853 frames
+onnx: 117.9 frames/s (last 2 s), 115.8 frames/s since start, 2089 frames
+== O3 OFF: detector asks FIFO 99, every CPU, no envelope
+linux command (x1): ./shimctl --prio 99f -- env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 1059 times
+           period 1000 us, 300 us of work per period, 20000 periods, 1059 wakes
+response : mean 7498.5 us, p99 1254 us, p99.9 100000 us, worst 5900113.0 us
+missed   : 18972 of 20000 periods (94.86%) not done within their period
+linux    : 190% of one CPU
+qnx work : RR 20 on CPU 0 got 4% of its CPU
+RESULT label="O3 OFF: detector asks FIFO 99, every CPU, no envelope" periods=20000 missed=18972 mean_us=7498.5 p99_us=1254 worst_us=5900113.0 linux_cpu_pct=190 worker_cpu_pct=4
+
+$ ./rtdemo --secs 20 --work-us 300 --instances 1 --label "O4 ON: same request, ceiling 63 + budget 50% of 10 ms, every CPU" -- ./shimctl --max-prio 63 --prio 99f --budget 50 --period 10 -- env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+onnx: 50.7 frames/s (last 2 s), 50.7 frames/s since start, 102 frames
+onnx: 48.6 frames/s (last 2 s), 49.6 frames/s since start, 200 frames
+onnx: 50.5 frames/s (last 2 s), 49.9 frames/s since start, 302 frames
+onnx: 52.7 frames/s (last 2 s), 50.6 frames/s since start, 408 frames
+onnx: 51.0 frames/s (last 2 s), 50.7 frames/s since start, 510 frames
+onnx: 48.8 frames/s (last 2 s), 50.4 frames/s since start, 608 frames
+onnx: 47.6 frames/s (last 2 s), 50.0 frames/s since start, 704 frames
+onnx: 40.4 frames/s (last 2 s), 48.8 frames/s since start, 786 frames
+== O4 ON: same request, ceiling 63 + budget 50% of 10 ms, every CPU
+linux command (x1): ./shimctl --max-prio 63 --prio 99f --budget 50 --period 10 -- env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 20000 times
+           period 1000 us, 300 us of work per period, 20000 periods, 20000 wakes
+response : mean 264.0 us, p99 371 us, p99.9 595 us, worst 1096.9 us
+missed   : 3 of 20000 periods (0.01%) not done within their period
+linux    : 106% of one CPU
+qnx work : RR 20 on CPU 0 got 54% of its CPU
+RESULT label="O4 ON: same request, ceiling 63 + budget 50% of 10 ms, every CPU" periods=20000 missed=3 mean_us=264.0 p99_us=371 worst_us=1096.9 linux_cpu_pct=106 worker_cpu_pct=54
+
+$ ./rtdemo --secs 20 --work-us 300 --instances 1 --label "O5 ON: CPU 0 only, ceiling 63 + budget 50% of 10 ms" -- ./shimctl --cpus 1 --max-prio 63 --prio 99f --budget 50 --period 10 -- env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+onnx: 27.9 frames/s (last 2 s), 27.9 frames/s since start, 56 frames
+onnx: 28.9 frames/s (last 2 s), 28.4 frames/s since start, 114 frames
+onnx: 29.8 frames/s (last 2 s), 28.9 frames/s since start, 174 frames
+onnx: 29.8 frames/s (last 2 s), 29.1 frames/s since start, 234 frames
+onnx: 29.6 frames/s (last 2 s), 29.2 frames/s since start, 294 frames
+onnx: 31.2 frames/s (last 2 s), 29.6 frames/s since start, 357 frames
+onnx: 30.7 frames/s (last 2 s), 29.7 frames/s since start, 419 frames
+onnx: 31.9 frames/s (last 2 s), 30.0 frames/s since start, 483 frames
+== O5 ON: CPU 0 only, ceiling 63 + budget 50% of 10 ms
+linux command (x1): ./shimctl --cpus 1 --max-prio 63 --prio 99f --budget 50 --period 10 -- env PYTHONPATH=/opt/onnx/site ./shimx-core -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 20000 times
+           period 1000 us, 300 us of work per period, 20000 periods, 20000 wakes
+response : mean 306.4 us, p99 585 us, p99.9 728 us, worst 1133.7 us
+missed   : 1 of 20000 periods (0.01%) not done within their period
+linux    : 84% of one CPU
+qnx work : RR 20 on CPU 0 got 15% of its CPU
+RESULT label="O5 ON: CPU 0 only, ceiling 63 + budget 50% of 10 ms" periods=20000 missed=1 mean_us=306.4 p99_us=585 worst_us=1133.7 linux_cpu_pct=84 worker_cpu_pct=15

@@ -1,0 +1,6 @@
+image        bit-identical   max |diff| same dets linux-host ms qnx-shimx ms
+dog.jpg      True                     0      True      9.83     10.30
+bus.jpg      True                     0      True     10.18     10.30
+zidane.jpg   True                     0      True     10.16     10.26
+onnxruntime 1.32.0 / 1.32.0 | numpy 2.5.5 / 2.5.5 | model load ms 37.7 / 26.4
+RESULT: outputs bit-identical, detections identical

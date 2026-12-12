@@ -1,0 +1,18 @@
+# guest: QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: Sat Dec 12 16:39:27 UTC 2026
+## native QNX parent, native QNX child
+$ ./qforkexec 300 ./qtiny
+fork+exec+wait of ./qtiny: 300 rounds, 763.3 us each
+$ ./qspawn 300 ./qtiny
+posix_spawn+wait of ./qtiny: 300 rounds, 571.3 us each
+## native QNX parent, Linux child under shimx (what a QNX supervisor pays per Linux program)
+$ ./qspawn 300 ./shimx ./ltiny
+posix_spawn+wait of ./shimx: 300 rounds, 1303.5 us each
+## Linux parent under shimx: fork/vfork + execve + wait4 of a static Linux child
+$ ./shimx ./lforkexec 300 ./ltiny
+fork+exec+wait of ./ltiny: 300 rounds, 4936.6 us each
+$ ./shimx ./lvforkexec 300 ./ltiny
+vfork+exec+wait of ./ltiny: 300 rounds, 4859.5 us each
+## Linux parent under shimx, native QNX child
+$ ./shimx ./lforkexec 300 ./qtiny
+fork+exec+wait of ./qtiny: 300 rounds, 5190.4 us each

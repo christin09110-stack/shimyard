@@ -1,0 +1,54 @@
+# recorded 2026-12-12 17:06:36 UTC (terminal session, util-linux script -T); QNX 8.0 guest (2 vCPU), shimx and shimctl built from commit 662ac12, rtdemo with --live (4d4a60c)
+# a 1 ms QNX control loop (FIFO 70, CPU 1) beside the AI detector
+root@qnx8:/data/v2# tail -1 detector
+exec env PYTHONPATH=/opt/onnx/site ./shimx -r /lx /opt/python/bin/python3 -s /opt/onnx/stage/onnx_loop.py /opt/onnx/stage/yolox_nano.onnx /opt/onnx/stage/dog.jpg 2>/dev/null
+# OFF: the detector asks for FIFO 99 on every CPU, and gets it
+root@qnx8:/data/v2# ./rtdemo --secs 12 --instances 1 --live --label OFF -- ./shimctl --prio 99f -- ./detector
+live   1 s: loop missed      8 of   1000 periods, worst    1483.3 us
+live   2 s: loop missed    351 of   2000 periods, worst    6853.4 us
+live   3 s: loop missed   1351 of   3000 periods, worst    6853.4 us
+live   4 s: loop missed   2351 of   4000 periods, worst    6853.4 us
+live   5 s: loop missed   3351 of   5000 periods, worst    6853.4 us
+onnx: 0.3 frames/s (last 2 s), 0.3 frames/s since start, 1 frames
+live   6 s: loop missed   4351 of   6000 periods, worst    6853.4 us
+live   7 s: loop missed   5351 of   7000 periods, worst    6853.4 us
+onnx: 115.0 frames/s (last 2 s), 46.4 frames/s since start, 232 frames
+live   8 s: loop missed   6351 of   8000 periods, worst    6853.4 us
+live   9 s: loop missed   7351 of   9000 periods, worst    6853.4 us
+onnx: 77.5 frames/s (last 2 s), 55.3 frames/s since start, 388 frames
+live  10 s: loop missed   8351 of  10000 periods, worst    6853.4 us
+live  11 s: loop missed   9351 of  11000 periods, worst    6853.4 us
+onnx: 114.1 frames/s (last 2 s), 68.4 frames/s since start, 617 frames
+== OFF
+linux command (x1): ./shimctl --prio 99f -- ./detector
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 1692 times
+           period 1000 us, 300 us of work per period, 12000 periods, 1692 wakes
+response : mean 6467.9 us, p99 1244 us, p99.9 6853 us, worst 10315161.6 us
+missed   : 10351 of 12000 periods (86.26%) not done within their period
+linux    : 126% of one CPU
+qnx work : RR 20 on CPU 0 got 57% of its CPU
+RESULT label="OFF" periods=12000 missed=10351 mean_us=6467.9 p99_us=1244 worst_us=10315161.6 linux_cpu_pct=126 worker_cpu_pct=57
+# ON: the same request, inside a priority ceiling of 63 and a 50% CPU budget
+root@qnx8:/data/v2# ./rtdemo --secs 12 --instances 1 --live --label ON -- ./shimctl --max-prio 63 --prio 99f --budget 50 --period 10 -- ./detector
+live   1 s: loop missed      0 of   1000 periods, worst     928.5 us
+live   2 s: loop missed      0 of   2000 periods, worst     928.5 us
+live   3 s: loop missed      0 of   3000 periods, worst     928.5 us
+live   4 s: loop missed      0 of   4000 periods, worst     928.5 us
+live   5 s: loop missed      0 of   5000 periods, worst     928.5 us
+live   6 s: loop missed      0 of   6000 periods, worst     928.5 us
+live   7 s: loop missed      0 of   7000 periods, worst     928.5 us
+live   8 s: loop missed      2 of   8000 periods, worst    1120.4 us
+live   9 s: loop missed      2 of   9000 periods, worst    1120.4 us
+onnx: 34.7 frames/s (last 2 s), 34.7 frames/s since start, 70 frames
+live  10 s: loop missed      2 of  10000 periods, worst    1120.4 us
+live  11 s: loop missed      2 of  11000 periods, worst    1120.4 us
+onnx: 32.0 frames/s (last 2 s), 33.4 frames/s since start, 135 frames
+== ON
+linux command (x1): ./shimctl --max-prio 63 --prio 99f --budget 50 --period 10 -- ./detector
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 12000 times
+           period 1000 us, 300 us of work per period, 12000 periods, 12000 wakes
+response : mean 283.1 us, p99 362 us, p99.9 705 us, worst 1120.4 us
+missed   : 3 of 12000 periods (0.03%) not done within their period
+linux    : 41% of one CPU
+qnx work : RR 20 on CPU 0 got 81% of its CPU
+RESULT label="ON" periods=12000 missed=3 mean_us=283.1 p99_us=362 worst_us=1120.4 linux_cpu_pct=41 worker_cpu_pct=81

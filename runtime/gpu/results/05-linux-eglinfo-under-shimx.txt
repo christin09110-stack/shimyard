@@ -1,0 +1,44 @@
+# Sat Dec 12 04:57:20 PM UTC 2026 QNX 8.0 guest (shimx-gpu, port 2481), Screen + drm-virtio running, /lx = lxroot-gpu.img
+# /usr/bin/eglinfo = Ubuntu mesa-utils binary, Mesa 26.0.8-1ubuntu0.3 libraries copied unmodified from the host (sha256 below)
+$ cd /data && LD_LIBRARY_PATH=/gpu/usr/lib EGL_PLATFORM=surfaceless MESA_SHADER_CACHE_DISABLE=1 ./shimx-gpu -r /lx /usr/bin/eglinfo -B -p surfaceless
+Surfaceless platform:
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+EGL version string: 1.5
+EGL client APIs: OpenGL OpenGL_ES 
+OpenGL core profile vendor: Mesa
+OpenGL core profile renderer: virgl (NVIDIA RTX 5000 Ada Generation Laptop GPU/PCIe/SSE2)
+OpenGL core profile version: 4.2 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+OpenGL core profile shading language version: 4.20
+OpenGL compatibility profile vendor: Mesa
+OpenGL compatibility profile renderer: virgl (NVIDIA RTX 5000 Ada Generation Laptop GPU/PCIe/SSE2)
+OpenGL compatibility profile version: 4.2 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3
+OpenGL compatibility profile shading language version: 4.20
+OpenGL ES profile vendor: Mesa
+OpenGL ES profile renderer: virgl (NVIDIA RTX 5000 Ada Generation Laptop GPU/PCIe/SSE2)
+OpenGL ES profile version: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3
+OpenGL ES profile shading language version: OpenGL ES GLSL ES 3.20
+
+exit status 0
+
+$ uname -a (QNX)
+QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+$ pidin ar | grep shimx-gpu, screen, drm
+  774165 screen -c /gpu/graphics.conf 
+  782358 drm-virtio 
+ 1024024 grep -E screen|drm-virtio 
+
+# host files (sha256):
+a40b9a831b968bd88e583c9aad098e9fb70e411ddf4a6ef84bdd816f4cbb167e  usr/bin/eglinfo
+6fa3af4903be9ce007f56f0a0cd2fff01d6500b5eecb59df13c93f17c2059341  usr/lib/x86_64-linux-gnu/libEGL.so.1
+33928ce22aa227d807ee63b8dbe8d92c66cbbb2389c3825839f51945ad339b45  usr/lib/x86_64-linux-gnu/libEGL_mesa.so.0
+64c5508bb7167947f932c950d5e2d2c314f631fc3919de82f757c3769758b79f  usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so
+b7f18706c7fc3fdb862975530bfef11b8f877bd874f71414bd6f62044f7a99b3  usr/lib/x86_64-linux-gnu/dri/libdril_dri.so
+c8be7d3863453898666977c12b0b392014a1c728d84215d885d574882d6e7b89  usr/lib/x86_64-linux-gnu/libdrm.so.2
+# same files on the host:
+a40b9a831b968bd88e583c9aad098e9fb70e411ddf4a6ef84bdd816f4cbb167e  /usr/bin/eglinfo.x86_64-linux-gnu
+64c5508bb7167947f932c950d5e2d2c314f631fc3919de82f757c3769758b79f  /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so
+mesa-libgallium:amd64: /usr/lib/x86_64-linux-gnu/libgallium-26.0.8-1ubuntu0.3.so
+ii  libgl1-mesa-dri:amd64 26.0.8-1ubuntu0.3 amd64        free implementation of the OpenGL API -- DRI modules
+rc  libgl1-mesa-dri:i386  25.2.3-1ubuntu1   i386         free implementation of the OpenGL API -- DRI modules
+ii  mesa-utils            9.0.0-2build1     amd64        Miscellaneous Mesa utilities -- symlinks

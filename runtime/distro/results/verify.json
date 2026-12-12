@@ -1,0 +1,23 @@
+{
+  "file": "alpine-minirootfs-3.25.0-x86_64.tar.gz",
+  "version": "3.25.0",
+  "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz",
+  "size": 3715252,
+  "sha256": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568",
+  "sha256_yaml": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568",
+  "sha256_file": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568",
+  "sha256_ok": true,
+  "key_url": "https://alpinelinux.org/keys/ncopa.asc",
+  "key_fingerprints": [
+    "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+    "498A2E7C598FFE67966416B19E2CE29C63FE7A06"
+  ],
+  "key_pinned": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+  "signature_ok": true,
+  "gpgv": [
+    "gpgv: Signature made Thu 03 Dec 2026 09:41:30 PM GMT",
+    "gpgv:                using RSA key 0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+    "gpgv: Good signature from \"Natanael Copa <ncopa@alpinelinux.org>\""
+  ],
+  "verified": true
+}

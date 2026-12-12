@@ -1,0 +1,25 @@
+# Sat Dec 12 04:48:02 PM UTC 2026 QEMU started by $SHIMYARD_VM/../shimx-gpu/vm.sh boot (GPU=nvidia): -vga none -device virtio-vga-gl -display egl-headless,rendernode=/dev/dri/renderD129 with nvgl/env.sh
+$ nvidia-smi
+Sat Dec 12 16:48:03 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX 5000 Ada Gene...    Off |   00000000:01:00.0 Off |                    0 |
+| N/A   49C    P8              9W /   30W |      15MiB /  15352MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         3053670      G   qemu-system-x86_64                        4MiB |
++-----------------------------------------------------------------------------------------+
+qemu pid: 3053670
+    PID COMMAND
+3053670 qemu-system-x86_64 -name shimx-gpu -pidfile output/qemu.pid -serial file:output/serial.log -monitor unix:output/monitor.sock,server=on,wait=off -m 3G -smp 2 --enable-kvm --cpu host -drive file=output/disk-qemu.vmdk,if=ide,index=0,id=drv0 -drive file=gfx.img,format=raw,if=ide,index=1,id=drv1 -netdev user,id=net0,hostfwd=tcp:127.0.0.1:2481-:22 -device virtio-net-pci,netdev=net0,mac=52:54:00:

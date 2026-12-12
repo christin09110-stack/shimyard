@@ -1,0 +1,5 @@
+$ gpgv --keyring k.gpg alpine-minirootfs-3.25.0-x86_64.tar.gz.asc <copy with one bit flipped at offset 100000>
+gpgv: Signature made Thu 03 Dec 2026 09:41:30 PM GMT
+gpgv:                using RSA key 0482D84022F52DF1C4E7CD43293ACD0907D9495A
+gpgv: BAD signature from "Natanael Copa <ncopa@alpinelinux.org>"
+exit status 1

@@ -1,0 +1,14 @@
+# Sat Dec 12 05:07:46 PM UTC 2026 QNX guest: stock PyPI moderngl 5.13.0 + glcontext 3.2.0 on CPython 3.12.16 (python-build-standalone), Ubuntu Mesa 26.0.8, under shimx-gpu
+$ cd /data && LD_LIBRARY_PATH=/gpu/usr/lib MESA_SHADER_CACHE_DISABLE=1 PYTHONPATH=/opt/gl/site ./shimx-gpu -r /lx /opt/python/bin/python3 -s /opt/gl/moderngl_scene.py /tmp/moderngl_scene.png 20000
+EGL device 0: virgl (NVIDIA RTX 5000 Ada Generation Laptop GPU/PCIe/SSE2)
+GL_VENDOR    Mesa
+GL_RENDERER  virgl (NVIDIA RTX 5000 Ada Generation Laptop GPU/PCIe/SSE2)
+GL_VERSION   4.2 (Core Profile) Mesa 26.0.8-1ubuntu0.3
+moderngl     5.13.0   python 3.12.16   platform linux
+first frame  4.3 ms  (1280x720, 182 tori x 4096 triangles = 745472 triangles, 4x MSAA)
+bench        20000 frames in 54.67 s: 2.73 ms/frame, 365.8 fps
+centre pixel 115 134 204
+wrote        /tmp/moderngl_scene.png (565779 bytes)
+exit status 0
+samples 124, GPU >50% busy in 109 (54.5 s), idle power 9.80 W, peak power 15.29 W
+# host nvidia-smi sampled during the run (results/06-nvidia-smi-during-moderngl.csv), summary above

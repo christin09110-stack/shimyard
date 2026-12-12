@@ -1,0 +1,54 @@
+# Sat Dec 12 05:09:48 PM UTC 2026 guest shimx-gpu, Screen + drm-virtio running
+$ cd /gpu && LD_LIBRARY_PATH=/gpu/usr/lib ./drmprobe
+stat /dev/dri/renderD128: st_rdev=0x2080 major=8 minor=128 mode=020660
+open /dev/dri/renderD128 = fd 3
+DRM_IOCTL_VERSION                  linux 0xc0406400 -> qnx 0xc0406400 (= QNX header)  devctl=0 ret=0
+    driver 0.1.0 name="virtio_gpu" date="0" desc="virtio GPU"
+GET_CAP PRIME                      linux 0xc010640c -> qnx 0xc010640c (= QNX header)  devctl=0 ret=0
+    value 3
+GET_CAP SYNCOBJ                    linux 0xc010640c -> qnx 0xc010640c (= QNX header)  devctl=0 ret=0
+    value 1
+GET_CAP SYNCOBJ_TIMELINE           linux 0xc010640c -> qnx 0xc010640c (= QNX header)  devctl=0 ret=0
+    value 1
+GET_CAP DUMB_BUFFER                linux 0xc010640c -> qnx 0xc010640c (= QNX header)  devctl=0 ret=0
+    value 1
+GET_CAP TIMESTAMP_MONOTONIC        linux 0xc010640c -> qnx 0xc010640c (= QNX header)  devctl=0 ret=0
+    value 1
+VIRTGPU_GETPARAM 3D_FEATURES       linux 0xc0106443 -> qnx 0xc0106443 (= QNX header)  devctl=0 ret=0
+    value 1 (0x1)
+VIRTGPU_GETPARAM CAPSET_QUERY_FIX  linux 0xc0106443 -> qnx 0xc0106443 (= QNX header)  devctl=0 ret=0
+    value 1 (0x1)
+VIRTGPU_GETPARAM RESOURCE_BLOB     linux 0xc0106443 -> qnx 0xc0106443 (= QNX header)  devctl=0 ret=0
+    value 0 (0x0)
+VIRTGPU_GETPARAM HOST_VISIBLE      linux 0xc0106443 -> qnx 0xc0106443 (= QNX header)  devctl=0 ret=0
+    value 0 (0x0)
+VIRTGPU_GETPARAM CROSS_DEVICE      linux 0xc0106443 -> qnx 0xc0106443 (= QNX header)  devctl=0 ret=0
+    value 0 (0x0)
+VIRTGPU_GETPARAM CONTEXT_INIT      linux 0xc0106443 -> qnx 0xc0106443 (= QNX header)  devctl=0 ret=0
+    value 1 (0x1)
+VIRTGPU_GETPARAM SUPPORTED_CAPSET_IDs linux 0xc0106443 -> qnx 0xc0106443 (= QNX header)  devctl=0 ret=0
+    value 6 (0x6)
+VIRTGPU_GETPARAM EXPLICIT_DEBUG_NAME linux 0xc0106443 -> qnx 0xc0106443 (= QNX header)  devctl=0 ret=0
+    value 1 (0x1)
+VIRTGPU_GET_CAPS set 2             linux 0xc0186449 -> qnx 0xc0186449 (= QNX header)  devctl=0 ret=0
+    caps words: max_version=2 first words f03727fe 0b0b0000 d8002c0b 761fff30
+VIRTGPU_CONTEXT_INIT capset=virgl2 linux 0xc010644b -> qnx 0xc010644b (= QNX header)  devctl=0 ret=0
+VIRTGPU_RESOURCE_CREATE 64 KiB buffer linux 0xc0386444 -> qnx 0xc0386444 (= QNX header)  devctl=0 ret=0
+    bo_handle=1 res_handle=262 size=65536 stride=0
+VIRTGPU_RESOURCE_INFO              linux 0xc0106445 -> qnx 0xc0106445 (= QNX header)  devctl=0 ret=0
+    res_handle=262 size=65536 blob_mem=0
+VIRTGPU_MAP                        linux 0xc0106441 -> qnx 0xc0106441 (= QNX header)  devctl=0 ret=0
+    mmap offset 0x100cba000
+    mmap(MAP_SHARED, fd, offset) = 4a14efd000, wrote+read 64 KiB, 0 mismatches
+    second mapping 4a14f0d000 aliases: yes
+VIRTGPU_TRANSFER_TO_HOST           linux 0xc02c6447 -> qnx 0xc02c6447 (= QNX header)  devctl=0 ret=0
+VIRTGPU_WAIT                       linux 0xc0086448 -> qnx 0xc0086448 (= QNX header)  devctl=0 ret=0
+PRIME_HANDLE_TO_FD                 linux 0xc00c642d -> qnx 0xc00c642d (= QNX header)  devctl=0 ret=0
+    returned fd=18; fstat in this process: Bad file descriptor
+VIRTGPU_EXECBUFFER (empty, FENCE_FD_OUT) linux 0xc0406442 -> qnx 0xc0406442 (= QNX header)  devctl=0 ret=0
+    fence_fd=19; fstat in this process: Bad file descriptor
+libdrm.so.2 drmGetClientFD: present
+    drmGetClientFD(drm, 18 /* prime fd */) = 4; fstat: valid (mode 0666, rdev 0x0, size 0)
+    drmGetClientFD(drm, 19 /* fence_fd */) = 5; fstat: valid (mode 0666, rdev 0x0, size 0)
+GEM_CLOSE                          linux 0x40086409 -> qnx 0x80086409 (= QNX header)  devctl=0 ret=0
+ALL OK: 0 failed calls

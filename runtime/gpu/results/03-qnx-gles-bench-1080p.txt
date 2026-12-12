@@ -1,0 +1,12 @@
+# Sat Dec 12 04:49:43 PM UTC 2026 guest: ./gles_scene -w 1920 -h 1080 -s 256 -b 6000
+EGL_VENDOR      Mesa Project
+EGL_VERSION     1.5
+EGL_CLIENT_APIS OpenGL OpenGL_ES 
+GL_VENDOR       Mesa
+GL_RENDERER     virgl (NVIDIA RTX 5000 Ada Generation Laptop GPU/PCIe/SSE2)
+GL_VERSION      OpenGL ES 3.2 Mesa 25.1.9
+GLSL            OpenGL ES GLSL ES 3.20
+first frame     6.1 ms (1920x1080, 256 march steps)
+bench           6000 frames in 21.32 s: 3.55 ms/frame, 281.5 fps, 583.7 Mpix/s
+centre pixel    212 226 248
+wrote           /gpu/scene-1080p.png

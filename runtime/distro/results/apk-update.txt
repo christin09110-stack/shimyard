@@ -1,0 +1,6 @@
+# guest: QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: Sat Dec 12 17:12:54 UTC 2026
+$ ./shimx -r /data/distro/alpine /sbin/apk update
+v3.25.0-149-gbb75373d209 [https://cdn.alpinelinux.org/v3.25/main]
+v3.25.0-148-g0f80aed54fc [https://cdn.alpinelinux.org/v3.25/community]
+OK: 28645 distinct packages available

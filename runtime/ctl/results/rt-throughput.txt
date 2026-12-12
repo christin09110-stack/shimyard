@@ -1,0 +1,62 @@
+# guest: QNX <hostname> 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# date: Sat Dec 12 16:37:32 UTC 2026
+
+$ ./rtdemo --secs 10 --work-us 300 --instances 1 --label "T0 Linux lspin on CPU 0, FIFO 30, no budget, no QNX worker" --worker-prio 0 -- ./shimctl --cpus 1 --prio 30f -- ./shimx ./lspin 10 nobudget-noworker
+lspin nobudget-noworker: 3783.8 Mloops/s over 10.00 s
+== T0 Linux lspin on CPU 0, FIFO 30, no budget, no QNX worker
+linux command (x1): ./shimctl --cpus 1 --prio 30f -- ./shimx ./lspin 10 nobudget-noworker
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 337.6 us, p99 663 us, p99.9 750 us, worst 927.0 us
+missed   : 0 of 10000 periods (0.00%) not done within their period
+linux    : 184001102834% of one CPU
+RESULT label="T0 Linux lspin on CPU 0, FIFO 30, no budget, no QNX worker" periods=10000 missed=0 mean_us=337.6 p99_us=663 worst_us=927.0 linux_cpu_pct=184001102834 worker_cpu_pct=0
+
+$ ./rtdemo --secs 10 --work-us 300 --instances 1 --label "T1 Linux lspin on CPU 0, FIFO 30, no budget (QNX worker RR 20 starves)" -- ./shimctl --cpus 1 --prio 30f -- ./shimx ./lspin 10 nobudget
+lspin nobudget: 3432.5 Mloops/s over 10.00 s
+== T1 Linux lspin on CPU 0, FIFO 30, no budget (QNX worker RR 20 starves)
+linux command (x1): ./shimctl --cpus 1 --prio 30f -- ./shimx ./lspin 10 nobudget
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 357.5 us, p99 839 us, p99.9 911 us, worst 972.6 us
+missed   : 0 of 10000 periods (0.00%) not done within their period
+linux    : 183997711812% of one CPU
+qnx work : RR 20 on CPU 0 got 7% of its CPU
+RESULT label="T1 Linux lspin on CPU 0, FIFO 30, no budget (QNX worker RR 20 starves)" periods=10000 missed=0 mean_us=357.5 p99_us=839 worst_us=972.6 linux_cpu_pct=183997711812 worker_cpu_pct=7
+
+$ ./rtdemo --secs 10 --work-us 300 --instances 1 --label "T2 budget 50% of 10 ms" -- ./shimctl --cpus 1 --prio 30f --budget 50 -- ./shimx ./lspin 10 budget50
+lspin budget50: 1960.6 Mloops/s over 10.00 s
+== T2 budget 50% of 10 ms
+linux command (x1): ./shimctl --cpus 1 --prio 30f --budget 50 -- ./shimx ./lspin 10 budget50
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 346.9 us, p99 702 us, p99.9 807 us, worst 1110.1 us
+missed   : 5 of 10000 periods (0.05%) not done within their period
+linux    : 184005829706% of one CPU
+qnx work : RR 20 on CPU 0 got 49% of its CPU
+RESULT label="T2 budget 50% of 10 ms" periods=10000 missed=5 mean_us=346.9 p99_us=702 worst_us=1110.1 linux_cpu_pct=184005829706 worker_cpu_pct=49
+
+$ ./rtdemo --secs 10 --work-us 300 --instances 1 --label "T3 budget 25% of 10 ms" -- ./shimctl --cpus 1 --prio 30f --budget 25 -- ./shimx ./lspin 10 budget25
+lspin budget25: 1052.5 Mloops/s over 10.00 s
+== T3 budget 25% of 10 ms
+linux command (x1): ./shimctl --cpus 1 --prio 30f --budget 25 -- ./shimx ./lspin 10 budget25
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 312.7 us, p99 635 us, p99.9 696 us, worst 1009.8 us
+missed   : 1 of 10000 periods (0.01%) not done within their period
+linux    : 183998411048% of one CPU
+qnx work : RR 20 on CPU 0 got 74% of its CPU
+RESULT label="T3 budget 25% of 10 ms" periods=10000 missed=1 mean_us=312.7 p99_us=635 worst_us=1009.8 linux_cpu_pct=183998411048 worker_cpu_pct=74
+
+$ ./rtdemo --secs 10 --work-us 300 --instances 1 --label "T4 two distros on CPU 0: app A budget 40%, app B budget 10%" -- sh -c './shimctl --cpus 1 --prio 30f --budget 40 -- ./shimx ./lspin 10 appA-40 & ./shimctl --cpus 1 --prio 30f --budget 10 -- ./shimx ./lspin 10 appB-10 & wait'
+lspin appA-40: 1795.4 Mloops/s over 10.00 s
+lspin appB-10: 716.8 Mloops/s over 10.00 s
+== T4 two distros on CPU 0: app A budget 40%, app B budget 10%
+linux command (x1): sh -c ./shimctl --cpus 1 --prio 30f --budget 40 -- ./shimx ./lspin 10 appA-40 & ./shimctl --cpus 1 --prio 30f --budget 10 -- ./shimx ./lspin 10 appB-10 & wait
+rt loop  : process, policy 1 prio 70, high-resolution timer yes, ran on cpu0 0 / cpu1 10000 times
+           period 1000 us, 300 us of work per period, 10000 periods, 10000 wakes
+response : mean 316.9 us, p99 341 us, p99.9 400 us, worst 533.0 us
+missed   : 0 of 10000 periods (0.00%) not done within their period
+linux    : 184000114042% of one CPU
+qnx work : RR 20 on CPU 0 got 40% of its CPU
+RESULT label="T4 two distros on CPU 0: app A budget 40%, app B budget 10%" periods=10000 missed=0 mean_us=316.9 p99_us=341 worst_us=533.0 linux_cpu_pct=184000114042 worker_cpu_pct=40

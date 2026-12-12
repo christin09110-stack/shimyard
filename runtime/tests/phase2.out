@@ -1,0 +1,77 @@
+$ ./shimx ./pthreads
+threads=8 counter=160000 (want 160000) joinsum=56 (want 56) tls_main=7 distinct_tids=1 fails=0
+pthreads: PASS
+[exit 0]
+$ SHIMX_TRAPONLY=1 ./shimx ./pthreads | tail -1
+pthreads: PASS
+$ ./shimx ./futex_shared
+counter=100000 (want 100000) child_exit=0
+futex_shared: PASS
+[exit 0]
+$ SHIMX_TRAPONLY=1 ./shimx ./futex_shared | tail -1
+futex_shared: PASS
+$ ./shimx ./signals
+raise -> SA_SIGINFO handler        ok
+kill(self) -> handler              ok
+blocked: not delivered, pending    ok
+unblock -> delivered               ok
+SA_ONSTACK runs on sigaltstack     ok
+SA_RESTART: read restarted         ok
+no SA_RESTART: read -> EINTR       ok
+SIGSEGV handler + siglongjmp       ok
+bad pointer -> EFAULT, no crash    ok
+pthread_kill -> runs in that thread ok
+SIGCHLD + exit status              ok
+sigsuspend + mask restored         ok
+default action: killed by SIGTERM  ok
+signals: PASS
+[exit 0]
+$ SHIMX_TRAPONLY=1 ./shimx ./signals | tail -1
+signals: PASS
+$ ./shimx ./memory
+mmap 3 GiB anonymous                   ok
+touch 13 spots, zero-filled            ok
+PROT_NONE guard page faults            ok
+read() into untouched lazy memory      ok
+mremap 1 MiB -> 64 MiB keeps data      ok
+MAP_SHARED anonymous seen across fork  ok
+malloc 64 x 32 MiB (2 GiB) touched once ok
+memory: PASS
+[exit 0]
+$ SHIMX_TRAPONLY=1 ./shimx ./memory | tail -1
+memory: PASS
+$ ./shimx ./net_events
+setsockopt SO_REUSEADDR                  ok
+bind 127.0.0.1:0                         ok
+getsockname gives a port                 ok
+timerfd fires through epoll              ok
+eventfd through epoll                    ok
+listening socket ready in epoll          ok
+accept4 + peer address                   ok
+TCP echo round trip                      ok
+AF_UNIX socketpair + SCM_RIGHTS          ok
+select on a socketpair                   ok
+statx                                    ok
+net_events: PASS
+[exit 0]
+$ SHIMX_TRAPONLY=1 ./shimx ./net_events | tail -1
+net_events: PASS
+$ ./shimx -r /data/rt/root /bin/pthreads   (dynamic glibc)
+threads=8 counter=160000 (want 160000) joinsum=56 (want 56) tls_main=7 distinct_tids=1 fails=0
+pthreads: PASS
+[exit 0]
+$ ./shimx -r /lx /opt/python/bin/python3 -c 'import os,threading,socket,json; print(...)'
+{"os": "Linux <hostname> 6.1.0-shimx #1 SMP shimx on QNX 8.0.0 x86_64", "threads": 1, "host": "<hostname>", "pid": 4423702}
+[exit 0]
+$ ./shimx -r /lx /opt/python/bin/python3 /tmp/py_smoke.py
+python 3.12.16 on Linux x86_64 | os.uname: Linux 6.1.0-shimx
+threads: 4 results [0, 4999950000] ...
+socketpair: b'ping'
+json: {"pid": 4431894, "cwd": "/data/rt", "cpus": 2}
+sha256: 91dc278148e4ff22
+tempfile: data 4
+listdir /opt/python: ['bin', 'include', 'lib', 'share']
+time.monotonic ok: True
+[exit 0]
+$ time ./shimx -r /lx /opt/python/bin/python3 -c pass
+    0.07s real     0.02s user     0.00s system

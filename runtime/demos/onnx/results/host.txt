@@ -1,0 +1,3 @@
+linux-host: dog.jpg: 4 objects, median 9.8 ms: dog 0.83, car 0.81, bicycle 0.81, cat 0.38
+linux-host: bus.jpg: 4 objects, median 10.2 ms: bus 0.92, person 0.85, person 0.81, person 0.68
+linux-host: zidane.jpg: 4 objects, median 10.2 ms: person 0.84, person 0.83, tie 0.51, tie 0.35

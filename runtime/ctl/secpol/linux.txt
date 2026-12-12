@@ -1,0 +1,24 @@
+# Security types for Linux programs run by shimx under shimctl (one type per distro/app).
+# Compiled into the shimx-sec VM image (mkqnximage --secpol=open --policy=this file); the
+# secpolgenerate config marks these types "restricted", so they get exactly these rules while the
+# rest of the development system stays unrestricted.
+attribute linux_app;
+type linux_alpine_t, linux_app;
+type linux_bb_t, linux_app;
+
+# What any Linux program under shimx needs from procnto. Granted to root and non-root alike.
+allow linux_app self:ability {
+    nonroot
+    spawn
+    fork
+    prot_exec
+    map_fixed
+    pgrp
+    sigev_thread
+    priority:1-63
+    # files (devb), /dev/random, pipes, ptys. Not devc_t (serial consoles), not io_sock_t (no network)
+    channel_connect:devb_t,random_t,pipe_t,devc_pty_t
+};
+# Deliberately NOT granted: clockset, priority above 63, signal (other uids), xprocess_debug /
+# xprocess_mem_read / xprocess_query (other processes), iofunc/read and iofunc/exec (root's
+# override of file permissions), io, interrupt, mem_phys, pathspace, settypeid, setuid, setgid.

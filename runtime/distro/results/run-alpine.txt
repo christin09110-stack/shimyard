@@ -1,0 +1,52 @@
+$ ./shimx-core -r /data/distro/alpine /bin/busybox echo hello from Alpine busybox
+hello from Alpine busybox
+exit=0
+$ ./shimx-core -r /data/distro/alpine /bin/sh -c "echo shell ok; cat /etc/alpine-release; ls /"
+shimx: /bin/sh: No such file or directory
+exit=0
+$ ./shimx-core -r /data/distro/alpine /sbin/apk --version
+apk-tools 3.0.11-r0, compiled for x86_64.
+exit=0
+$ ./shimx-core -r /data/distro/alpine /bin/busybox sh -c "echo shell ok; cat /etc/alpine-release; ls /; sh -c \"echo nested sh via symlink inside the root\""
+shell ok
+cat: /etc/alpine-release: No such file or directory
+bin
+boot
+data
+dev
+etc
+lx
+proc
+system
+tmp
+usr
+var
+nested sh via symlink inside the root
+$ ./shimx-core -r /data/distro/alpine /sbin/apk info
+WARNING: updating and opening https://cdn.alpinelinux.org/v3.25/main/x86_64/APKINDEX.tar.gz: DNS: transient error (try again later)
+WARNING: updating and opening https://cdn.alpinelinux.org/v3.25/community/x86_64/APKINDEX.tar.gz: DNS: transient error (try again later)
+alpine-baselayout
+alpine-baselayout-data
+alpine-keys
+alpine-release
+apk-tools
+busybox
+busybox-binsh
+ca-certificates-bundle
+libapk
+libcrypto3
+libssl3
+musl
+musl-utils
+scanelf
+ssl_client
+zlib
+$ ./shimx-core -r /data/distro/alpine /sbin/apk info -v busybox
+WARNING: updating and opening https://cdn.alpinelinux.org/v3.25/main/x86_64/APKINDEX.tar.gz: DNS: transient error (try again later)
+WARNING: updating and opening https://cdn.alpinelinux.org/v3.25/community/x86_64/APKINDEX.tar.gz: DNS: transient error (try again later)
+busybox: Size optimized toolbox of many common UNIX utilities
+busybox: https://busybox.net/
+busybox: 802 KiB
+$ ./shimx-core -r /data/distro/alpine /bin/busybox sh -c "uname -a; id"
+sh: line 0: uname: not found
+sh: line 0: id: not found

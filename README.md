@@ -1,5 +1,51 @@
 # Shimyard
 
+Linux software does not run on QNX 8.0 as it comes. It is built for Linux system calls, and some
+of the calls it leans on hardest (epoll, eventfd, timerfd) are not in QNX at all. Shimyard gives a
+Linux project two ways onto QNX 8.0:
+
+1. **Port it.** `shimyard scan` lists every line QNX 8.0 will reject before anything is compiled,
+   `shimyard shims` writes epoll, eventfd and timerfd as plain C the project compiles in (built on
+   QNX's own `ionotify()` and pulses), and `shimyard verify` grades the advice against qcc.
+2. **Run it as it is.** `shimx` ([`runtime/`](runtime/)) loads an unmodified x86_64 Linux program
+   into an ordinary QNX process and carries out each of its system calls with QNX calls. No Linux VM, no
+   rebuild, no change to QNX.
+
+## Run it as it is: shimx
+
+The same files that run on Linux, on QNX 8.0 x86_64 (every row has its log in `runtime/`):
+
+| Linux program, unmodified | On QNX 8.0 under shimx |
+| --- | --- |
+| official static busybox 1.35 | shell, pipes, fork + exec, ls, cat, sort, find, sha256sum (`tests/milestones.out`) |
+| CPython 3.12.16 (python-build-standalone) | threads, sockets, json, hashlib; a threaded HTTP server answered 200 of 200 requests from the host (`tests/http.out`) |
+| official onnxruntime 1.32 wheel from PyPI + numpy + Pillow, YOLOX-nano | raw output tensors **bit-identical** to the same wheel on Linux (same SHA-256), 10.3 ms vs 10.1 ms per inference (`demos/onnx/`) |
+| Alpine Linux 3.25 minirootfs, SHA-256 and OpenPGP signature checked | its own `/bin/sh`, `apk update` over HTTPS, `apk add figlet`, then figlet (`distro/`) |
+| stock PyPI moderngl 5.13 on Ubuntu's Mesa 26 | renders on the host's NVIDIA RTX 5000 through virgl: 2.73 ms/frame vs 2.34 ms natively on the host, output within 1 of the host's on every byte (`gpu/`) |
+
+A Linux program under shimx is a plain QNX process, so QNX can hold it to a budget and a security
+policy, which `shimctl` sets at spawn (`runtime/ctl/`):
+
+| A 1 ms QNX control loop (FIFO 70) beside the ONNX detector, 20 s | missed periods | worst response |
+| --- | ---: | ---: |
+| detector asks for FIFO 99 on every CPU, no envelope | 18,972 of 20,000 | 5.9 s |
+| same request, priority ceiling 63 + 50% CPU budget | **3 of 20,000** | **1097 us** |
+
+With the budget on, the loop does as well as with no detector at all (4 missed, worst 1101 us), and
+the detector still runs at about 50 frames a second. In a secure-mode image, each Linux app or
+distro gets its own uid and secpol type: inside it, a Linux shell is refused when it tries to raise
+its priority to FIFO 99, signal a system service, open the serial console or the raw disk, read
+procnto's memory, or list another distro's root. As QNX root with no type, it could do all six.
+
+How shimx works: each `syscall` instruction is found by an x86-64 length decoder (it agrees with
+objdump on 638,560 instruction boundaries) and rewritten, either to a jump into a per-site stub
+(about 0.4 us a call) or to a trap handled in a signal handler. The program owns its thread pointer
+for real through QNX's `ThreadCtl(_NTO_TCTL_TLS_SET_TP)`; clock reads go through a vDSO that reads
+the QNX system page (24 ns). epoll, eventfd and timerfd inside shimx are the same shims Shimyard
+writes for ports. Details, costs and the QNX behaviours found on the way: `runtime/README.md`.
+
+## Port it: scan, shims, verify
+
 Port diary, short version. QNX SDP 8.0 has no epoll, eventfd or timerfd; Shimyard writes them as
 plain C the project compiles in, and says beforehand which lines QNX will reject. Its epoll arms
 each descriptor once with `ionotify()` and sleeps on a per-set channel for pulses, so a wake-up
@@ -37,7 +83,7 @@ three. Shimyard writes them as source the project compiles in.
 Shimyard was called portscout until 2026-12-10. Runs frozen before then print that name, and
 `portscout` still works as a command.
 
-## Platform
+## Platform (ports)
 
 | | |
 |---|---|

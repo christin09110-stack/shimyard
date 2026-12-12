@@ -1,0 +1,4 @@
+$ SHIMX_NARROW=1 (mov $nr,%eax; syscall only)
+shimx: 514 sites (406 fast, 0 wide); calls: 1755 trapped, 996 fast; site lists: 32 cached, 1 decoded, 1.5 ms
+$ default (copyable runs)
+shimx: 514 sites (469 fast, 63 wide); calls: 130 trapped, 2620 fast; site lists: 32 cached, 1 decoded, 1.4 ms
